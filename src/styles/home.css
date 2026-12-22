@@ -15,7 +15,7 @@ main, footer { position: relative; z-index: 1; }
 .mark { width: 26px; height: 30px; fill: var(--teal); }
 .mark rect { fill: #35616b; transition: fill .6s; }
 .mark rect.lit { fill: var(--butter); }
-@media (max-width: 860px) { .bar nav a:not(:last-child) { display: none; } .bar { gap: 14px; padding: 6px 14px; } .bar-name { font-size: 18px; } }
+@media (max-width: 860px) { .bar nav a:not(:last-child) { display: none; } .bar { gap: 12px; padding: 5px 12px; } .bar-name { font-size: 18px; } .bar nav a { font-size: 16px; white-space: nowrap; } }
 
 /* ---- The street ---- */
 .street { position: relative; height: 100svh; min-height: 560px; }
@@ -112,6 +112,12 @@ summary { cursor: pointer; padding: 11px 0; font-weight: 600; font-size: 16px; }
 .bell:hover .plate { background: #fff; }
 .bell:active .push, .bell.rung .push { transform: scale(.9); box-shadow: 0 0 0 4px #8d641f, 0 0 0 5px #f2d798, inset 0 3px 6px rgb(50 25 0 / .6); }
 .bell[aria-current] .plate { background: var(--butter); }
+@media (max-width: 899px) {
+  .panel { grid-template-columns: 1fr 1fr; gap: 6px 8px; }
+  .bell { gap: 7px; padding: 3px; } .plate { padding: 7px 8px; min-width: 0; font-size: 15px; } .plate small { font-size: 13.5px; display: block; }
+  .push { width: 28px; height: 28px; box-shadow: 0 0 0 3px #8d641f, 0 0 0 4px #f2d798, 0 2px 4px rgb(50 25 0 / .6); }
+  .intercom { padding: 22px 10px 14px; }
+}
 .nobody { padding: 18px 8px; font-weight: 600; }
 .intercom .fine { margin-top: 12px; padding: 0 6px; }
 .residents { order: 2; }
@@ -161,7 +167,7 @@ summary { cursor: pointer; padding: 11px 0; font-weight: 600; font-size: 16px; }
 .brief-tabs button[aria-pressed=true] { background: var(--teal); color: var(--cream); }
 .memo { background: #f8e3c0; padding: 22px 20px; margin: 18px 0 26px; border-radius: 4px; }
 .memo h3 { font-size: clamp(28px, 4vw, 46px); display: inline; margin-right: 10px; }
-.memo dl { display: grid; gap: 10px 32px; margin-top: 16px; }
+.memo dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; margin-top: 16px; }
 .memo dt { font-size: 15px; } .memo dd { font-weight: 600; line-height: 1.35; }
 .catch { margin-top: 16px; font-size: 20px; font-weight: 600; color: var(--brick); }
 legend { font-weight: 650; font-size: 20px; margin-bottom: 14px; padding: 0; }
@@ -192,7 +198,7 @@ legend { font-weight: 650; font-size: 20px; margin-bottom: 14px; padding: 0; }
 .everyone { margin-top: 18px; } .everyone dl { display: grid; gap: 12px; padding: 6px 0 14px; } .everyone dt { font-weight: 650; } .everyone dd { max-width: 44em; }
 .closing { font-size: 20px; margin-top: 12px; font-weight: 550; }
 @media (min-width: 760px) {
-  .memo { padding: 32px 36px; } .memo dl { grid-template-columns: 1fr 1fr; }
+  .memo { padding: 32px 36px; } .memo dl { gap: 14px 32px; }
   .lineup { grid-template-columns: 1fr 1fr; gap: 14px; }
   .calls { grid-template-columns: repeat(3, 1fr); gap: 34px; } .calls li { display: block; } .calls .head { width: 88px; height: 88px; margin-bottom: 14px; }
   .mistake { padding: 36px 40px; }

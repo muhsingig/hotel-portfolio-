@@ -1,10 +1,10 @@
 import { campaignsOf, creatorsOf, short, sizeBand, SIZE_WORDS, type ShownCampaign } from '../content/public.ts';
-import type { CastingBrief, Creator } from '../content/types.ts';
+import type { CastingBrief, CastingCreator, Creator } from '../content/types.ts';
 import { creatorFilm, filmFiles, player } from './film.ts';
-import { html, json, raw, type Html } from './html.ts';
+import { Html, html, json, raw } from './html.ts';
 import { contactLinks, fill, lookingFor, mailto, media, person, sampleTag, share, shell, site, still, type Page } from './layout.ts';
 
-const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen'];
 const count = (n: number) => WORDS[n] ?? String(n);
 
 function bar(): Html {
@@ -110,7 +110,7 @@ function creators(): Html {
         <p>${count(site.creators.length)} creators I would let choose my dinner, my shirt or my evening. Press one and see who comes to the window.</p></div>
       <div class="intercom" id="panel">
         <div class="filters" data-filters hidden>
-          ${filter('niche', 'What they talk about', unique(site.creators.map((c) => c.niche)))}
+          ${filter('niche', 'Subject', unique(site.creators.map((c) => c.niche)))}
           ${filter('language', 'Language', unique(site.creators.flatMap((c) => c.languages)))}
           ${filter('size', 'Followers', Object.entries(SIZE_WORDS))}
         </div>
@@ -125,21 +125,36 @@ function creators(): Html {
   </section>`;
 }
 
-/** A simple portrait drawn from the creator's id, so no two look alike and none looks like a real person. */
-function head(id: string): Html {
+const WALLS = ['#F4796B', '#FFB27A', '#A9C99A', '#FFD680', '#7FB3B0', '#E9A79A'];
+const CLOTHS = ['#123F4A', '#8C3B34', '#3F6B53', '#FFF6E6', '#B4552F'];
+const SKINS = ['#8A5A44', '#A06B4F', '#6E4534', '#B07A5A'];
+const FACE = '<path fill="SKIN" d="M33 46h14v14q-7 7-14 0z"/><path fill="SKIN" d="M27 32c0-10 6-16 13-16s13 6 13 16c0 12-6 21-13 21s-13-9-13-21z"/><path d="M32.5 34.5q2.5 1.8 5 0M42.5 34.5q2.5 1.8 5 0M37 45q3 2.2 6 0" fill="none" stroke="#1A1D24" stroke-width="1.5" stroke-linecap="round"/>';
+const HAIR: Record<CastingCreator['look'], string> = {
+  bun: '<circle cx="51" cy="13" r="8" fill="#1A1D24"/><path fill="#1A1D24" d="M25 35c-3-15 5-23 15-23s18 8 15 23c-2-7-5-11-9-13-6 4-14 5-18 4-2 3-3 6-3 9z"/><circle cx="26.5" cy="42" r="2" fill="#FFD680"/><circle cx="53.5" cy="42" r="2" fill="#FFD680"/>',
+  short: '<path fill="#1A1D24" d="M26 31c-3-12 5-19 15-19s16 7 13 19c-1-4-3-7-5-8-7 2-14 1-18-1-3 2-4 5-5 9z"/><path d="M30 33h8v5h-8zM42 33h8v5h-8zM38 34.5h4" fill="none" stroke="#FFF6E6" stroke-width="1.6"/>',
+  long: '<path fill="#1A1D24" d="M25 36c-1 9-1 18-5 26 5 2 9 1 11-1-3-8-4-16-3-25 3-5 7-9 12-13 3 6 8 9 12 11 1 10 0 19-3 27 3 2 7 2 11 0-4-8-4-17-5-26 1-15-6-23-15-23s-16 8-15 24z"/>',
+  cap: '<path fill="#123F4A" d="M25 27c0-10 7-15 15-15s15 5 15 15l9 3c-2 3-8 3-12 2H26z"/><path fill="#1A1D24" d="M26 31h3l-1 7zM52 32h2l-1 6z"/><path d="M33 47q7 5 14 0" fill="none" stroke="#1A1D24" stroke-width="2.6" stroke-linecap="round"/>',
+  curls: '<g fill="#1A1D24"><circle cx="28" cy="22" r="8"/><circle cx="37" cy="15" r="8.5"/><circle cx="47" cy="16" r="8.5"/><circle cx="54" cy="25" r="8"/><circle cx="24" cy="32" r="6.5"/><circle cx="56" cy="35" r="7"/><circle cx="23" cy="41" r="6"/><circle cx="57" cy="45" r="6"/></g>',
+  grey: '<circle cx="40" cy="9" r="7" fill="#D9D2C4"/><path fill="#D9D2C4" d="M25 34c-3-14 5-22 15-22s18 8 15 22c-2-6-7-11-15-13-8 2-13 7-15 13z"/><path d="M29 32h9v6h-9zM42 32h9v6h-9zM38 34h4" fill="none" stroke="#1A1D24" stroke-width="1.5"/>',
+  plait: '<path fill="#1A1D24" d="M25 35c-3-15 5-23 15-23s18 8 15 23c-2-6-7-11-15-13-8 2-13 7-15 13z"/><path fill="#1A1D24" d="M53 34c5 5 4 9 2 13 4 4 3 9 1 12 3 4 2 9-1 13-5-3-5-8-3-12-3-4-2-8 0-12-3-5-2-10 1-14z"/><circle cx="40" cy="26.5" r="1.8" fill="#8C3B34"/>',
+  beard: '<path fill="#1A1D24" d="M26 30c-3-11 5-18 15-18s16 7 13 18c-2-5-5-7-9-8-6 2-12 1-15 0-2 2-3 5-4 8z"/><path fill="#1A1D24" d="M27 36c0 12 5 20 13 20s13-8 13-20c-3 6-7 7-13 6.5-6 .5-10-.5-13-6.5z"/><path d="M37 47h6" stroke="#B07A5A" stroke-width="2" stroke-linecap="round"/>',
+  scarf: '<path fill="#F4796B" d="M22 40c-2-18 6-29 18-29s20 11 18 29c-1 9-6 17-9 22H31c-3-5-8-13-9-22zm6-6c0 10 5 19 12 19s12-9 12-19-5-15-12-15-12 5-12 15z"/>',
+  two: '',
+  screen: '',
+};
+
+/** A small drawn portrait. Accounts that are not a person get a phone on a tripod instead. */
+function head(id: string, look: CastingCreator['look']): Html {
   let h = 0;
   for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  const pick = <T>(list: T[], shift: number): T => list[(h >>> shift) % list.length]!;
-  const wall = pick(['#F4796B', '#FFB27A', '#A9C99A', '#FFD680', '#7FB3B0', '#E9A79A'], 2);
-  const cloth = pick(['#123F4A', '#8C3B34', '#3F6B53', '#FFF6E6', '#B4552F'], 5);
-  const hair = pick([
-    'M22 42c-3-20 8-28 18-28s21 8 18 28c2 10 3 18 1 24H21c-2-6-1-14 1-24z',
-    'M24 38c-2-16 6-23 16-23s18 7 16 23l-3-6c-8 1-16-1-20-5-1 4-5 6-7 8z',
-    'M40 8a7 7 0 0 1 6 9c8 3 11 11 9 22l-4-8c-7 1-15 0-20-4-1 4-4 6-6 8-2-10 1-16 9-19a7 7 0 0 1 6-8z',
-    'M20 36c-2-6 1-10 5-12 2-7 9-10 15-10s13 3 15 10c4 2 7 6 5 12 2 6-1 10-4 12-1-8-3-12-6-15-7 2-13 1-20 0-3 3-5 7-6 15-3-2-6-6-4-12z',
-  ], 9);
-  const skin = pick(['#8A5A44', '#A06B4F', '#6E4534', '#B98263'], 13);
-  return html`<svg class="head" viewBox="0 0 80 80" aria-hidden="true"><path fill="${wall}" d="M0 0h80v80H0z"/><path fill="${cloth}" d="M10 80c2-15 14-20 30-20s28 5 30 20z"/><path fill="${skin}" d="M34 50h12v12q-6 6-12 0z"/><ellipse cx="40" cy="39" rx="13.5" ry="16" fill="${skin}"/><path fill="#1A1D24" d="${hair}"/>${pick([true, false, false], 16) && html`<path d="M29 39h9v6h-9zM42 39h9v6h-9zM38 41h4" fill="none" stroke="#FFF6E6" stroke-width="1.6"/>`}</svg>`;
+  const pick = (list: string[], shift: number): string => list[(h >>> shift) % list.length]!;
+  const body = (x: string, cloth: string): string => `<path fill="${cloth}" d="M${x}80c1-15 12-22 28-22s27 7 28 22z"/>`;
+  const wall = pick(WALLS, 2);
+  let art: string;
+  if (look === 'screen') art = '<path d="M40 54 24 80M40 54l16 26M40 54v26" stroke="#1A1D24" stroke-width="3" stroke-linecap="round"/><rect x="27" y="10" width="26" height="45" rx="4" fill="#1A1D24"/><rect x="30" y="14" width="20" height="36" rx="1.5" fill="#FFF6E6"/><path fill="#F4796B" d="M30 38q10-12 20-3v15H30z"/><circle cx="43" cy="24" r="4" fill="#FFD680"/>';
+  else if (look === 'two') art = `<g transform="translate(-13 9) scale(.86)">${body('12 ', '#123F4A')}${FACE.replaceAll('SKIN', SKINS[0]!)}${HAIR.plait}</g><g transform="translate(24 12) scale(.86)">${body('12 ', '#FFF6E6')}${FACE.replaceAll('SKIN', SKINS[1]!)}${HAIR.bun}</g>`;
+  else art = `${body('12 ', CLOTHS.filter((c) => c !== wall)[(h >>> 5) % 5] ?? '#123F4A')}${FACE.replaceAll('SKIN', pick(SKINS, 13))}${HAIR[look]}`;
+  return html`<svg class="head" viewBox="0 0 80 80" aria-hidden="true"><path fill="${wall}" d="M0 0h80v80H0z"/>${new Html(art)}</svg>`;
 }
 
 function brief(b: CastingBrief, index: number): Html {
@@ -154,7 +169,7 @@ function brief(b: CastingBrief, index: number): Html {
       <fieldset><legend>Pick three. There is no score.</legend>
       <div class="lineup">${b.creators.map((c) => html`<div class="candidate">
         <input type="checkbox" id="${b.id}-${c.id}" name="pick" value="${c.id}">
-        <label for="${b.id}-${c.id}">${head(b.id + c.id)}
+        <label for="${b.id}-${c.id}">${head(b.id + c.id, c.look)}
           <span class="candidate-name"><b>${c.name}</b><span>${c.what}</span></span>
           <span class="facts"><span><b>${short(c.followers)}</b> followers</span><span><b>${short(c.averageViews)}</b> average views</span></span>
           <span class="more"><span><i>Who watches</i> ${c.audience}</span><span><i>Comments</i> ${c.comments}</span><span><i>Ads</i> ${c.ads}</span></span>
@@ -164,7 +179,7 @@ function brief(b: CastingBrief, index: number): Html {
     </form>
     <div class="answer" data-answer tabindex="-1">
       <h4>Here’s who I’d call</h4>
-      <ol class="calls">${b.mine.map((m) => html`<li>${head(b.id + m.id)}<div><h5>${byId(m.id).name}</h5><p>${m.why}</p></div></li>`)}</ol>
+      <ol class="calls">${b.mine.map((m) => html`<li>${head(b.id + m.id, byId(m.id).look)}<div><h5>${byId(m.id).name}</h5><p>${m.why}</p></div></li>`)}</ol>
       <div class="mistake"><h4>The tempting mistake: ${byId(b.mistake.id).name}</h4><p>${b.mistake.why}</p></div>
       <div class="yours" data-yours hidden><h4>About your three</h4><ul></ul></div>
       <details class="everyone"><summary>What I would say about all eight</summary><dl>${b.creators.map((c) => html`<div data-note="${c.id}"><dt>${c.name}</dt><dd>${c.note}</dd></div>`)}</dl></details>

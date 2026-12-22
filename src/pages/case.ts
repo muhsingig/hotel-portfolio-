@@ -25,7 +25,10 @@ export function caseStudy(slug: string): Page | null {
   const creators = creatorsOf(site, c);
   const nameOf = (id: string) => site.creators.find((x) => x.slug === id)?.name ?? '';
   const picture = still(c.slug);
-  const [first, ...rest] = s.results;
+  // The results floor opens with the same figure as the headline.
+  const wanted = c.headline.figure.split(' to ').at(-1) ?? '';
+  const first = s.results.find((r) => r.figure.startsWith(wanted)) ?? s.results[0];
+  const rest = s.results.filter((r) => r !== first);
   return shell({
     path: `/campaign/${c.slug}`, title: `${c.name}, a campaign by ${person.name}`,
     description: `${c.line} ${c.headline.figure} ${c.headline.words}. ${c.brand}, ${c.year}.`,

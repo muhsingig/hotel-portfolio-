@@ -123,6 +123,8 @@ export interface CastingCreator {
   id: string;
   name: string;
   what: string;
+  /** Which little portrait to draw. */
+  look: 'bun' | 'short' | 'long' | 'cap' | 'curls' | 'grey' | 'plait' | 'beard' | 'scarf' | 'two' | 'screen';
   followers: number;
   averageViews: number;
   audience: string;
