@@ -88,7 +88,8 @@ export interface Campaign {
     audience: { who: string; trust: string; proof: string };
     casting: {
       intro: string;
-      chosen: { creator: CreatorSlug; why: string }[];
+      /** Use `creator` for someone in the creators list, or `who` for a description. */
+      chosen: { creator?: CreatorSlug; who?: string; why: string }[];
       others?: string;
       notChosen: string;
     };
@@ -114,6 +115,8 @@ export interface Creator {
   best: string;
   /** Which film to show: a campaign slug and a file name. */
   film: { campaign: CampaignSlug; file: string };
+  /** Campaigns they worked on without being one of the featured creators. */
+  alsoWorkedOn?: CampaignSlug[];
 }
 
 export interface CastingCreator {

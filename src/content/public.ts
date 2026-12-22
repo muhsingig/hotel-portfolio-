@@ -42,7 +42,7 @@ export function showResult(result: Result, confidential: boolean): ShownResult |
   const shared = { label: result.label, basis: result.basis };
   if (confidential) {
     if (!result.range) return null;
-    return { ...shared, figure: result.range, how: result.kind === 'rate' ? result.how : undefined };
+    return { ...shared, figure: result.range, how: result.kind === 'rate' ? result.how : undefined, note: result.note };
   }
   if (result.kind === 'rate') {
     return {
@@ -65,7 +65,19 @@ export function showCampaign(c: Campaign): ShownCampaign {
     headline: c.confidential
       ? { figure: headline.figureWhenPrivate ?? 'Private', words: headline.wordsWhenPrivate ?? 'results shared on a call' }
       : { figure: headline.figure, words: headline.words },
-    story: { ...story, results },
+    weeks: c.confidential ? c.weeks.map((w) => ({ ...w, posts: [] })) : c.weeks,
+    story: {
+      ...story,
+      results,
+      // Public posts would name the client, so a private campaign shows no creators and no films.
+      films: c.confidential ? [] : story.films,
+      casting: {
+        ...story.casting,
+        chosen: c.confidential
+          ? story.casting.chosen.map((x) => ({ who: x.who ?? 'A creator', why: x.why }))
+          : story.casting.chosen,
+      },
+    },
   };
 }
 
@@ -83,8 +95,9 @@ export function creatorsOf(site: Pick<Site, 'creators'>, campaign: Pick<ShownCam
     .filter((c) => c !== undefined);
 }
 
-export function campaignsOf<T extends Pick<ShownCampaign, 'story'>>(creator: Creator, campaigns: T[]): T[] {
-  return campaigns.filter((c) => c.story.casting.chosen.some((x) => x.creator === creator.slug));
+export function campaignsOf<T extends Pick<ShownCampaign, 'story' | 'slug'>>(creator: Creator, campaigns: T[]): T[] {
+  return campaigns.filter(
+    (c) => creator.alsoWorkedOn?.includes(c.slug) || c.story.casting.chosen.some((x) => x.creator === creator.slug));
 }
 
 export type SizeBand = 'small' | 'medium' | 'large';

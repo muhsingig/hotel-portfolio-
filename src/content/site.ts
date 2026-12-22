@@ -58,7 +58,7 @@ export const site: Site = {
       city: 'Mumbai, Hyderabad and Bengaluru',
       role: 'Campaign lead: strategy, casting, briefs, reporting',
       line: 'Everyone looks good in sunscreen at 8 am. We came back at four.',
-      headline: { figure: '6,140', words: 'sunscreens sold on creator codes in six weeks' },
+      headline: { figure: '1,790', words: 'sunscreens sold on creator codes in six weeks' },
       building: 'A coral stucco apartment house with arched balconies',
       buildingAlt:
         'A miniature coral apartment house with arched balconies, pistachio shutters and a hand-painted sign on the roof that reads Saanjh.',
@@ -66,7 +66,7 @@ export const site: Site = {
       weeks: [
         { label: 'Week 1', what: 'Ira posts first. Her 4 pm face has survived a Virar local.', posts: ['ira-fonseca'], lit: 12 },
         { label: 'Week 2', what: 'Tanvi films the same test in Hyderabad, in 38 degrees.', posts: ['tanvi-reddi'], lit: 30 },
-        { label: 'Week 3', what: 'Six more creators post. People start sending in their own 4 pm faces.', posts: [], lit: 58 },
+        { label: 'Week 3', what: 'Eight more creators post. People start sending in their own 4 pm faces.', posts: [], lit: 58 },
         { label: 'Week 4', what: 'Rukhsar comes off a night shift. Her 4 pm is 4 am.', posts: ['rukhsar-shaikh'], lit: 78 },
         { label: 'Weeks 5 and 6', what: 'The four best videos run as ads from the creators’ own accounts.', posts: [], lit: 100 },
       ],
@@ -87,11 +87,11 @@ export const site: Site = {
           chosen: [
             { creator: 'ira-fonseca', why: 'Reviews a product as if she is about to return it. When she keeps one, her comments notice.' },
             { creator: 'tanvi-reddi', why: 'Tests everything outdoors, in Hyderabad, and shows the grey cast when there is one. Her viewers with deeper skin have been let down by enough sunscreens.' },
-            { creator: 'rukhsar-shaikh', why: 'A night nurse, not a beauty creator. Twelve hours under tube light is the real test.' },
+            { creator: 'rukhsar-shaikh', why: 'A night nurse, not a beauty creator. Twelve hours on shift tests the cast and the wear, not the SPF. No patients or wards on camera.' },
           ],
           others: 'Eight more, chosen the same way, in Hindi, Telugu, Kannada and English.',
           notChosen:
-            'Bridal make-up artists. Superb at their job, which is to make skin look flawless under a ring light. A ring light is where a white cast goes to hide.',
+            'Bridal make-up artists. Their work is judged at the wedding, not at four on a Tuesday.',
         },
         idea: {
           idea: 'Film your face at 8 am. Live your day. Film it again at 4 pm, same window, no retouching.',
@@ -123,20 +123,20 @@ export const site: Site = {
         ],
         contentNote: '19 videos from 11 creators. Three are shown here.',
         results: [
-          { kind: 'count', label: 'Views', value: 3080000, basis: 'organic and paid', note: '1,860,000 organic and 1,220,000 paid.' },
-          { kind: 'rate', label: 'Average organic views per video', top: 1860000, bottom: 19, show: 'number', how: 'organic views, divided by 19 videos', basis: 'organic' },
-          { kind: 'rate', label: 'Engagement rate', top: 126480, bottom: 1860000, show: 'percent', how: 'likes + comments + saves + shares, divided by views', basis: 'organic' },
-          { kind: 'count', label: 'Saves and shares', value: 50100, basis: 'organic', note: '31,200 saves and 18,900 shares.' },
-          { kind: 'rate', label: 'Cost per view', top: 1720000, bottom: 3080000, show: 'rupees', how: 'creator fees + ad spend, divided by all views', basis: 'organic and paid' },
+          { kind: 'count', label: 'Views', value: 1840000, basis: 'organic and paid', note: '620,000 organic and 1,220,000 paid.' },
+          { kind: 'rate', label: 'Average organic views per video', top: 620000, bottom: 19, show: 'number', how: 'organic views, divided by 19 videos', basis: 'organic' },
+          { kind: 'rate', label: 'Engagement rate', top: 42160, bottom: 620000, show: 'percent', how: 'likes + comments + saves + shares, divided by views', basis: 'organic' },
+          { kind: 'count', label: 'Saves and shares', value: 16700, basis: 'organic', note: '10,400 saves and 6,300 shares.' },
+          { kind: 'rate', label: 'Cost per view', top: 1150000, bottom: 1840000, show: 'rupees', how: 'creator fees + ad spend, divided by all views', basis: 'organic and paid' },
           { kind: 'count', label: 'Clicks to the shop', value: 22700, basis: 'organic and paid', note: 'Story links, bio links and ad clicks.' },
-          { kind: 'count', label: 'Sold on creator codes', value: 6140, after: ' units', basis: 'organic and paid', note: 'Codes only. Anyone who saw a video and bought elsewhere without a code is not in this number.' },
-          { kind: 'rate', label: 'Cost per sale', top: 1720000, bottom: 6140, show: 'rupees', how: 'creator fees + ad spend, divided by units sold on codes', basis: 'organic and paid' },
+          { kind: 'count', label: 'Sold on creator codes', value: 1790, after: ' units', basis: 'organic and paid', note: 'Codes only. Anyone who bought without a code is not in this number.' },
+          { kind: 'rate', label: 'Cost per sale', top: 1150000, bottom: 1790, show: 'rupees', how: 'creator fees + ad spend, divided by units sold on codes', basis: 'organic and paid', note: 'More than one tube earns. It pays only if people come back, and I do not have the repeat orders.' },
         ],
         resultsNote: 'Views and engagement come from each creator’s own insights, collected seven days after posting. Sales come from the brand’s shop.',
         rooftop: {
           mine: ['Found the idea in the comments and wrote the strategy', 'Shortlisted 46 creators and cast 11', 'Wrote the brief and reviewed every first cut', 'Argued for the swimming pool line', 'Built the report'],
           differently:
-            'I would agree ad rights with all eleven creators at the start, with a separate fee and an end date. The best performing video in week two was from someone whose rights we had not agreed, and it took nine days to sort out.',
+            'I would agree ad rights with all eleven creators at the start, with a separate fee and an end date. The best performing video in week three was from someone whose rights we had not agreed, and it took nine days to sort out.',
         },
       },
     },
@@ -152,10 +152,10 @@ export const site: Site = {
       field: 'Food',
       year: 2024,
       period: '8 to 30 July 2024, 23 days',
-      city: 'Pune, Bengaluru and Kota',
+      city: 'Pune, Bengaluru and Manipal',
       role: 'Did all of it, with two sisters and a courier',
-      line: 'A pickle, fourteen hostel rooms and the worst dal in Pune.',
-      headline: { figure: '2,310', words: 'jars sold out in 23 days, on ₹1.6 lakh' },
+      line: 'A pickle, thirteen hostel rooms, one mother and the worst dal in Pune.',
+      headline: { figure: '2,310', words: 'jars sold out in 23 days, on ₹1.6 lakh before my fee' },
       building: 'A small wooden chawl with shared galleries',
       buildingAlt:
         'A miniature chawl, three floors of wooden galleries hung with laundry, with a giant painted pickle jar and the words Badi Barni on the roof.',
@@ -165,7 +165,7 @@ export const site: Site = {
         { label: 'Week 1', what: 'Nandini gives a full match commentary on a plate of cabbage.', posts: ['nandini-pillai'], lit: 38 },
         { label: 'Week 2', what: 'Other hostels ask to be rescued. Omkar’s second video reaches 188,000 views.', posts: ['omkar-jadhav'], lit: 70 },
         { label: 'Week 3', what: 'Meenal shows parents how to pack a jar so that it survives the train.', posts: ['meenal-shah'], lit: 90 },
-        { label: 'Day 23', what: 'The last jar goes to Kota.', posts: [], lit: 100 },
+        { label: 'Day 23', what: 'The last jar goes to Manipal.', posts: [], lit: 100 },
       ],
       story: {
         brief: {
@@ -185,7 +185,7 @@ export const site: Site = {
             { creator: 'nandini-pillai', why: 'Commentates on lunch as if it were a World Cup final. It cannot be briefed, only encouraged.' },
             { creator: 'meenal-shah', why: 'Has 23,000 people who trust her kitchen, and has posted enough jars to know which ones leak.' },
           ],
-          others: 'Eleven more students, found by asking the first three who the funny one in their hostel was.',
+          others: 'Eleven more students, found by asking the first two who the funny one in their hostel was.',
           notChosen:
             'Food reviewers with half a million followers. They would have eaten it once, off slate, and called it "a flavour bomb". One of them would also have cost the whole budget.',
         },
@@ -233,9 +233,9 @@ export const site: Site = {
       sample: true,
       confidential: false,
       slug: 'one-shirt-five-tuesdays',
-      brand: 'Sunday Darzi',
+      brand: 'Itwaar Shirts',
       brandWhenPrivate: 'A shirt maker',
-      sign: 'Sunday Darzi',
+      sign: 'Itwaar',
       name: 'One Shirt, Five Tuesdays',
       field: 'Fashion',
       year: 2025,
@@ -243,10 +243,10 @@ export const site: Site = {
       city: 'Delhi, Kolkata and Mumbai',
       role: 'Campaign lead: strategy, casting, creative, ads',
       line: 'One shirt on five different bodies, on the least glamorous day of the week.',
-      headline: { figure: '31% to 19%', words: 'fewer of these shirts came back' },
+      headline: { figure: '31% to 19%', words: 'of these shirts came back, after new videos and a new size chart' },
       building: 'A red brick walk-up above a tailor’s shop',
       buildingAlt:
-        'A miniature red brick walk-up with an outside staircase, a tailor’s shop with a striped awning at street level, and stitched lettering on the roof that reads Sunday Darzi.',
+        'A miniature red brick walk-up with an outside staircase, a tailor’s shop with a striped awning at street level, and stitched lettering on the roof that reads Itwaar.',
       creatorsTotal: 5,
       weeks: [
         { label: 'Weeks 1 and 2', what: 'Harpreet wears the 3XL to the bank, the gym and a wedding he was not dressed for.', posts: ['harpreet-gill'], lit: 26 },
@@ -277,7 +277,7 @@ export const site: Site = {
         },
         idea: {
           idea: 'The same shirt, on five people, on an ordinary Tuesday. No styling, no clips, no golden hour.',
-          brief: ['Wear it for the whole day.', 'Say your height and size out loud.', 'Show it sitting down.', 'Include one thing that does not fit you.'],
+          brief: ['Wear it for the whole day.', 'Say your height and size out loud.', 'Show it sitting down.', 'Include one thing that does not fit you.', 'Paid partnership label on, and say it in the video.'],
           freedom: 'Where they went on Tuesday was theirs to choose. So was the complaint. We asked for one from each person, and used them to rewrite the size chart.',
         },
         films: [
@@ -301,11 +301,11 @@ export const site: Site = {
         results: [
           { kind: 'rate', label: 'Returns after', top: 1083, bottom: 5700, show: 'percent', how: 'returned orders, divided by orders of this shirt, 1 September to 26 October', note: 'The size chart was rewritten in the same month, so not all of this is ours.' },
           { kind: 'rate', label: 'Returns before', top: 1271, bottom: 4100, show: 'percent', how: 'the same sum for the eight weeks before' },
-          { kind: 'count', label: 'Views', value: 2240000, basis: 'organic and paid', note: '1,310,000 organic and 930,000 paid.' },
-          { kind: 'rate', label: 'Engagement rate', top: 98050, bottom: 1310000, show: 'percent', how: 'likes + comments + saves + shares, divided by views', basis: 'organic' },
-          { kind: 'count', label: 'Saves', value: 24300, basis: 'organic', note: 'People save things they plan to measure.' },
-          { kind: 'rate', label: 'Cost per view', top: 1410000, bottom: 2240000, show: 'rupees', how: 'creator fees + ad spend, divided by all views', basis: 'organic and paid' },
-          { kind: 'count', label: 'Clicks to the product page', value: 41900, basis: 'organic and paid' },
+          { kind: 'count', label: 'Views', value: 1410000, basis: 'organic and paid', note: '480,000 organic and 930,000 paid.' },
+          { kind: 'rate', label: 'Engagement rate', top: 35900, bottom: 480000, show: 'percent', how: 'likes + comments + saves + shares, divided by views', basis: 'organic' },
+          { kind: 'count', label: 'Saves', value: 8900, basis: 'organic', note: 'People save things they plan to measure.' },
+          { kind: 'rate', label: 'Cost per view', top: 1020000, bottom: 1410000, show: 'rupees', how: 'creator fees + ad spend, divided by all views', basis: 'organic and paid' },
+          { kind: 'count', label: 'Clicks to the product page', value: 24000, basis: 'organic and paid' },
         ],
         resultsNote: 'Orders and returns come from the brand’s shop. Orders count as returned if they came back within 21 days. Views come from creator insights and the ad account.',
         rooftop: {
@@ -317,9 +317,9 @@ export const site: Site = {
 
     {
       sample: true,
-      confidential: true, // the client name below never reaches the website
+      confidential: true, // the client name below never reaches the website, and neither do creator names or films
       slug: 'where-it-went',
-      brand: 'Thaili Money',
+      brand: 'Tijori Lane',
       brandWhenPrivate: 'A savings app (name withheld)',
       sign: 'Under wraps',
       name: 'Where It Went',
@@ -338,8 +338,8 @@ export const site: Site = {
         'A miniature 1970s concrete block with a pistachio lattice front and round stair windows. The sign on its roof is covered with a tarpaulin.',
       creatorsTotal: 7,
       weeks: [
-        { label: 'Weeks 1 and 2', what: 'Suresh sir puts his own salary on the blackboard and subtracts it, line by line.', posts: ['suresh-iyer'], lit: 24 },
-        { label: 'Weeks 3 to 5', what: 'Rukhsar shows a nurse’s month. The line that gets everyone is "sent home".', posts: ['rukhsar-shaikh'], lit: 52 },
+        { label: 'Weeks 1 and 2', what: 'A schoolteacher puts his own salary on the blackboard and subtracts it, line by line.', posts: [], lit: 24 },
+        { label: 'Weeks 3 to 5', what: 'Someone on night shifts shows her month. The line that gets everyone is "sent home".', posts: [], lit: 52 },
         { label: 'Weeks 6 and 7', what: 'Five more people open their month. Viewers begin posting their own lists.', posts: [], lit: 80 },
         { label: 'Weeks 8 to 10', what: 'Videos run as ads, but only to people who watched one to the end.', posts: [], lit: 100 },
       ],
@@ -357,40 +357,24 @@ export const site: Site = {
         casting: {
           intro: 'Seven people with ordinary jobs and an audience that knows it.',
           chosen: [
-            { creator: 'suresh-iyer', why: 'A maths teacher. Tamil Nadu already trusts him with its children’s exams.' },
-            { creator: 'rukhsar-shaikh', why: 'She has talked about shifts, sleep and rent for three years. Money was the obvious next chapter.' },
+            { who: 'A schoolteacher', why: 'His town already trusts him with its children’s exams.' },
+            { who: 'Someone who works nights', why: 'She has talked about shifts, sleep and rent for three years. Money was the obvious next chapter.' },
           ],
-          others: 'A wedding drummer, a lab technician, a bus conductor, a junior lawyer and a baker.',
+          others: 'Five more, all paid monthly, all in different trades.',
           notChosen:
             'Finance creators who give stock tips. Partly the rules: a regulated client should not be anywhere near unregistered advice. Mostly the mood: people watch them to feel behind.',
         },
         idea: {
           idea: 'Show one month of your salary, in the order it disappeared.',
           brief: ['Your real categories. Round the amounts if you want to.', 'No advice, no returns, no "you should".', 'The app appears once, doing one thing.', 'Paid partnership label from the first second.'],
-          freedom: 'Creators chose what to reveal and could pull out after seeing their final cut. One did. We paid in full and did not run it.',
+          freedom: 'Creators chose what to reveal and could pull out after seeing their final cut. One person withdrew one video. We paid in full and did not run it.',
         },
-        films: [
-          {
-            file: '01', creator: 'suresh-iyer', title: 'Subtraction',
-            alt: 'A teacher at a blackboard draws a tall column in chalk and rubs it away piece by piece.',
-            captions: ['Today, a simple sum. My salary.', 'Rent. School fees. My brother’s scooter, do not ask.', 'What is left is the lesson.'],
-          },
-          {
-            file: '02', creator: 'rukhsar-shaikh', title: 'Sent home',
-            alt: 'A nurse sits on her bed with an open envelope while small paper notes float out of the window.',
-            captions: ['This is the first of the month. Look how happy she is.', 'This much goes home before I do.', 'I started keeping a little. A very little. It counts.'],
-          },
-          {
-            file: '03', creator: 'suresh-iyer', title: 'The 19th',
-            alt: 'A calendar loses its pages one by one while a jar of coins slowly empties and then starts to fill.',
-            captions: ['Why is it always the 19th?', 'I asked forty colleagues. It is the 19th for them too.', 'Next month, we begin on the 1st.'],
-          },
-        ],
-        contentNote: '16 videos went out from 7 creators. Three are shown here.',
+        films: [],
+        contentNote: 'Sixteen videos went out from seven creators. They are public, so showing them here would tell you who the client is. I can describe them on a call.',
         results: [
-          { kind: 'count', label: 'Views', value: 5100000, basis: 'organic and paid', range: '5 to 6 million' },
-          { kind: 'rate', label: 'Engagement rate', top: 171000, bottom: 2850000, show: 'percent', how: 'likes + comments + saves + shares, divided by views', basis: 'organic', range: '5% to 7%' },
-          { kind: 'rate', label: 'Cost per funded account, compared with the client’s own ads', top: 29, bottom: 100, show: 'percent', how: 'campaign spend divided by funded accounts, against the same sum for the client’s ads in the same ten weeks', basis: 'organic and paid', range: '25% to 33% lower' },
+          { kind: 'count', label: 'Views', value: 3150000, basis: 'organic and paid', range: '3 to 3.5 million' },
+          { kind: 'rate', label: 'Engagement rate', top: 54000, bottom: 900000, show: 'percent', how: 'likes + comments + saves + shares, divided by views', basis: 'organic', range: '5% to 7%' },
+          { kind: 'rate', label: 'Cost per funded account, compared with the client’s own ads', top: 29, bottom: 100, show: 'percent', how: 'campaign spend divided by funded accounts, against the same sum for the client’s ads in the same ten weeks', basis: 'organic and paid', range: '25% to 33% lower', note: 'Includes creator fees. Our ads went to people who had already watched a video, so part of this gap is the audience, not the idea.' },
           { kind: 'count', label: 'Scripts through compliance', value: 17, range: 'All of them, within two rounds' },
         ],
         resultsNote: 'The client has asked for ranges, so these are ranges. A funded account is one with money in it seven days after opening, because an empty account is only a download.',
@@ -448,7 +432,7 @@ export const site: Site = {
         },
         idea: {
           idea: 'No blue sky allowed. Sell the rain, with the sound on.',
-          brief: ['Film what the weather gives you.', 'Include one thing that went wrong.', 'Leave ten seconds without talking.', 'Tell people how long the drive really is.'],
+          brief: ['Film what the weather gives you.', 'Include one thing that went wrong.', 'Leave ten seconds without talking.', 'Tell people how long the drive really is.', 'No sea, no waterfalls, no driving through a weather warning.', 'Paid partnership label on, and say it in the video.'],
           freedom: 'No shot list. If a power cut happened, the power cut was the video. It was the best one.',
         },
         films: [
@@ -472,11 +456,11 @@ export const site: Site = {
         results: [
           { kind: 'rate', label: 'Rooms filled', top: 2019, bottom: 5456, show: 'percent', how: 'nights booked, divided by nights available (88 rooms for 62 nights)', note: 'All bookings, from every source.' },
           { kind: 'rate', label: 'Rooms filled, same months in 2023', top: 764, bottom: 5456, show: 'percent', how: 'the same sum, one year earlier' },
-          { kind: 'count', label: 'Nights booked through creator links', value: 1146, basis: 'organic and paid' },
-          { kind: 'count', label: 'Views', value: 2360000, basis: 'organic and paid', note: '1,720,000 organic and 640,000 paid.' },
-          { kind: 'rate', label: 'Engagement rate', top: 150600, bottom: 1720000, show: 'percent', how: 'likes + comments + saves + shares, divided by views', basis: 'organic' },
-          { kind: 'count', label: 'Saves', value: 48600, basis: 'organic', note: 'In travel, a save is a plan.' },
-          { kind: 'rate', label: 'Cost per night booked', top: 1180000, bottom: 1146, show: 'rupees', how: 'creator fees, travel + ad spend, divided by nights booked through creator links', basis: 'organic and paid' },
+          { kind: 'count', label: 'Nights booked through creator links', value: 690, basis: 'organic and paid' },
+          { kind: 'count', label: 'Views', value: 1340000, basis: 'organic and paid', note: '700,000 organic and 640,000 paid.' },
+          { kind: 'rate', label: 'Engagement rate', top: 61300, bottom: 700000, show: 'percent', how: 'likes + comments + saves + shares, divided by views', basis: 'organic' },
+          { kind: 'count', label: 'Saves', value: 19800, basis: 'organic', note: 'In travel, a save is a plan.' },
+          { kind: 'rate', label: 'Cost per night booked', top: 1180000, bottom: 690, show: 'rupees', how: 'creator fees, travel + ad spend, divided by nights booked through creator links', basis: 'organic and paid' },
         ],
         resultsNote: 'Bookings come from the homestays’ shared calendar. Views come from creator insights, seven days after each post.',
         rooftop: {
@@ -500,7 +484,7 @@ export const site: Site = {
       city: 'Nine cities',
       role: 'Creator strategy and casting, with the studio’s social team',
       line: 'Nine creators, nine sealed envelopes, one clue each. None of them knew the ending either.',
-      headline: { figure: '214,000', words: 'finished episode one on opening weekend. The target was 150,000' },
+      headline: { figure: '214,000', words: 'finished episode one on opening weekend, across everything the studio did' },
       building: 'A curved Art Deco corner with a cinema on the ground floor',
       buildingAlt:
         'A miniature curved Art Deco corner building in cream and coral, with a cinema marquee at street level and tall letters on the roof that read Matinee House.',
@@ -524,11 +508,11 @@ export const site: Site = {
         casting: {
           intro: 'Nine storytellers in nine cities and seven languages, each with an audience that argues.',
           chosen: [
-            { creator: 'kabir-anand', why: 'Tells true crime from his own staircase. 540,000 people already wait for him to finish a sentence.' },
+            { creator: 'kabir-anand', why: 'Tells true crime from his own staircase. About 190,000 people watch each video to hear how he finishes a sentence.' },
             { creator: 'farhan-ansari', why: 'Reads strangers’ letters aloud in Urdu. We gave him one worth reading.' },
             { creator: 'rini-chhangte', why: 'Makes film theories from Aizawl that are longer than some films.' },
           ],
-          others: 'Six more, in Tamil, Bengali, Malayalam, Marathi, Hindi and English.',
+          others: 'Six more, including Suresh Iyer in Tamil, and others in Bengali, Malayalam, Marathi, Hindi and English.',
           notChosen: 'Film page accounts that post trailers all day. Enormous views, and nobody has ever asked one what it thinks.',
         },
         idea: {
@@ -556,11 +540,11 @@ export const site: Site = {
         contentNote: '27 videos from 9 creators. Three are shown here.',
         results: [
           { kind: 'count', label: 'Finished episode one, opening weekend', value: 214000, after: ' accounts', basis: 'organic and paid', note: 'From the studio. Everything the studio did counts here, not only creators. The target was 150,000.' },
-          { kind: 'count', label: 'Views', value: 9640000, basis: 'organic and paid', note: '6,480,000 organic and 3,160,000 paid.' },
-          { kind: 'rate', label: 'Engagement rate', top: 505600, bottom: 6480000, show: 'percent', how: 'likes + comments + saves + shares, divided by views', basis: 'organic' },
-          { kind: 'count', label: 'Comments', value: 64800, basis: 'organic' },
+          { kind: 'count', label: 'Views', value: 5590000, basis: 'organic and paid', note: '2,430,000 organic and 3,160,000 paid.' },
+          { kind: 'rate', label: 'Engagement rate', top: 189540, bottom: 2430000, show: 'percent', how: 'likes + comments + saves + shares, divided by views', basis: 'organic' },
+          { kind: 'count', label: 'Comments', value: 24300, basis: 'organic' },
           { kind: 'rate', label: 'Comments that were theories', top: 612, bottom: 1000, show: 'percent', how: 'theories, divided by 1,000 comments picked at random and read by hand', basis: 'organic' },
-          { kind: 'rate', label: 'Cost per view', top: 5200000, bottom: 9640000, show: 'rupees', how: 'creator fees + ad spend, divided by all views', basis: 'organic and paid' },
+          { kind: 'rate', label: 'Cost per view', top: 5200000, bottom: 5590000, show: 'rupees', how: 'creator fees + ad spend, divided by all views', basis: 'organic and paid' },
           { kind: 'count', label: 'Clicks to the series page', value: 118000, basis: 'organic and paid' },
         ],
         resultsNote: 'Views come from creator insights and the ad account, up to 7 February. Viewing figures come from the studio.',
@@ -575,23 +559,25 @@ export const site: Site = {
   /* ------------------------------------------------------ THE CREATORS --
      Public information only. Never add fees, phone numbers, private emails
      or contract terms here.
+     `film` borrows a film from a campaign. A file of their own in
+     /public/creators/<slug>/ is used first.
      Average views: the last six posts that are at least a week old, leaving
      out pinned and boosted ones. */
   creators: [
-    { sample: true, slug: 'ira-fonseca', name: 'Ira Fonseca', niche: 'Beauty', languages: ['English', 'Hindi'], city: 'Mumbai', followers: 48000, averageViews: 40000, best: 'Reviews a product as if she is about to return it. The ones she keeps sell out.', film: { campaign: 'four-oclock-face', file: '01' } },
-    { sample: true, slug: 'tanvi-reddi', name: 'Tanvi Reddi', niche: 'Beauty', languages: ['Telugu', 'English'], city: 'Hyderabad', followers: 82000, averageViews: 65000, best: 'Tests make-up in real heat, then lets her mother give the verdict.', film: { campaign: 'four-oclock-face', file: '02' } },
+    { sample: true, slug: 'ira-fonseca', name: 'Ira Fonseca', niche: 'Beauty', languages: ['English', 'Hindi'], city: 'Mumbai', followers: 48000, averageViews: 19000, best: 'Reviews a product as if she is about to return it. The ones she keeps sell out.', film: { campaign: 'four-oclock-face', file: '01' } },
+    { sample: true, slug: 'tanvi-reddi', name: 'Tanvi Reddi', niche: 'Beauty', languages: ['Telugu', 'English'], city: 'Hyderabad', followers: 82000, averageViews: 31000, best: 'Tests make-up in real heat, then lets her mother give the verdict.', film: { campaign: 'four-oclock-face', file: '02' } },
     { sample: true, slug: 'omkar-jadhav', name: 'Omkar Jadhav', niche: 'Food', languages: ['Marathi', 'Hindi'], city: 'Pune', followers: 6200, averageViews: 14000, best: 'Can describe bad dal in forty different ways. More people watch him than follow him.', film: { campaign: 'mess-food-rescue', file: '01' } },
     { sample: true, slug: 'nandini-pillai', name: 'Nandini Pillai', niche: 'Food', languages: ['Malayalam', 'English'], city: 'Bengaluru', followers: 3900, averageViews: 9000, best: 'Match commentary for lunch. She has never once run out of breath.', film: { campaign: 'mess-food-rescue', file: '02' } },
-    { sample: true, slug: 'meenal-shah', name: 'Meenal Shah', niche: 'Food', languages: ['Gujarati', 'Hindi'], city: 'Ahmedabad', followers: 23000, averageViews: 30000, best: 'Explains things once, slowly, and you never forget them.', film: { campaign: 'mess-food-rescue', file: '03' } },
-    { sample: true, slug: 'harpreet-gill', name: 'Harpreet Gill', niche: 'Fashion', languages: ['Punjabi', 'Hindi'], city: 'Delhi', followers: 112000, averageViews: 95000, best: 'Makes a 3XL fitting feel like a season finale.', film: { campaign: 'one-shirt-five-tuesdays', file: '01' } },
-    { sample: true, slug: 'mitali-sen', name: 'Mitali Sen', niche: 'Fashion', languages: ['Bengali', 'English'], city: 'Kolkata', followers: 64000, averageViews: 55000, best: 'Tells you what does not fit before you ask. It is why people buy what does.', film: { campaign: 'one-shirt-five-tuesdays', file: '02' } },
-    { sample: true, slug: 'suresh-iyer', name: 'Suresh Iyer', niche: 'Everyday money', languages: ['Tamil', 'English'], city: 'Chennai', followers: 210000, averageViews: 180000, best: 'Turns any subject into a sum, and any sum into a story.', film: { campaign: 'where-it-went', file: '01' } },
-    { sample: true, slug: 'rukhsar-shaikh', name: 'Rukhsar Shaikh', niche: 'Working life', languages: ['Hindi', 'Urdu'], city: 'Mumbai', followers: 57000, averageViews: 70000, best: 'Says the quiet thing about work at 4 am, when everyone is honest.', film: { campaign: 'four-oclock-face', file: '03' } },
+    { sample: true, slug: 'meenal-shah', name: 'Meenal Shah', niche: 'Food', languages: ['Gujarati', 'Hindi'], city: 'Ahmedabad', followers: 23000, averageViews: 18000, best: 'Explains things once, slowly, and you never forget them.', film: { campaign: 'mess-food-rescue', file: '03' } },
+    { sample: true, slug: 'harpreet-gill', name: 'Harpreet Gill', niche: 'Fashion', languages: ['Punjabi', 'Hindi'], city: 'Delhi', followers: 112000, averageViews: 38000, best: 'Makes a 3XL fitting feel like a season finale.', film: { campaign: 'one-shirt-five-tuesdays', file: '01' } },
+    { sample: true, slug: 'mitali-sen', name: 'Mitali Sen', niche: 'Fashion', languages: ['Bengali', 'English'], city: 'Kolkata', followers: 64000, averageViews: 27000, best: 'Tells you what does not fit before you ask. It is why people buy what does.', film: { campaign: 'one-shirt-five-tuesdays', file: '02' } },
+    { sample: true, slug: 'suresh-iyer', name: 'Suresh Iyer', niche: 'Storytelling', languages: ['Tamil', 'English'], city: 'Chennai', followers: 210000, averageViews: 74000, best: 'A retired station master who can turn any mystery into a timetable.', film: { campaign: '', file: '' }, alsoWorkedOn: ['nine-doors'] },
+    { sample: true, slug: 'rukhsar-shaikh', name: 'Rukhsar Shaikh', niche: 'Working life', languages: ['Hindi', 'Urdu'], city: 'Mumbai', followers: 57000, averageViews: 36000, best: 'Says the quiet thing about work at 4 am, when everyone is honest.', film: { campaign: 'four-oclock-face', file: '03' } },
     { sample: true, slug: 'devika-naik', name: 'Devika Naik', niche: 'Travel', languages: ['Konkani', 'Marathi'], city: 'Ratnagiri', followers: 39000, averageViews: 60000, best: 'Records places so well that people leave the sound on.', film: { campaign: 'come-when-its-raining', file: '01' } },
-    { sample: true, slug: 'the-pereiras', name: 'The Pereiras', niche: 'Travel', languages: ['English', 'Konkani'], city: 'Margao', followers: 128000, averageViews: 90000, best: 'Family travel with the parents’ tantrums left in.', film: { campaign: 'come-when-its-raining', file: '02' } },
-    { sample: true, slug: 'kabir-anand', name: 'Kabir Anand', niche: 'Storytelling', languages: ['Hindi'], city: 'Delhi', followers: 540000, averageViews: 430000, best: 'The pause. Nobody else can hold one for that long.', film: { campaign: 'nine-doors', file: '01' } },
-    { sample: true, slug: 'farhan-ansari', name: 'Farhan Ansari', niche: 'Storytelling', languages: ['Urdu', 'Hindi'], city: 'Lucknow', followers: 96000, averageViews: 85000, best: 'Reads strangers’ letters as if they were addressed to you.', film: { campaign: 'nine-doors', file: '02' } },
-    { sample: true, slug: 'rini-chhangte', name: 'Rini Chhangte', niche: 'Film', languages: ['Mizo', 'English'], city: 'Aizawl', followers: 71000, averageViews: 75000, best: 'Builds a theory so carefully that you go back and watch the film again.', film: { campaign: 'nine-doors', file: '03' } },
+    { sample: true, slug: 'the-pereiras', name: 'The Pereiras', niche: 'Travel', languages: ['English', 'Konkani'], city: 'Margao', followers: 128000, averageViews: 41000, best: 'Family travel with the parents’ tantrums left in.', film: { campaign: 'come-when-its-raining', file: '02' } },
+    { sample: true, slug: 'kabir-anand', name: 'Kabir Anand', niche: 'Storytelling', languages: ['Hindi'], city: 'Delhi', followers: 540000, averageViews: 190000, best: 'The pause. Nobody else can hold one for that long.', film: { campaign: 'nine-doors', file: '01' } },
+    { sample: true, slug: 'farhan-ansari', name: 'Farhan Ansari', niche: 'Storytelling', languages: ['Urdu', 'Hindi'], city: 'Lucknow', followers: 96000, averageViews: 52000, best: 'Reads strangers’ letters as if they were addressed to you.', film: { campaign: 'nine-doors', file: '02' } },
+    { sample: true, slug: 'rini-chhangte', name: 'Rini Chhangte', niche: 'Film', languages: ['Mizo', 'English'], city: 'Aizawl', followers: 71000, averageViews: 44000, best: 'Builds a theory so carefully that you go back and watch the film again.', film: { campaign: 'nine-doors', file: '03' } },
   ],
 
   /* -------------------------------------------------- THE CASTING CALL -- */
@@ -620,7 +606,7 @@ export const site: Site = {
         mine: [
           { id: 'behnein', why: 'They go first. A cooker that does not whistle means two sisters-in-law can finally hear each other, which is the problem. The product is the punchline, so nobody has to mention "features".' },
           { id: 'sunita', why: 'She goes second and answers the question the joke raises: without a whistle, how do I know it is done? A cook they trust, in the cities we need.' },
-          { id: 'gadget', why: 'He goes last. ₹2,400 is a purchase people look up. His review will still be found in six months, and I would rather it was him than a stranger.' },
+          { id: 'gadget', why: 'He goes last. ₹2,400 is a purchase people look up. It goes on YouTube, where people search before they spend it.' },
         ],
         mistake: { id: 'rohan', why: 'Chef Rohan is the name that gets a nod in the meeting. For what he would probably cost, we would get about 60,000 views, and 62% of them would be in Delhi, Mumbai or another country. He also has a restaurant kitchen. Nobody in it has ever waited for a whistle.' },
         closing: 'If you swapped Gadget Ghar for Nani, I would argue with you, and enjoy it.',
@@ -640,7 +626,7 @@ export const site: Site = {
           { id: 'crying', name: 'Crying at the Movies', what: 'Watches sad films, reviews them in tears', followers: 122000, averageViews: 140000, audience: '70% women, most of them 18 to 27', comments: 'People describe where they cried', ads: '1 post in 20', note: 'Her viewers already watch her eyes. That is where our whole story is.' },
           { id: 'soft', name: 'Soft Hours', what: 'Slow, pretty bedroom films', followers: 480000, averageViews: 390000, audience: '61% women of 18 to 24, all India', comments: '"What is the song?"', ads: '1 post in 6', note: 'Great numbers, right audience, and in forty videos nobody asked about anything except the song.' },
           { id: 'abhinaya', name: 'Revathi Kannan', what: 'Bharatanatyam practice and make-up', followers: 57000, averageViews: 50000, audience: '64% Tamil Nadu and Kerala', comments: 'Ask how her eyes survive two hours', ads: '1 post in 18', note: 'Her eyes are her instrument, she sweats for two hours, and people already ask how the make-up stays on.' },
-          { id: 'doctor', name: 'Dr Kavya, eye doctor', what: 'What not to put near your eyes', followers: 96000, averageViews: 110000, audience: '54% women, mostly 25 to 40', comments: 'Real medical questions', ads: 'Never', note: 'She never does ads, and a doctor should not start with ours. I would pay her to read the safety tests before any creator opens the box. No tests, no filming.' },
+          { id: 'doctor', name: 'Dr Kavya, eye doctor', what: 'What not to put near your eyes', followers: 96000, averageViews: 110000, audience: '54% women, mostly 25 to 40', comments: 'Real medical questions', ads: 'Never', note: 'The safety tests are done and I have read them. But she never takes ads, and a doctor selling make-up is a line I would not ask her to cross.' },
           { id: 'room14', name: 'Hostel Room 14', what: 'Four roommates, one mirror', followers: 18000, averageViews: 50000, audience: '69% women of 18 to 22, Pune and Bengaluru', comments: 'Mostly inside jokes', ads: 'None yet', note: 'Lovely, but there are only eleven posts so far. I would pay them for one small video next season, and leave the inside jokes alone.' },
           { id: 'looks', name: 'Bollywood Looks Daily', what: 'Clips of actors’ make-up', followers: 1100000, averageViews: 640000, audience: '72% India', comments: 'Arguments about actors', ads: '1 post in 4', note: 'It is not a person, and it does not own the clips. Two reasons, and either is enough.' },
         ],
@@ -672,9 +658,9 @@ export const site: Site = {
           { id: 'streets', name: 'Safe Streets Daily', what: 'Reposts frightening street footage', followers: 520000, averageViews: 480000, audience: '58% women, all India', comments: 'Angry and afraid', ads: '1 post in 7', note: 'The views come from fear. Stand next to that and you have told women exactly where bad things happen.' },
         ],
         mine: [
-          { id: 'lakshmi', why: 'She takes the bus anyway. One honest journey, door to door, including the boarding point at 10.40 pm, which is the part everyone actually worries about.' },
+          { id: 'lakshmi', why: 'She takes the bus anyway. One honest journey, door to door, including the boarding point at 10.40 pm, which is the part everyone actually worries about. Posted days later, with no date or seat number.' },
           { id: 'amma', why: 'Plenty of night buses begin with a phone call home. This is that phone call, and it is funny, so it gets sent to the person who needs it.' },
-          { id: 'chandrika', why: 'She rides first. We pay for her time, she says so, and the fee is the same if she hates it. No script, no approval. If the client will not agree to that, I have learned something important about the client.' },
+          { id: 'chandrika', why: 'She rides first. We pay for her ticket and her time, she says so on screen, and the fee is the same if she hates it. No script, no approval. If the client says no to that, we should fix the bus first.' },
         ],
         mistake: { id: 'streets', why: 'Safe Streets Daily looks perfect on a spreadsheet: women, safety, nearly half a million views. But its audience is there to be frightened, and a brand that appears in that feed borrows the feeling. Good numbers, wrong emotion. No spreadsheet has a column for that, so I read the comments.' },
         closing: 'If you chose Solo at Sixty, I would ask the client for more money and try to give you four.',
@@ -718,7 +704,7 @@ export const site: Site = {
       { id: 'notes', name: 'The wall of notes', story: 'Real comments that made me laugh or changed my mind. The best one says "I don’t even like pickle and I have ordered pickle."' },
       { id: 'plant', name: 'The money plant', story: 'A present from a client. No money so far, but it does nothing for months and then there is a leaf, which is also how most good accounts grow.' },
       { id: 'steel', name: 'The steel tins', story: 'Labelled turmeric, chilli and salt. They contain cables, SIM cards and lapel microphones. Guests cook at their own risk.' },
-      { id: 'ledger', name: 'The notebook', story: 'Every campaign that went wrong gets one page. It is the most useful thing I own, and no, you may not read it.' },
+      { id: 'ledger', name: 'The notebook', story: 'Every campaign that went wrong gets one page. It is the most useful thing I own. Ask me about page four.' },
     ],
     timeline: [
       { when: '2023 to now', what: 'Independent influencer marketing specialist, Mumbai', learned: 'How to say no to a budget.' },
