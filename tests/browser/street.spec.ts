@@ -70,9 +70,9 @@ test('bells: ring, filter, and nobody home', async ({ page }) => {
   await page.locator('[data-bell="devika-naik"]').click();
   await expect(page.locator('#r-devika-naik')).toBeVisible();
   await expect(page.locator('.resident:visible')).toHaveCount(1);
-  await page.getByLabel('Subject').selectOption('Food');
+  await page.getByRole('combobox', { name: 'Subject' }).selectOption('Food');
   await expect(page.locator('[data-bell]:visible')).toHaveCount(3);
-  await page.getByLabel('Language').selectOption('Mizo');
+  await page.getByRole('combobox', { name: 'Language' }).selectOption('Mizo');
   await expect(page.locator('[data-nobody]')).toBeVisible();
 });
 
@@ -108,6 +108,9 @@ test('never more films at once than allowed, and the page always scrolls', async
   for (let i = 0; i < 26; i++) {
     await page.mouse.move(200, 420);
     await page.mouse.wheel(0, 900);
+    // A slow machine may answer late, but every turn of the wheel must move the page.
+    const from = last;
+    await page.waitForFunction((y) => scrollY > y || scrollY + innerHeight >= document.documentElement.scrollHeight - 4, from, { timeout: 3000 });
     await page.waitForTimeout(260);
     const now = await page.evaluate(() => ({ y: scrollY, end: scrollY + innerHeight >= document.documentElement.scrollHeight - 4, playing: [...document.querySelectorAll('video')].filter((v) => !v.paused).length + Number(document.querySelector<HTMLElement>('[data-stage]')?.dataset['films'] ?? 0) }));
     expect(now.playing).toBeLessThanOrEqual(limit);

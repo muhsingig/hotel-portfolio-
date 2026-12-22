@@ -377,9 +377,9 @@ export const site: Site = {
         films: [],
         contentNote: 'Sixteen videos went out from seven creators. They are public, so showing them here would tell you who the client is. I can describe them on a call.',
         results: [
+          { kind: 'rate', label: 'Cost per funded account, compared with the client’s own ads', top: 29, bottom: 100, show: 'percent', how: 'campaign spend divided by funded accounts, against the same sum for the client’s ads in the same ten weeks', basis: 'organic and paid', range: '25% to 33% lower', note: 'Includes creator fees. Our ads went to people who had already watched a video, so part of this gap is the audience, not the idea.' },
           { kind: 'count', label: 'Views', value: 3150000, basis: 'organic and paid', range: '3 to 3.5 million' },
           { kind: 'rate', label: 'Engagement rate', top: 54000, bottom: 900000, show: 'percent', how: 'likes + comments + saves + shares, divided by views', basis: 'organic', range: '5% to 7%' },
-          { kind: 'rate', label: 'Cost per funded account, compared with the client’s own ads', top: 29, bottom: 100, show: 'percent', how: 'campaign spend divided by funded accounts, against the same sum for the client’s ads in the same ten weeks', basis: 'organic and paid', range: '25% to 33% lower', note: 'Includes creator fees. Our ads went to people who had already watched a video, so part of this gap is the audience, not the idea.' },
           { kind: 'count', label: 'Scripts through compliance', value: 17, range: 'All of them, within two rounds' },
         ],
         resultsNote: 'The client has asked for ranges, so these are ranges. A funded account is one with money in it seven days after opening, because an empty account is only a download.',
