@@ -84,7 +84,9 @@ export async function createWorld(stage: HTMLElement, data: StreetData, hooks: W
   const middle = (h: (typeof homes)[number]): number => Math.hypot(h.col - grid.cols / 2, h.row - grid.rows * 0.62);
   const first = homes.filter((h) => grid.mask[h.id]).reduce((a, h) => (middle(h) < middle(a) ? h : a));
   const steps = fitTo(spread(graph, [{ home: first.id, at: 0 }]), 4.2);
-  let nameTime = calm && !(still === 'street' && query.get('share') === '0') ? 99 : 0, begun = calm, nameShare = 0;
+  /** `?still=street&dark` is the first picture people see: one window lit, and nobody has said anything yet. */
+  const settled = calm && !query.has('dark');
+  let nameTime = settled ? 99 : 0, begun = settled, nameShare = 0;
   const visitors = new Set<number>();
   /** Everyone else in the building lights when the front door opens, nearest the door first. */
   const fromDoor = homes.map((h) => Math.hypot(h.col - (grid.cols - 1) / 2, h.row - grid.rows) / Math.hypot(grid.cols / 2, grid.rows));
@@ -184,7 +186,11 @@ export async function createWorld(stage: HTMLElement, data: StreetData, hooks: W
     }
     if (s.id === 'flat') {
       const story = s.el.querySelector<HTMLElement>('.story')?.offsetHeight ?? 90;
-      return fit({ x0: at('flat') - FLAT.half, x1: at('flat') + FLAT.half, y0: -0.25, y1: FLAT.top }, small() ? across(0, 1, 60, view - story - 30) : across(0.03, 0.97, 64, view - story * 0.5 - 26), W, H, 26, 0.5);
+      if (small()) { // A phone stands closer and strolls from the sofa to the kitchen.
+        const wide = 6.9, x = at('flat') - FLAT.half + 0.1 + (FLAT.half * 2 - 0.2 - wide) * ease((p - 0.12) / 0.76);
+        return fit({ x0: x, x1: x + wide, y0: -0.25, y1: FLAT.top }, across(0, 1, 60, view - story - 30), W, H, 26, 0.5);
+      }
+      return fit({ x0: at('flat') - FLAT.half, x1: at('flat') + FLAT.half, y0: -0.25, y1: FLAT.top }, across(0.03, 0.97, 64, view - story * 0.5 - 26), W, H, 26, 0.5);
     }
     if (s.id === 'door') {
       const near = fit({ x0: -2.6, x1: 2.6, y0: -0.6, y1: 4.7 }, small() ? across(0, 1, 60, view * 0.93) : across(0.25, 0.75, 60, view * 0.96), W, H, 60, 0.35);
@@ -377,7 +383,7 @@ export async function createWorld(stage: HTMLElement, data: StreetData, hooks: W
     if (!begun && current === 'street') { const q = plots.get('home')!.drawn.panes.find((o) => o.col === first.col && o.row === first.row)!; const { x, y: py } = project(shot, [q.x, q.y, q.z], 0, 0, W, H); hooks.firstWindow({ x, y: py }); }
     if (current === 'flat') {
       const p = plots.get('flat'), spots: Record<string, { x: number; y: number; shown: boolean }> = {};
-      if (p) { const top = document.querySelector('.hotspots')?.getBoundingClientRect().top ?? 0; for (const o of p.drawn.spots) { const q = project(shot, [o.at[0] + p.x, o.at[1], o.at[2]], 0, 0, W, H); spots[o.id] = { x: Math.min(W - 44, Math.max(44, q.x)), y: q.y - top, shown: true }; } hooks.objects(spots); objectsShown = true; }
+      if (p) { const top = document.querySelector('.hotspots')?.getBoundingClientRect().top ?? 0; for (const o of p.drawn.spots) { const q = project(shot, [o.at[0] + p.x, o.at[1], o.at[2]], 0, 0, W, H); spots[o.id] = { x: Math.min(W - 58, Math.max(58, q.x)), y: q.y - top, shown: q.x > 36 && q.x < W - 36 }; } hooks.objects(spots); objectsShown = true; }
     } else if (objectsShown) { objectsShown = false; hooks.objects({}); }
   }
 

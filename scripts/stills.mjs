@@ -34,14 +34,14 @@ const pack = async (png, type, quality) => Buffer.from(await lab.evaluate(async 
   const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext('2d').drawImage(i, 0, 0);
   return c.toDataURL(t, q).split(',')[1];
 }, [png.toString('base64'), type, quality]), 'base64');
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const esc = (s) => String(s).replace(/(\w)'(\w)/g, '$1’$2').replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 /** A share image: the photograph with words on cut paper, 1200 by 630. */
-async function card(name, png, title, line) {
+async function card(name, png, title, line, width = 530, top = 50) {
   await lab.setViewportSize({ width: 1200, height: 630 });
   await lab.setContent(`<style>@font-face{font-family:S;src:url(${font('shrikhand.woff2')})}@font-face{font-family:A;src:url(${font('albert.woff2')});font-weight:100 900}
     body{margin:0;width:1200px;height:630px;background:url(data:image/png;base64,${png.toString('base64')}) center/cover;font-family:A;color:#1A1D24}
-    div{position:absolute;left:56px;top:50%;transform:translateY(-50%);width:530px}
+    div{position:absolute;left:56px;top:${top}%;transform:translateY(-50%);width:${width}px}
     h1{font:400 66px/1.32 S;margin:0 0 18px}p{font-size:30px;line-height:1.55;font-weight:550;margin:0}
     span{background:#FFF6E6;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:5px 16px}p span{padding:5px 14px}</style>
     <div><h1><span>${esc(title)}</span></h1><p><span>${esc(line)}</span></p></div>`);
@@ -51,8 +51,9 @@ async function card(name, png, title, line) {
 }
 
 try {
-  if (wanted('street')) for (const [n, w, h, s] of [['street-phone', 412, 892, 2], ['street-desktop', 1600, 1000, 1]]) {
-    const { png } = await shoot('street', w, h, s, '&share=0'), out = await pack(png, 'image/webp', n.endsWith('phone') ? 0.68 : 0.74);
+  // Two of each: one lit window for the first paint, the whole name for visitors without 3D.
+  if (wanted('street')) for (const [n, w, h, s, q] of [['street-phone', 412, 892, 2, ''], ['street-desktop', 1600, 1000, 1, ''], ['dusk-phone', 412, 892, 2, '&dark'], ['dusk-desktop', 1600, 1000, 1, '&dark']]) {
+    const { png } = await shoot('street', w, h, s, q), out = await pack(png, 'image/webp', n.endsWith('phone') ? 0.68 : 0.74);
     writeFileSync(file(`stills/${n}.webp`), out); console.log(`stills/${n}.webp`, kb(out));
   }
   if (wanted('flat')) {
@@ -66,5 +67,5 @@ try {
     writeFileSync(file(`stills/${slug}.webp`), out); console.log(`stills/${slug}.webp`, kb(out));
     await card(slug, (await shoot(slug, 1200, 630, 1.5, '&side=right')).png, c.name, `${c.headline.figure} ${c.headline.words}`);
   }
-  if (wanted('og-home')) await card('home', (await shoot('street', 1200, 630, 1.5, '&hour=0.12')).png, site.person.name, site.person.pitch);
+  if (wanted('og-home')) await card('home', (await shoot('street', 1200, 630, 1.5, '&hour=0.12')).png, site.person.name, site.person.pitch, 420, 36);
 } finally { await browser.close(); }

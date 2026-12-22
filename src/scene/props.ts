@@ -42,7 +42,7 @@ export function airCon(b: Builder, x: number, y: number, z: number): void {
 /** Washing on a line. Kinds: shirts, a sari, towels, and somebody's very large shorts. */
 export function laundry(b: Builder, a: P3, c: P3, rnd: Rnd, scale = 1, sag = 0.12): void {
   b.paint('#D8C7A8', MAT.wood).wire(a, c, sag, 0.013);
-  const len = c[0] - a[0], dyes = [INK.cream, INK.coral, INK.pistachio, INK.teal, INK.butter, INK.rose, '#FFF6E6', INK.apricot];
+  const len = c[0] - a[0], dyes = [INK.cream, INK.coral, INK.pistachio, '#6FA3A0', INK.butter, INK.rose, '#FFF6E6', INK.apricot];
   let x = 0.12 * scale;
   while (x < len - 0.2 * scale) {
     const kind = rnd(), w = (kind < 0.4 ? 0.34 : kind < 0.6 ? 0.5 : kind < 0.75 ? 0.72 : 0.36) * scale;

@@ -63,7 +63,7 @@ main, footer { position: relative; z-index: 1; }
 .result strong { font: 400 30px/1.05 var(--display); color: var(--brick); margin-right: 4px; }
 .role { font-size: 15px; margin-top: 8px; }
 .actions { display: flex; gap: 10px; margin-top: 14px; }
-.actions .button { flex: 1; padding-inline: 12px; font-size: 16px; }
+.actions .button { flex: 1 1 auto; padding-inline: 12px; font-size: 16px; white-space: nowrap; }
 .actions .plain { background: var(--butter); }
 .card details { margin-top: 4px; }
 summary { cursor: pointer; padding: 11px 0; font-weight: 600; font-size: 16px; }
@@ -228,12 +228,13 @@ legend { font-weight: 650; font-size: 20px; margin-bottom: 14px; padding: 0; }
 @media (min-width: 760px) { .notice ol { grid-template-columns: 1fr 1fr; gap: 34px 56px; } .letterboxes { grid-template-columns: 1fr 1fr; align-items: start; } .letterbox:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 
 /* ---- My place ---- */
-.flat-view { position: relative; min-height: 118svh; }
-.hotspots { position: sticky; top: 0; height: 100svh; }
+.flat-view { position: relative; min-height: 118svh; display: flex; flex-direction: column; }
+@media (max-aspect-ratio: 4/5) { .flat-view { min-height: 210svh; } }
+.hotspots { flex: none; overflow: clip; position: sticky; top: 0; height: 100svh; }
 .hotspot { position: absolute; left: 0; top: 0; min-width: 48px; min-height: 48px; border: 0; background: none; transform: translate(-50%, -50%); display: grid; place-items: center; }
 .hotspot span { background: var(--cream); color: var(--ink); padding: 5px 11px; border-radius: 5px; font-weight: 600; font-size: 15px; white-space: nowrap; transition: background-color .2s; }
 .hotspot:hover span, .hotspot[aria-pressed=true] span { background: var(--butter); }
-.story { position: sticky; bottom: 16px; margin: -18svh auto 0; width: min(560px, calc(100% - 24px)); background: var(--cream); padding: 16px 20px; border-radius: 6px; font-size: 18px; line-height: 1.42; min-height: 60px; }
+.story { position: sticky; bottom: 16px; margin: auto auto 16px; width: min(560px, calc(100% - 24px)); background: var(--cream); padding: 16px 20px; border-radius: 6px; font-size: 18px; line-height: 1.42; min-height: 60px; }
 .story b { font: 400 22px/1.2 var(--display); display: block; margin-bottom: 2px; }
 .me { background: #fbe2c6; padding: clamp(56px, 8vw, 120px) var(--edge); }
 .me-inner { max-width: 1180px; margin: auto; display: grid; gap: 30px; }
@@ -275,6 +276,7 @@ footer { background: var(--teal); color: var(--cream); padding: 26px var(--edge)
 .no-scene .billboard { min-height: 0; padding-block: 18svh; gap: 40px; }
 .no-scene .opening { min-height: 0; padding-block: 14svh 8svh; }
 .no-scene .flat-view { min-height: 0; } .no-scene .hotspots { position: absolute; inset: 0; height: auto; } .no-scene .story { position: relative; margin: 12px auto; bottom: auto; }
+@media (max-aspect-ratio: 4/5) { .no-scene .hotspots { position: static; display: flex; flex-wrap: wrap; gap: 0 4px; justify-content: center; padding: 10px 12px 0; } .no-scene .hotspot { position: static; transform: none; } }
 .no-scene .door { min-height: 0; } .no-scene .door-space { height: 34svh; }
 @media (min-aspect-ratio: 4/5) { .no-scene .building { flex-direction: row; align-items: center; gap: 40px; max-width: 1200px; margin-inline: auto; } .no-scene .building .flat-picture { width: 50%; } .no-scene .building.right { flex-direction: row-reverse; } .no-scene .card { margin: 0; flex: 1; width: auto; } }
 

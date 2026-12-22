@@ -109,6 +109,8 @@ const canDraw = (): boolean => {
 function flatVersion(): void {
   root.classList.remove('has-scene');
   root.classList.add('no-scene');
+  // Nobody will spread the light here, so show the street with the name already lit.
+  for (const e of document.querySelectorAll<HTMLElement>('.poster [data-lit]')) e.setAttribute(e.tagName === 'SOURCE' ? 'srcset' : 'src', e.dataset['lit']!);
   const places: Record<string, [number, number]> = JSON.parse($('[data-hotspots]')?.dataset['places'] ?? '{}');
   for (const s of spots) { const p = places[s.dataset['object'] ?? '']; if (p) { s.style.left = `${p[0]}%`; s.style.top = `${p[1]}%`; } }
 }

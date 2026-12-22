@@ -21,10 +21,10 @@ function bar(): Html {
 }
 
 function street(): Html {
-  const poster = still('street-desktop');
-  const tall = still('street-phone');
+  const poster = still('dusk-desktop'), tall = still('dusk-phone');
+  const lit = still('street-desktop'), litTall = still('street-phone');
   return html`<section class="street" id="top" data-station="street" aria-label="Introduction">
-    ${poster && html`<picture class="poster" aria-hidden="true"><source media="(max-aspect-ratio: 4/5)" srcset="${raw(tall ?? poster)}"><img src="${raw(poster)}" alt="" fetchpriority="high"></picture>`}
+    ${poster && html`<picture class="poster" aria-hidden="true"><source media="(max-aspect-ratio: 4/5)" srcset="${raw(tall ?? poster)}" data-lit="${raw(litTall ?? lit ?? poster)}"><img src="${raw(poster)}" data-lit="${raw(lit ?? poster)}" alt="" fetchpriority="high"></picture>`}
     <div class="street-words">
       <h1>${person.name}</h1>
       <p class="title">${person.title}, ${person.city}</p>
@@ -267,8 +267,8 @@ export function home(): Page {
       films: c.story.films.map((f) => ({ creator: f.creator, ...filmFiles(c.slug, f.file) })),
     })),
   };
-  const phone = still('street-phone');
-  const desktop = still('street-desktop');
+  const phone = still('dusk-phone');
+  const desktop = still('dusk-desktop');
   return shell({
     path: '/', title: `${person.name}, ${person.title}`, description: `${person.pitch} ${person.summary}`,
     image: share('home'), imageAlt: `A miniature apartment building at dusk whose lit windows spell ${person.name}.`,
