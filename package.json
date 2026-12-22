@@ -13,7 +13,8 @@
     "test": "vitest run",
     "test:browser": "playwright test",
     "films": "node scripts/films.mjs",
-    "stills": "node scripts/stills.mjs"
+    "stills": "node scripts/stills.mjs",
+    "speed": "node scripts/lighthouse.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",

@@ -54,6 +54,7 @@ Look at the finished site first with `npm run preview`.
 | `npm run lint` | Code style |
 | `npm test` | The spread of light, the sums, and that confidential work stays confidential |
 | `npm run test:browser` | The real site in a browser, on phone and desktop. Run `npm run build` first |
+| `npm run speed -- desktop / /quick` | Lighthouse scores for the pages you name (`phone` or `desktop`). Run `npm run build` first, and close other programs: a busy computer lowers the speed score |
 
 ## Where things are
 
