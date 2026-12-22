@@ -13,6 +13,8 @@ export async function open(browser, size, extra = {}) {
     viewport: { width, height }, deviceScaleFactor, hasTouch: touch, isMobile: touch, ...extra,
   });
   const page = await context.newPage();
+  // Other people may be saving files. Do not let the dev server reload the page half way through a picture.
+  await page.routeWebSocket(/.*/, () => {});
   page.problems = [];
   page.on('pageerror', (e) => page.problems.push('error: ' + e.message));
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') page.problems.push(m.type() + ': ' + m.text().slice(0, 1500)); });

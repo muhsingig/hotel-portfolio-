@@ -141,7 +141,7 @@ export class Shade {
     this.uniforms = {
       ...light.uniforms, uShadow: { value: depth as Texture }, uRelief: { value: this.relief.texture }, uSunMatrix: { value: new Matrix4() },
       uReliefBox: { value: new Vector4() }, uLamp: { value: new Vector4(...lamp, 0) }, uCentre: { value: centre }, uLane: { value: 0 },
-      uShops: { value: 0 }, uSignOn: { value: 0 }, uDoor: { value: 0 },
+      uShops: { value: 0 }, uSignOn: { value: 0 }, uDoor: { value: 0 }, uRoom: { value: 0 },
     };
   }
 

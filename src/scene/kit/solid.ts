@@ -47,7 +47,7 @@ const FRAGMENT = /* glsl */ `
 precision highp float; precision highp sampler2DShadow;
 in vec3 vP, vN, vC; in vec4 vE; in vec2 vF; in float vTone; flat in int vMat;
 out vec4 color;
-uniform sampler2D uLit, uSigns; uniform vec2 uLitSize; uniform float uSignOn, uDoor;
+uniform sampler2D uLit, uSigns; uniform vec2 uLitSize; uniform float uSignOn, uDoor, uRoom;
 ${LIGHT_GLSL}
 void main() {
   vec3 n = normalize(vN), an = abs(n), c = vC * (1. + vTone * .55);
@@ -105,7 +105,12 @@ void main() {
     vec2 d = max(abs(fract(vF) - vec2(.5, .47)) - vec2(.33, .385), 0.);
     float face = n.z > .6 ? mix(1., .22, smoothstep(.12, .55, vP.z - .4)) : 1.25;
     float out_ = exp(-max(vP.z - .5, 0.) * 1.1);
-    o += c * vec3(1., .6, .25) * uSpill * out_ * (near * near * (.3 + 1.1 * exp(-length(d) * 8.)) * face * 1.3 + wide * .1);
+    o += c * vec3(1., .6, .25) * uSpill * out_ * (near * near * (.3 + 1.1 * exp(-length(d) * 8.)) * face * 1.08 + wide * .09);
+  }
+  // A lamp-lit room: soft light from the ceiling lamp that reaches every corner.
+  if (uRoom > 0. && vF.x <= -1.) {
+    vec3 d = uLamp.xyz - vP; float q = dot(d, d), face = max(dot(n, d / sqrt(q)), 0.);
+    o += c * vec3(1., .72, .43) * uRoom * (.34 + .9 * face) * ao / (1. + q * .022);
   }
   if (vMat == 8) o += c * vec3(1., .8, .52) * uLamp.w * uLamp.w * .34;   // lamps above the boards
   if (vMat == 9) o = c * (.35 + 3.2 * uLamp.w);

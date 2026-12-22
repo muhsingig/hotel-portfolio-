@@ -17,11 +17,11 @@ export const PLANS: Record<string, PlotPlan> = {
   'mess-food-rescue': { half: 8.4, top: 18, cols: 9, rows: 6, door: [0, 1.4, 2] },
   'one-shirt-five-tuesdays': { half: 8, top: 20, cols: 9, rows: 6, door: [0, 1.6, 2] },
   'where-it-went': { half: 8.4, top: 21, cols: 10, rows: 7, door: [0, 1.4, 2.4] },
-  'come-when-its-raining': { half: 8.6, top: 17, cols: 9, rows: 6, door: [0, 1.5, 2] },
+  'come-when-its-raining': { half: 8.9, top: 19.6, cols: 9, rows: 5, door: [0, 1.5, 2] },
   'nine-doors': { half: 8.6, top: 21, cols: 10, rows: 7, door: [0, 1.5, 2.6] },
 };
 export const SPACING = 30;
-export const FLAT: PlotPlan = { half: 6.2, top: 7.6, cols: 4, rows: 2, door: [0, 1, 1] };
+export const FLAT: PlotPlan = { half: 6.3, top: 7.4, cols: 10, rows: 5, door: [0, 1, 1] };
 /** Where the front door is hinged, on both sides of the middle. */
 export const HINGE = { x: 1.05, y: 0.3, z: -0.14 } as const;
 /** The hero building grows with the name. `crown` is where the roof begins. */

@@ -61,11 +61,13 @@ export async function createWorld(stage: HTMLElement, data: StreetData, hooks: W
     if (!asked.has(id)) return;
     const wide = id === 'home' ? 46 : 15.5, right = id === 'home' ? 24 : 15.5;
     const all: Area = { x0: x - wide, x1: x + right, y0: 0, y1: plan.top + 4, z0: id === 'flat' ? -9 : -8, z1: 12 };
-    const facade: Area = { x0: x - plan.half - 1.6, x1: x + plan.half + 1.6, y0: -1, y1: plan.top + 2, z0: -4, z1: 3 };
+    const facade: Area = { x0: x - plan.half - 1.6, x1: x + plan.half + 1.6, y0: -1, y1: plan.top + 2, z0: id === 'flat' ? -7 : -4, z1: 3 };
     const p = new Plot(plan, x, drawn, light, signs, { all, facade }, id === 'home' && !small() ? 4096 : 2048);
     const campaign = data.campaigns.find((c) => c.slug === id);
     if (campaign) p.settle(campaign, plan.cols);
     if (id === 'home') furnish(p);
+    if (id === 'come-when-its-raining') p.group.add(rain());
+    if (id === 'flat') p.shade.uniforms.uRoom!.value = 1.15;
     p.group.visible = false;
     scene.add(p.group); plots.set(id, p); fresh.push(p);
     dirty = 3;
@@ -81,7 +83,7 @@ export async function createWorld(stage: HTMLElement, data: StreetData, hooks: W
   const middle = (h: (typeof homes)[number]): number => Math.hypot(h.col - grid.cols / 2, h.row - grid.rows * 0.62);
   const first = homes.filter((h) => grid.mask[h.id]).reduce((a, h) => (middle(h) < middle(a) ? h : a));
   const steps = fitTo(spread(graph, [{ home: first.id, at: 0 }]), 4.2);
-  let nameTime = calm ? 99 : 0, begun = calm, nameShare = 0;
+  let nameTime = calm && !(still === 'street' && query.get('share') === '0') ? 99 : 0, begun = calm, nameShare = 0;
   const visitors = new Set<number>();
   /** Everyone else in the building lights when the front door opens, nearest the door first. */
   const fromDoor = homes.map((h) => Math.hypot(h.col - (grid.cols - 1) / 2, h.row - grid.rows) / Math.hypot(grid.cols / 2, grid.rows));
@@ -106,6 +108,22 @@ export async function createWorld(stage: HTMLElement, data: StreetData, hooks: W
     pour.rotation.x = -Math.PI / 2; pour.position.set(0, 0.34, 4.6);
     halo = glow(11, 11, 'pow(max(0., 1. - length(p - .5) * 2.), 2.2) * .55');
     halo.position.set(0, 1.9, 1.6);
+  }
+
+  /** It is the rainy season outside one of the buildings. Two sheets of thin, slanting, steady rain. */
+  function rain(): Mesh<PlaneGeometry, ShaderMaterial> {
+    const m = new Mesh(new PlaneGeometry(30, 34), new ShaderMaterial({
+      glslVersion: GLSL3, transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { uTime: light.uniforms.uTime!, uAmbient: light.uniforms.uAmbient! },
+      vertexShader: 'out vec2 vP; out vec2 vUv; void main(){ vUv = uv; vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+      fragmentShader: `precision highp float; in vec2 vP, vUv; out vec4 color; uniform float uTime; uniform vec3 uAmbient;
+        float sheet(vec2 p, float w, float speed, float seed) {
+          p.x += p.y * .09; float c = floor(p.x / w), r = fract(sin(c * 127.1 + seed) * 4375.5), y = p.y * .11 + uTime * speed * (.8 + r * .4) + r * 7., k = fract(sin(floor(y) * 31.7 + c * 11.3) * 917.3);
+          float line = 1. - smoothstep(.0, .5, abs(fract(p.x / w) - .5) * w / .022); return line * smoothstep(.62, .7, fract(y)) * smoothstep(1., .9, fract(y)) * step(.45, k); }
+        void main(){ float a = sheet(vP, .34, 2.1, 1.) * .55 + sheet(vP + 3., .21, 1.6, 5.) * .3; a *= smoothstep(0., .1, vUv.x) * smoothstep(1., .9, vUv.x) * smoothstep(1., .8, vUv.y);
+          color = vec4((uAmbient * 1.4 + vec3(.1, .13, .14)) * a, 1.); }`,
+    }));
+    m.position.set(0, 15.5, 6.5); m.renderOrder = 7;
+    return m;
   }
 
   /* ---- Campaigns: scrolling tells the story once, "Play" tells it again ---- */
@@ -232,7 +250,8 @@ export async function createWorld(stage: HTMLElement, data: StreetData, hooks: W
       if (p) { const news = ease(t * 6); p.shade.uniforms.uSignOn!.value = 0.12 + 0.88 * news; p.shade.uniforms.uShops!.value = 0.35 + 0.65 * news; }
       lit += (opened > 1.6 ? 1 : part) * n; total += n;
     }
-    plots.get('flat')?.set(plots.get('flat')!.levels.fill(1));
+    const flat = plots.get('flat');
+    if (flat) { flat.levels.fill(0); for (const p of flat.drawn.panes) if (p.col >= 0) flat.levels[p.row * FLAT.cols + p.col] = 1; for (let c = 3; c < 7; c++) flat.levels[2 * FLAT.cols + c] = 0.8; flat.set(flat.levels); }
     const now = opened > 2 ? 1 : Math.min(1, lit / total);
     if (Math.abs(now - share) > 0.002 || (now === 1 && share !== 1)) { share = now; stage.dataset['lit'] = now.toFixed(3); hooks.lit(now); }
   }
@@ -263,6 +282,25 @@ export async function createWorld(stage: HTMLElement, data: StreetData, hooks: W
     lens.render(renderer, scene, camera, light.mood.exposure, time);
   }
 
+  /** Buildings we need now, or will in a moment. A phone keeps fewer. */
+  function keep(stops: readonly string[]): string[] {
+    if (still) return [still === 'street' ? 'home' : still];
+    const out = new Set<string>();
+    for (const id of stops) {
+      if (id === 'lane') { out.add('home'); if (slugs[0]) out.add(slugs[0]); }
+      else out.add(id === 'door' || id === 'street' || id === 'billboard' ? 'home' : id);
+    }
+    const i = slugs.indexOf(current);
+    if (i >= 0 && !small()) for (const n of [i + 1, i - 1]) if (slugs[n]) out.add(slugs[n]);
+    if (current === 'lane' && !small() && slugs[1]) out.add(slugs[1]);
+    return [...out];
+  }
+  /** Close enough not to throw away: one more stop than we would make, so nothing is made twice. */
+  function near(slug: string, stops: readonly string[]): boolean {
+    const i = slugs.indexOf(slug), here = slugs.indexOf(current);
+    return keep(stops).includes(slug) || (here >= 0 && Math.abs(i - here) <= 2) || (here < 0 && current !== 'flat' && current !== 'door' && i <= 1);
+  }
+
   function tick(now: number): void {
     requestAnimationFrame(tick);
     const dt = Math.min(0.05, (now - last) / 1000), gap = now - last; last = now;
@@ -282,12 +320,8 @@ export async function createWorld(stage: HTMLElement, data: StreetData, hooks: W
     }
     if (current === 'door' && !knocked && y + view > stations.at(-1)!.top + stations.at(-1)!.height - view * 0.12) knock();
     // Make what is near, forget what is far.
-    if (still) void want(still === 'street' ? 'home' : still); else for (const id of f.near) {
-      if (id === 'lane') { if (slugs[0]) void want(slugs[0]); if (slugs[1]) void want(slugs[1]); } else if (id === 'door' || id === 'street' || id === 'billboard') void want('home'); else void want(id);
-    }
-    const i = slugs.indexOf(current);
-    if (i >= 0 && !still) { for (const n of [i + 1, i - 1]) if (slugs[n] && (n > i || !small())) void want(slugs[n]); for (const [j, slug] of slugs.entries()) if (Math.abs(j - i) > 2) forget(slug); }
-    if (current === 'flat' || current === 'door' || current === 'street') for (const slug of slugs) if (current !== 'street' || slug !== slugs[0]) forget(slug);
+    for (const id of keep(f.near)) void want(id);
+    if (!still) for (const slug of slugs) if (asked.has(slug) && !near(slug, f.near)) forget(slug);
     screen();
     if (covered && readied) return;
 
@@ -332,7 +366,11 @@ export async function createWorld(stage: HTMLElement, data: StreetData, hooks: W
     if (!busy && dirty <= 0 && now - lastDraw < 31) return;
     dirty--; lastDraw = now;
     draw(shot);
-    if (still && dirty <= 0) stage.dataset['still'] = 'ready';
+    if (still && dirty <= 0) {
+      const p = plots.get('flat'), s = shot;
+      if (p) stage.dataset['places'] = JSON.stringify(Object.fromEntries(p.drawn.spots.map((o) => { const q = project(s, [o.at[0] + p.x, o.at[1], o.at[2]], 0, 0, 100, 100); return [o.id, [Math.round(q.x * 10) / 10, Math.round(q.y * 10) / 10]]; })));
+      stage.dataset['still'] = 'ready';
+    }
     if (busy && gap > 23 && gap < 200) { if (++slow > 24 && scale > SCALES.at(-1)!) { slow = 0; scale = SCALES.find((s) => s < scale) ?? scale; resize(); } } else if (busy) slow = Math.max(0, slow - 0.5);
 
     if (!begun && current === 'street') { const q = plots.get('home')!.drawn.panes.find((o) => o.col === first.col && o.row === first.row)!; const { x, y: py } = project(shot, [q.x, q.y, q.z], 0, 0, W, H); hooks.firstWindow({ x, y: py }); }

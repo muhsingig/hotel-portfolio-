@@ -8,7 +8,7 @@ const browser = await launch();
 try {
   const page = await open(browser, 'desktop', { viewport: { width: 1000, height: 1000 }, deviceScaleFactor: zoom ? 2 : 1 });
   await page.goto(`${process.env.BASE ?? 'http://127.0.0.1:5170'}/?still=${plot}&${query}`, { waitUntil: 'load' });
-  await page.waitForSelector('[data-still=ready]', { state: 'attached', timeout: 40000 });
+  await page.waitForSelector('[data-still=ready]', { state: 'attached', timeout: 25000 }).catch(async () => { throw new Error(['Nothing was drawn.', ...new Set(page.problems), JSON.stringify(await page.evaluate(() => ({ ...document.querySelector('[data-stage]')?.dataset, html: document.documentElement.className })))].join('\n')); });
   await page.waitForTimeout(700);
   await page.screenshot({ path: `.shots/${name}.jpg`, type: 'jpeg', quality: 88, clip: { x: x * 1000, y: y * 1000, width: w * 1000, height: h * 1000 } });
   if (page.problems.length) console.log([...new Set(page.problems)].join('\n'));
