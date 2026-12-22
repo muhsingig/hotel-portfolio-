@@ -1,0 +1,95 @@
+/** Turns the content file into what may be shown. Confidential names and figures stop here. */
+import type { Campaign, Creator, Result, Site } from './types.ts';
+
+export interface ShownResult {
+  label: string;
+  figure: string;
+  /** The sum in words, and the sum in numbers. */
+  how?: string;
+  working?: string;
+  basis?: string;
+  note?: string;
+}
+
+export type ShownCampaign = Omit<Campaign, 'brandWhenPrivate' | 'headline' | 'story'> & {
+  headline: { figure: string; words: string };
+  story: Omit<Campaign['story'], 'results'> & { results: ShownResult[] };
+};
+
+export type ShownSite = Omit<Site, 'campaigns' | 'testimonials'> & {
+  campaigns: ShownCampaign[];
+  testimonials: Site['testimonials'];
+};
+
+const grouped = new Intl.NumberFormat('en-GB');
+export const number = (n: number): string => grouped.format(n);
+
+/** 6200 becomes 6.2K, 540000 becomes 540K, 1900000 becomes 1.9M. */
+export function short(n: number): string {
+  if (n >= 1_000_000) return `${+(n / 1_000_000).toFixed(1)}M`;
+  if (n >= 1_000) return `${+(n / 1_000).toFixed(n < 10_000 ? 1 : 0)}K`;
+  return String(n);
+}
+
+export function rate(top: number, bottom: number, show: 'percent' | 'rupees' | 'number'): string {
+  const value = top / bottom;
+  if (show === 'percent') return `${+(value * 100).toFixed(1)}%`;
+  if (show === 'number') return number(Math.round(value));
+  return `₹${value < 10 ? value.toFixed(2) : number(Math.round(value))}`;
+}
+
+export function showResult(result: Result, confidential: boolean): ShownResult | null {
+  const shared = { label: result.label, basis: result.basis };
+  if (confidential) {
+    if (!result.range) return null;
+    return { ...shared, figure: result.range, how: result.kind === 'rate' ? result.how : undefined };
+  }
+  if (result.kind === 'rate') {
+    return {
+      ...shared,
+      figure: rate(result.top, result.bottom, result.show),
+      how: result.how,
+      working: `${number(result.top)} ÷ ${number(result.bottom)}`,
+      note: result.note,
+    };
+  }
+  return { ...shared, figure: `${result.before ?? ''}${number(result.value)}${result.after ?? ''}`, note: result.note };
+}
+
+export function showCampaign(c: Campaign): ShownCampaign {
+  const { brandWhenPrivate, headline, story, ...rest } = c;
+  const results = story.results.map((r) => showResult(r, c.confidential)).filter((r) => r !== null);
+  return {
+    ...rest,
+    brand: c.confidential ? brandWhenPrivate : c.brand,
+    headline: c.confidential
+      ? { figure: headline.figureWhenPrivate ?? 'Private', words: headline.wordsWhenPrivate ?? 'results shared on a call' }
+      : { figure: headline.figure, words: headline.words },
+    story: { ...story, results },
+  };
+}
+
+export function publicSite(site: Site): ShownSite {
+  return {
+    ...site,
+    campaigns: site.campaigns.map(showCampaign),
+    testimonials: site.testimonials.filter((t) => !t.sample),
+  };
+}
+
+export function creatorsOf(site: Pick<Site, 'creators'>, campaign: Pick<ShownCampaign, 'story'>): Creator[] {
+  return campaign.story.casting.chosen
+    .map((c) => site.creators.find((x) => x.slug === c.creator))
+    .filter((c) => c !== undefined);
+}
+
+export function campaignsOf<T extends Pick<ShownCampaign, 'story'>>(creator: Creator, campaigns: T[]): T[] {
+  return campaigns.filter((c) => c.story.casting.chosen.some((x) => x.creator === creator.slug));
+}
+
+export type SizeBand = 'small' | 'medium' | 'large';
+export const sizeBand = (followers: number): SizeBand =>
+  followers < 50_000 ? 'small' : followers < 150_000 ? 'medium' : 'large';
+export const SIZE_WORDS: Record<SizeBand, string> = {
+  small: 'Under 50K', medium: '50K to 150K', large: 'Over 150K',
+};

@@ -86,7 +86,7 @@ export const site: Site = {
           intro: 'Eleven creators. Nine had fewer than 100,000 followers, and every one of them had already complained about a sunscreen in public.',
           chosen: [
             { creator: 'ira-fonseca', why: 'Reviews a product as if she is about to return it. When she keeps one, her comments notice.' },
-            { creator: 'tanvi-reddi', why: 'Deeper skin than most of the category casts, and a city that melts things for a living.' },
+            { creator: 'tanvi-reddi', why: 'Tests everything outdoors, in Hyderabad, and shows the grey cast when there is one. Her viewers with deeper skin have been let down by enough sunscreens.' },
             { creator: 'rukhsar-shaikh', why: 'A night nurse, not a beauty creator. Twelve hours under tube light is the real test.' },
           ],
           others: 'Eight more, chosen the same way, in Hindi, Telugu, Kannada and English.',
@@ -136,7 +136,7 @@ export const site: Site = {
         rooftop: {
           mine: ['Found the idea in the comments and wrote the strategy', 'Shortlisted 46 creators and cast 11', 'Wrote the brief and reviewed every first cut', 'Argued for the swimming pool line', 'Built the report'],
           differently:
-            'I would book the ad rights for all eleven creators at the start. The best performing video in week two was from someone whose rights we had not agreed, and it took nine days to sort out.',
+            'I would agree ad rights with all eleven creators at the start, with a separate fee and an end date. The best performing video in week two was from someone whose rights we had not agreed, and it took nine days to sort out.',
         },
       },
     },
@@ -161,7 +161,7 @@ export const site: Site = {
         'A miniature chawl, three floors of wooden galleries hung with laundry, with a giant painted pickle jar and the words Badi Barni on the roof.',
       creatorsTotal: 14,
       weeks: [
-        { label: 'Day 1', what: 'Fourteen boxes arrive. Omkar opens his in front of the mess cook, which is brave.', posts: ['omkar-jadhav'], lit: 14 },
+        { label: 'Day 1', what: 'Fourteen boxes arrive. Omkar opens his at dinner. By dessert he has eleven new friends.', posts: ['omkar-jadhav'], lit: 14 },
         { label: 'Week 1', what: 'Nandini gives a full match commentary on a plate of cabbage.', posts: ['nandini-pillai'], lit: 38 },
         { label: 'Week 2', what: 'Other hostels ask to be rescued. Omkar’s second video reaches 188,000 views.', posts: ['omkar-jadhav'], lit: 70 },
         { label: 'Week 3', what: 'Meenal shows parents how to pack a jar so that it survives the train.', posts: ['meenal-shah'], lit: 90 },
@@ -183,7 +183,7 @@ export const site: Site = {
           chosen: [
             { creator: 'omkar-jadhav', why: 'Rates his mess food every night to 6,200 people who eat the same mess food.' },
             { creator: 'nandini-pillai', why: 'Commentates on lunch as if it were a World Cup final. It cannot be briefed, only encouraged.' },
-            { creator: 'meenal-shah', why: 'The mother. Parents hold the money, and she knows how to pack a jar.' },
+            { creator: 'meenal-shah', why: 'Has 23,000 people who trust her kitchen, and has posted enough jars to know which ones leak.' },
           ],
           others: 'Eleven more students, found by asking the first three who the funny one in their hostel was.',
           notChosen:
@@ -191,14 +191,14 @@ export const site: Site = {
         },
         idea: {
           idea: 'Show us the worst plate of your week. Then rescue it.',
-          brief: ['A real mess plate, on the day it was served.', 'Open the jar on camera.', 'Do not call it "authentic".', 'Say that you were paid and that the pickle was free.'],
+          brief: ['A real mess plate, on the day it was served.', 'Open the jar on camera.', 'Do not name the hostel or film the staff. The cook has a budget too.', 'Say that you were paid and that the pickle was free.'],
           freedom: 'Any language, any length, any insult to the dal. We did not review scripts, because there were none.',
         },
         films: [
           {
             file: '01', creator: 'omkar-jadhav', title: 'Day 41 of the dal',
             alt: 'A steel plate with rice and pale dal. A hand opens a jar of pickle and the plate turns golden.',
-            captions: ['Day 41. The dal is clear enough to read through.', 'This arrived today. Stand back.', 'Rescued. Tell my mother I am fine.'],
+            captions: ['Divas 41. Dal itki patal ki taat disatay. (So thin you can see the plate.)', 'This arrived today. Stand back.', 'Rescued. Tell my mother I am fine.'],
           },
           {
             file: '02', creator: 'nandini-pillai', title: 'Cabbage, the final over',
@@ -273,7 +273,7 @@ export const site: Site = {
           ],
           others: 'Three more, in M, L and XL: a chef, a violinist and a man who mostly posts about pigeons.',
           notChosen:
-            'Fashion creators with stylists. They are brilliant at making clothes look good, which was exactly the problem. If there is a bulldog clip behind the shirt, it is an illustration.',
+            'Fashion creators with stylists. We needed to see the shirt without help.',
         },
         idea: {
           idea: 'The same shirt, on five people, on an ordinary Tuesday. No styling, no clips, no golden hour.',
@@ -508,7 +508,7 @@ export const site: Site = {
       weeks: [
         { label: 'Week 1', what: 'Kabir opens the first envelope on his stairs. It contains a key and no explanation.', posts: ['kabir-anand'], lit: 20 },
         { label: 'Week 2', what: 'Farhan reads out a letter from tenant number four. Lucknow does not sleep.', posts: ['farhan-ansari'], lit: 46 },
-        { label: 'Week 3', what: 'Rini pins all nine clues to one wall. She is wrong, magnificently.', posts: ['rini-chhangte'], lit: 76 },
+        { label: 'Week 3', what: 'Rini pins all nine clues to one wall and changes her mind four times, on camera.', posts: ['rini-chhangte'], lit: 76 },
         { label: 'Week 4', what: 'The series opens. Everyone runs to see who was right.', posts: ['kabir-anand', 'farhan-ansari', 'rini-chhangte'], lit: 100 },
       ],
       story: {
@@ -588,10 +588,10 @@ export const site: Site = {
     { sample: true, slug: 'suresh-iyer', name: 'Suresh Iyer', niche: 'Everyday money', languages: ['Tamil', 'English'], city: 'Chennai', followers: 210000, averageViews: 180000, best: 'Turns any subject into a sum, and any sum into a story.', film: { campaign: 'where-it-went', file: '01' } },
     { sample: true, slug: 'rukhsar-shaikh', name: 'Rukhsar Shaikh', niche: 'Working life', languages: ['Hindi', 'Urdu'], city: 'Mumbai', followers: 57000, averageViews: 70000, best: 'Says the quiet thing about work at 4 am, when everyone is honest.', film: { campaign: 'four-oclock-face', file: '03' } },
     { sample: true, slug: 'devika-naik', name: 'Devika Naik', niche: 'Travel', languages: ['Konkani', 'Marathi'], city: 'Ratnagiri', followers: 39000, averageViews: 60000, best: 'Records places so well that people leave the sound on.', film: { campaign: 'come-when-its-raining', file: '01' } },
-    { sample: true, slug: 'the-pereiras', name: 'The Pereiras', niche: 'Travel', languages: ['English', 'Konkani'], city: 'Margao', followers: 128000, averageViews: 90000, best: 'Family travel with the tantrums left in.', film: { campaign: 'come-when-its-raining', file: '02' } },
+    { sample: true, slug: 'the-pereiras', name: 'The Pereiras', niche: 'Travel', languages: ['English', 'Konkani'], city: 'Margao', followers: 128000, averageViews: 90000, best: 'Family travel with the parents’ tantrums left in.', film: { campaign: 'come-when-its-raining', file: '02' } },
     { sample: true, slug: 'kabir-anand', name: 'Kabir Anand', niche: 'Storytelling', languages: ['Hindi'], city: 'Delhi', followers: 540000, averageViews: 430000, best: 'The pause. Nobody else can hold one for that long.', film: { campaign: 'nine-doors', file: '01' } },
     { sample: true, slug: 'farhan-ansari', name: 'Farhan Ansari', niche: 'Storytelling', languages: ['Urdu', 'Hindi'], city: 'Lucknow', followers: 96000, averageViews: 85000, best: 'Reads strangers’ letters as if they were addressed to you.', film: { campaign: 'nine-doors', file: '02' } },
-    { sample: true, slug: 'rini-chhangte', name: 'Rini Chhangte', niche: 'Film', languages: ['Mizo', 'English'], city: 'Aizawl', followers: 71000, averageViews: 75000, best: 'Is wrong in such detail that you watch to the end.', film: { campaign: 'nine-doors', file: '03' } },
+    { sample: true, slug: 'rini-chhangte', name: 'Rini Chhangte', niche: 'Film', languages: ['Mizo', 'English'], city: 'Aizawl', followers: 71000, averageViews: 75000, best: 'Builds a theory so carefully that you go back and watch the film again.', film: { campaign: 'nine-doors', file: '03' } },
   ],
 
   /* -------------------------------------------------- THE CASTING CALL -- */
@@ -614,7 +614,7 @@ export const site: Site = {
           { id: 'gadget', name: 'Gadget Ghar', what: 'Honest appliance reviews in Hindi', followers: 320000, averageViews: 140000, audience: '52% UP, MP and Bihar. 81% men', comments: 'Ask about warranty and price', ads: '1 post in 4', note: 'The wrong gender on paper. But these comments come from people with a card in their hand.' },
           { id: 'aarti', name: 'Aarti’s Thali', what: 'Festival recipes', followers: 88000, averageViews: 9000, audience: '66% Maharashtra', comments: '"Nice recipe", from the same forty accounts', ads: '1 post in 10', note: 'Right place, right topic, but forty friends are keeping the comments warm. Look at the views.' },
           { id: 'lunchbox', name: 'Little Lunchbox', what: 'Toddler meals, in English', followers: 140000, averageViews: 95000, audience: '58% Mumbai, Delhi and Bengaluru', comments: 'Long and specific', ads: '1 post in 5', note: 'A very good creator for a different map. If this brief said metros, I would ring her first.' },
-          { id: 'nani', name: 'Nani Ke Nuskhe', what: 'A grandmother in Indore', followers: 35000, averageViews: 40000, audience: '57% Madhya Pradesh', comments: 'Long, and many ask for blessings', ads: '1 post in 30', note: 'I came close. But she has used the same cooker since 1987 and says so on camera. That is an honest answer and a terrible ad.' },
+          { id: 'nani', name: 'Nani Ke Nuskhe', what: 'A grandmother in Indore', followers: 35000, averageViews: 40000, audience: '57% Madhya Pradesh', comments: 'Long, and many ask for blessings', ads: '1 post in 30', note: 'I came close. But she has used the same cooker since 1987 and says so on camera. That is loyalty, and I would not pay her to end it.' },
           { id: 'spice', name: 'Spice Route Reels', what: 'Cooking sounds, no talking', followers: 760000, averageViews: 610000, audience: '22% India. The rest mostly Indonesia and Brazil', comments: 'In eleven languages', ads: '1 post in 8', note: 'Beautiful views, and nearly four in five are in countries where the cooker is not sold.' },
         ],
         mine: [
@@ -637,17 +637,17 @@ export const site: Site = {
         creators: [
           { id: 'pihu', name: 'Pihu Rawat', what: 'Ready in four minutes for an 8 am lecture', followers: 41000, averageViews: 65000, audience: '78% women of 18 to 24, Jaipur, Delhi, Lucknow', comments: '"Which one is that?"', ads: '1 post in 11', note: '"Which one is that?" is the most valuable comment in beauty. She gets it weekly.' },
           { id: 'natasha', name: 'Glam by Natasha', what: 'Full-face tutorials', followers: 2400000, averageViews: 70000, audience: '35% India', comments: '"Queen", repeatedly', ads: 'Every other post', note: 'Her last twelve ads were for nine brands. Three of them were kajals.' },
-          { id: 'crying', name: 'Crying at the Movies', what: 'Watches sad films, reviews them in tears', followers: 122000, averageViews: 140000, audience: '70% women, most of them 18 to 27', comments: 'People describe where they cried', ads: '1 post in 20', note: 'Nobody else on this list cries for a living.' },
+          { id: 'crying', name: 'Crying at the Movies', what: 'Watches sad films, reviews them in tears', followers: 122000, averageViews: 140000, audience: '70% women, most of them 18 to 27', comments: 'People describe where they cried', ads: '1 post in 20', note: 'Her viewers already watch her eyes. That is where our whole story is.' },
           { id: 'soft', name: 'Soft Hours', what: 'Slow, pretty bedroom films', followers: 480000, averageViews: 390000, audience: '61% women of 18 to 24, all India', comments: '"What is the song?"', ads: '1 post in 6', note: 'Great numbers, right audience, and in forty videos nobody asked about anything except the song.' },
           { id: 'abhinaya', name: 'Revathi Kannan', what: 'Bharatanatyam practice and make-up', followers: 57000, averageViews: 50000, audience: '64% Tamil Nadu and Kerala', comments: 'Ask how her eyes survive two hours', ads: '1 post in 18', note: 'Her eyes are her instrument, she sweats for two hours, and people already ask how the make-up stays on.' },
-          { id: 'doctor', name: 'Dr Kavya, eye doctor', what: 'What not to put near your eyes', followers: 96000, averageViews: 110000, audience: '54% women, mostly 25 to 40', comments: 'Real medical questions', ads: 'Never', note: 'If the client had safety tests to show, she would be my first call. I asked. They do not, yet. So she must not be asked.' },
-          { id: 'room14', name: 'Hostel Room 14', what: 'Four roommates, one mirror', followers: 18000, averageViews: 50000, audience: '69% women of 18 to 22, Pune and Bengaluru', comments: 'Mostly inside jokes', ads: 'None yet', note: 'Lovely, but there are eleven posts in total. I would send them the kajal, ask for nothing, and call next season.' },
+          { id: 'doctor', name: 'Dr Kavya, eye doctor', what: 'What not to put near your eyes', followers: 96000, averageViews: 110000, audience: '54% women, mostly 25 to 40', comments: 'Real medical questions', ads: 'Never', note: 'She never does ads, and a doctor should not start with ours. I would pay her to read the safety tests before any creator opens the box. No tests, no filming.' },
+          { id: 'room14', name: 'Hostel Room 14', what: 'Four roommates, one mirror', followers: 18000, averageViews: 50000, audience: '69% women of 18 to 22, Pune and Bengaluru', comments: 'Mostly inside jokes', ads: 'None yet', note: 'Lovely, but there are only eleven posts so far. I would pay them for one small video next season, and leave the inside jokes alone.' },
           { id: 'looks', name: 'Bollywood Looks Daily', what: 'Clips of actors’ make-up', followers: 1100000, averageViews: 640000, audience: '72% India', comments: 'Arguments about actors', ads: '1 post in 4', note: 'It is not a person, and it does not own the clips. Two reasons, and either is enough.' },
         ],
         mine: [
           { id: 'crying', why: 'A smudge-proof kajal and a woman who cries through every film. It is the only smudge test in India that people already watch for fun. She picks the film, and if it runs, it runs.' },
           { id: 'pihu', why: 'She is the buyer. Four minutes, a bus to catch, and an audience that asks what she used. Her video carries the delivery link.' },
-          { id: 'abhinaya', why: 'Two hours of dance under hot lights, for an audience the other two barely touch. She also makes the claim respectable, because she would never wear a bad one.' },
+          { id: 'abhinaya', why: 'Two hours of dance under hot lights, for an audience the other two barely touch. If it fails, she will know by the second song.' },
         ],
         mistake: { id: 'soft', why: 'Not Natasha. You saw that one coming. The real trap is Soft Hours: right age, strong views, tidy ad ratio. But her audience comes to feel something, not to find something. We would get a gorgeous video, a wonderful report, and eleven orders.' },
         closing: 'If you picked Room 14, you have good taste and more patience than most clients.',
@@ -663,18 +663,18 @@ export const site: Site = {
         catch: 'You cannot say "safe" in an ad and be believed. Often it does the opposite.',
         creators: [
           { id: 'lakshmi', name: 'Lakshmi Goes Home', what: 'Software tester who takes a night bus home every month', followers: 29000, averageViews: 45000, audience: '74% Karnataka and Telangana, 68% women', comments: 'Compare boarding points', ads: '1 post in 25', note: 'Her comments are already a timetable. We would be joining a conversation, not starting one.' },
-          { id: 'rhea', name: 'Wander With Rhea', what: 'Villas, flights, infinity pools', followers: 1300000, averageViews: 55000, audience: '49% India, mostly Mumbai and Delhi', comments: '"Take me with you"', ads: 'Every other post', note: 'She has not been on a bus on camera. The first time should not be paid.' },
-          { id: 'amma', name: 'Amma Calling', what: 'Comedy: a mother phones her daughter', followers: 260000, averageViews: 230000, audience: '69% women in Tamil Nadu, Andhra and Telangana', comments: 'Tag their mother', ads: '1 post in 10', note: 'The daughter buys the ticket. The mother decides whether she sleeps.' },
+          { id: 'rhea', name: 'Wander With Rhea', what: 'Villas, flights, infinity pools', followers: 1300000, averageViews: 55000, audience: '49% India, mostly Mumbai and Delhi', comments: '"Take me with you"', ads: 'Every other post', note: 'Her viewers come for villas. A bus would confuse them and be unfair to her.' },
+          { id: 'amma', name: 'Amma Calling', what: 'Comedy: a mother phones her daughter', followers: 260000, averageViews: 230000, audience: '69% women in Tamil Nadu, Andhra and Telangana', comments: 'Tag their mother', ads: '1 post in 10', note: 'The daughter buys the ticket. The mother stays up until it arrives.' },
           { id: 'arjun', name: 'Bus Fan Arjun', what: 'Coach engines, routes and horns', followers: 180000, averageViews: 210000, audience: '94% men, all over the south', comments: 'Know the suspension by name', ads: '1 post in 12', note: 'Loves buses more than anyone alive. 94% men. I would happily hire him for the next brief.' },
-          { id: 'chandrika', name: 'Inspector Chandrika (retired)', what: 'Practical safety, no drama', followers: 74000, averageViews: 60000, audience: '66% Telangana and Andhra, 71% women', comments: 'Long, personal, often thankful', ads: 'Never', note: 'She has never done an ad. If she says yes, it will be because the bus passed, not because we paid.' },
+          { id: 'chandrika', name: 'Inspector Chandrika (retired)', what: 'Practical safety, no drama', followers: 74000, averageViews: 60000, audience: '66% Telangana and Andhra, 71% women', comments: 'Long, personal, often thankful', ads: 'Never', note: 'She has never done an ad. I would pay for her time and leave the verdict to her.' },
           { id: 'sixty', name: 'Solo at Sixty', what: 'A retired teacher travels alone', followers: 47000, averageViews: 40000, audience: '61% south India, mostly women over 40', comments: '"I showed this to my husband"', ads: '1 post in 14', note: 'My fourth name. Slightly older than the brief, and I would try to move the brief.' },
           { id: 'owl', name: 'Night Owl Eats', what: 'Bengaluru after midnight', followers: 340000, averageViews: 160000, audience: '77% Bengaluru, evenly split', comments: 'Argue about dosa', ads: '1 post in 4', note: 'Right city, right hour, wrong subject. People would remember the dosa.' },
           { id: 'streets', name: 'Safe Streets Daily', what: 'Reposts frightening street footage', followers: 520000, averageViews: 480000, audience: '58% women, all India', comments: 'Angry and afraid', ads: '1 post in 7', note: 'The views come from fear. Stand next to that and you have told women exactly where bad things happen.' },
         ],
         mine: [
           { id: 'lakshmi', why: 'She takes the bus anyway. One honest journey, door to door, including the boarding point at 10.40 pm, which is the part everyone actually worries about.' },
-          { id: 'amma', why: 'Nobody books a night bus alone without a phone call home. This is that phone call, and it is funny, so it gets sent to the person who needs it.' },
-          { id: 'chandrika', why: 'She rides first, unpaid, and publishes whatever she finds. If the client will not agree to that, I have learned something important about the client.' },
+          { id: 'amma', why: 'Plenty of night buses begin with a phone call home. This is that phone call, and it is funny, so it gets sent to the person who needs it.' },
+          { id: 'chandrika', why: 'She rides first. We pay for her time, she says so, and the fee is the same if she hates it. No script, no approval. If the client will not agree to that, I have learned something important about the client.' },
         ],
         mistake: { id: 'streets', why: 'Safe Streets Daily looks perfect on a spreadsheet: women, safety, nearly half a million views. But its audience is there to be frightened, and a brand that appears in that feed borrows the feeling. Good numbers, wrong emotion. No spreadsheet has a column for that, so I read the comments.' },
         closing: 'If you chose Solo at Sixty, I would ask the client for more money and try to give you four.',
@@ -690,14 +690,14 @@ export const site: Site = {
     { sample: true, rule: 'Read the comments before the media kit.', because: 'One of them was written to impress you.' },
     { sample: true, rule: 'One message per video.', because: 'The other four can live in the caption, with the other captions nobody reads.' },
     { sample: true, rule: 'Always say it is an ad.', because: 'People forgive an ad. They do not forgive a trick.' },
-    { sample: true, rule: 'Pay creators on time.', because: 'The building talks.' },
+    { sample: true, rule: 'Pay creators on time.', because: 'Their rent is not due in 90 days.' },
     { sample: true, rule: 'Report the bad week too.', because: 'It is usually the one with something in it.' },
   ],
 
   services: [
     { sample: true, name: 'Strategy', what: 'What should change, for whom, and whether creators are the right way to do it. Sometimes they are not, and I say so.', get: 'A two-page plan with one number we agree to be judged on.' },
     { sample: true, name: 'Discovery and vetting', what: 'I watch at least twenty videos and read the comments before a name reaches you.', get: 'A shortlist with average views, audience location, ad history and my honest reservations.' },
-    { sample: true, name: 'Negotiation and contracts', what: 'Fees, usage rights, exclusivity, deadlines and what happens if it rains.', get: 'Signed agreements in plain language, with ad rights settled before filming.' },
+    { sample: true, name: 'Negotiation and contracts', what: 'Fees, usage rights, exclusivity, deadlines and what happens if it rains.', get: 'Signed agreements in plain language, with ad rights priced separately and given an end date, before filming.' },
     { sample: true, name: 'Creative briefing', what: 'One page. What to say, what not to say, and a large space marked "yours".', get: 'A brief the creator reads to the end.' },
     { sample: true, name: 'Production', what: 'Schedules, products, locations, first cuts, feedback collected into one message instead of nine.', get: 'Videos on time, with one round of notes that everyone can follow.' },
     { sample: true, name: 'Paid amplification', what: 'Put ad money behind videos that already work, from the creator’s own account.', get: 'An ad plan, and organic and paid results reported separately.' },
@@ -716,7 +716,7 @@ export const site: Site = {
       { id: 'cat', name: 'The cat', story: 'Her name is Organic. She has reached every shelf in this flat and I have never paid for it.' },
       { id: 'radio', name: 'The radio', story: 'From my first job. We had forty seconds between songs to make somebody care. I still brief to forty seconds.' },
       { id: 'notes', name: 'The wall of notes', story: 'Real comments that made me laugh or changed my mind. The best one says "I don’t even like pickle and I have ordered pickle."' },
-      { id: 'plant', name: 'The plant', story: 'It is called Going Viral. It does nothing for months. Then I stop watching and there is a leaf.' },
+      { id: 'plant', name: 'The money plant', story: 'A present from a client. No money so far, but it does nothing for months and then there is a leaf, which is also how most good accounts grow.' },
       { id: 'steel', name: 'The steel tins', story: 'Labelled turmeric, chilli and salt. They contain cables, SIM cards and lapel microphones. Guests cook at their own risk.' },
       { id: 'ledger', name: 'The notebook', story: 'Every campaign that went wrong gets one page. It is the most useful thing I own, and no, you may not read it.' },
     ],
