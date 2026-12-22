@@ -1,0 +1,34 @@
+# Next Door: plan
+
+## Idea
+The site is a miniature neighbourhood over one evening. Every window is a person. Light is influence and only passes between people who share something. The street starts dark and ends fully lit.
+
+## Decisions
+| # | Decision | Why |
+|---|---|---|
+| 1 | Brief fields were left blank, so the defaults are used (Alex Rowe, Mumbai, hello@example.com). All in `src/content/site.ts`. | Nothing personal is invented or borrowed. |
+| 2 | Static multi-page site: every route is pre-rendered HTML. No UI framework. | Text is there before any script, link previews work per campaign, `/quick` cannot load 3D by accident. |
+| 3 | One fixed WebGL canvas behind the home page. HTML sections sit on solid paper, brass and wood, never on glass. | Contrast is guaranteed at every hour of the evening. |
+| 4 | Case studies are HTML and CSS with pre-rendered stills of the same 3D buildings, no live 3D. | Calm, quick, forwardable. |
+| 5 | The same stills are the no-WebGL version, the first paint and the share images. | One look everywhere. |
+| 6 | Spread of light = shortest path over a real graph (`src/spread`). A lit window is a pure function of time. | Replay, reverse, scrub and test for free. |
+| 7 | Rates (engagement, cost per view) are calculated by code from the raw numbers in the content file. | A rate can never disagree with its own figures. |
+| 8 | TypeScript 6.0 rather than 7: the linter does not support 7 yet. | |
+| 9 | Placeholder films are drawn on canvas and encoded to MP4 once, by script. | Real video elements, real captions, no stock. |
+
+## Risks
+- Integrated and phone GPUs: capped pixel ratio, adaptive quality, static shadow map, at most three videos.
+- Shader compile time on first load: still image underneath until the first good frame.
+- Names longer than ten letters: the building grows wider and the camera steps back.
+
+## Checklist
+- [ ] Words written and reviewed by a brand manager and a creator
+- [ ] Three hero explorations, one chosen
+- [ ] Hero
+- [ ] First building and case study
+- [ ] Other five buildings, creators, casting call, rules, flat, door
+- [ ] /quick and its one-page PDF
+- [ ] Viewed at 390, 768 and 1440
+- [ ] Review round 1, fixes, review round 2, fixes
+- [ ] Types, lint, unit, browser, build, Lighthouse
+- [ ] README, CONTENT-CHECKLIST

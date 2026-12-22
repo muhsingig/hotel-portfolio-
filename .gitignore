@@ -1,0 +1,9 @@
+node_modules
+dist
+.worktrees
+.vite
+.shots
+test-results
+playwright-report
+.lighthouse
+*.local
