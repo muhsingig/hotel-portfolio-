@@ -128,7 +128,8 @@ summary { cursor: pointer; padding: 11px 0; font-weight: 600; font-size: 16px; }
 .resident + .resident { margin-top: 16px; }
 .resident:focus-visible { outline-color: var(--butter); }
 .resident-window { position: relative; overflow: hidden; background: #ffcf87; border: solid #5a2a22; border-width: 8px 8px 14px; }
-.resident-window .film { position: absolute; inset: 0; height: 100%; }
+.resident-window .film { position: absolute; inset: 0 6%; width: 88%; height: 100%; }
+.resident-window video::cue { font-size: 13px; line-height: 1.3; }
 .curtain { position: absolute; z-index: 1; inset: 0 50% 0 0; pointer-events: none; background: repeating-linear-gradient(90deg, #f4796b 0 9px, #e2685b 9px 15px, #ef8a78 15px 20px); transform: scaleX(.12); transform-origin: left; }
 .curtain.right { inset: 0 0 0 50%; transform-origin: right; }
 .resident-words { padding: 16px 14px 8px; }
