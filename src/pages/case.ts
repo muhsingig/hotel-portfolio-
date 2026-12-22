@@ -64,7 +64,7 @@ export function caseStudy(slug: string): Page | null {
         ${s.casting.others && html`<p>${s.casting.others}</p>`}
         <div class="not-chosen"><h3>Who I did not call</h3><p>${s.casting.notChosen}</p></div>`)}
       ${floor(3, 'What we asked them to do', html`<p class="big-text">${s.idea.idea}</p><div class="two"><div><h3>The whole brief</h3><ul class="brief-list">${s.idea.brief.map((b) => html`<li>${b}</li>`)}</ul></div><div><h3>What was left to them</h3><p>${s.idea.freedom}</p></div></div>`)}
-      ${floor(4, 'What they made', html`<p class="intro">${s.contentNote}</p>${s.films.length > 0 && html`<div class="reel">${s.films.map((f) => html`<figure>${player(filmFiles(c.slug, f.file), f.alt)}<figcaption><b>${f.title}</b><span>${nameOf(f.creator)}</span>${embed(f)}</figcaption></figure>`)}</div>`}`)}
+      ${floor(4, 'What they made', html`<p class="intro">${s.contentNote}</p>${s.films.length > 0 && html`<div class="reel" tabindex="0" role="group" aria-label="The videos. Scroll sideways for more.">${s.films.map((f) => html`<figure>${player(filmFiles(c.slug, f.file), f.alt)}<figcaption><b>${f.title}</b><span>${nameOf(f.creator)}</span>${embed(f)}</figcaption></figure>`)}</div>`}`)}
       ${floor(5, 'What it did', html`${first && html`<div class="first-result"><strong>${first.figure}</strong><div><h3>${first.label}</h3>${workings(first)}</div></div>`}
         <dl class="results">${rest.map((r) => html`<div><dt>${r.label}</dt><dd><strong>${r.figure}</strong>${workings(r)}</dd></div>`)}</dl>
         <p class="fine wide"><b>Period:</b> ${c.period}. ${s.resultsNote}</p>`)}

@@ -1,7 +1,7 @@
 /**
  * node scripts/stills.mjs [name ...]: photographs the real 3D street for the places that show a flat picture:
  * the first paint, the case studies, the version without WebGL and the share images.
- * Names: street, flat, og-home, a campaign slug. Without names it makes everything. Needs the dev server (npm run dev).
+ * Names: street, billboard, dawn, flat, og-home, a campaign slug. Without names it makes everything. Needs the dev server (npm run dev).
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -55,6 +55,10 @@ try {
   if (wanted('street')) for (const [n, w, h, s, q] of [['street-phone', 412, 892, 2, ''], ['street-desktop', 1600, 1000, 1, ''], ['dusk-phone', 412, 892, 2, '&dark'], ['dusk-desktop', 1600, 1000, 1, '&dark']]) {
     const { png } = await shoot('street', w, h, s, q), out = await pack(png, 'image/webp', n.endsWith('phone') ? 0.68 : 0.74);
     writeFileSync(file(`stills/${n}.webp`), out); console.log(`stills/${n}.webp`, kb(out));
+  }
+  for (const n of ['billboard', 'dawn']) if (wanted(n)) for (const [k, w, h, s] of [['phone', 412, 760, 1.6], ['desktop', 1600, 1000, 1]]) {
+    const { png } = await shoot(n, w, h, s), out = await pack(png, 'image/webp', 0.74);
+    writeFileSync(file(`stills/${n}-${k}.webp`), out); console.log(`stills/${n}-${k}.webp`, kb(out));
   }
   if (wanted('flat')) {
     const { png, places } = await shoot('flat', 1200, 1000, 1), out = await pack(png, 'image/webp', 0.8);

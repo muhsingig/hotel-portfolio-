@@ -29,6 +29,7 @@ interface Station { id: string; el: HTMLElement; top: number; height: number; ca
 
 export async function createWorld(stage: HTMLElement, data: StreetData, hooks: WorldHooks): Promise<World> {
   const query = new URLSearchParams(location.search), still = query.get('still'), calm = reducedMotion() || still !== null;
+  const posing = still && !['street', 'billboard', 'dawn'].includes(still) ? still : 'home';
   if (still) document.documentElement.classList.add('still');
   const canvas = document.createElement('canvas');
   stage.append(canvas);
@@ -213,8 +214,8 @@ export async function createWorld(stage: HTMLElement, data: StreetData, hooks: W
 
   /* ---- Following the page ---- */
   /** Scripted moments run on GSAP: seconds since the knock, and how far through a front door we are. */
-  const door = { time: 0 };
-  let opened = 0, knocked = false, entering: { slug: string; from: Shot; near: number } | null = null;
+  const door = { time: still === 'dawn' ? 9 : 0 };
+  let opened = door.time, knocked = false, entering: { slug: string; from: Shot; near: number } | null = null;
   let shot: Shot | null = null, hour = 0, current = '', covered = false, shaken = [0, 0], pointer = [0, 0], shownStation = '';
   let objectsShown = false;
 
@@ -286,7 +287,7 @@ export async function createWorld(stage: HTMLElement, data: StreetData, hooks: W
     u.uShadeLine!.value = light.mood.shadeLine + Math.min(1, nameShare) * 11 * (1 - ease(hour / 0.2));
     for (const p of plots.values()) p.shade.update();
     const beside = current === 'street' ? 1 - ease(scrollY / (view * 0.6)) : current === 'door' ? ease((opened - 2.5) / 2) : 0;
-    leaves.update(-shaken[0]! * 0.05 - (ex / s.w) * 0.8, -shaken[1]! * 0.05, still ? Number(still === 'street') : beside);
+    leaves.update(-shaken[0]! * 0.05 - (ex / s.w) * 0.8, -shaken[1]! * 0.05, still ? Number(still === 'street' || still === 'dawn') : beside);
     lens.warmth = (1 - ease(hour / 0.34)) * 0.9 + ease((hour - 0.8) / 0.2) * 0.45;
     lens.focus.set(small() ? 0.08 : 0.1, 0.97, 0.16, 0.8);
     lens.render(renderer, scene, camera, light.mood.exposure, time);
@@ -294,7 +295,7 @@ export async function createWorld(stage: HTMLElement, data: StreetData, hooks: W
 
   /** Buildings we need now, or will in a moment. A phone keeps fewer. */
   function keep(stops: readonly string[]): string[] {
-    if (still) return [still === 'street' ? 'home' : still];
+    if (still) return [posing];
     const out = new Set<string>();
     for (const id of stops) {
       if (id === 'lane') { out.add('home'); if (slugs[0]) out.add(slugs[0]); }
@@ -408,6 +409,8 @@ export async function createWorld(stage: HTMLElement, data: StreetData, hooks: W
   function posed(id: string): [Shot, number] {
     const whole = across(0, 1, 0, H), hours = query.get('hour');
     if (id === 'street') { hour = Number(hours ?? 0.02); return [small() ? hero() : fit({ x0: -home.half - 0.55, x1: home.half + 0.55, y0: -2.2, y1: home.top + 0.4 }, across(0.49, 0.985, 6, H - 4), W, H), Number(hours ?? 0.02)]; }
+    if (id === 'dawn') { hour = 1; return [hero(), 1]; }
+    if (id === 'billboard') return [shotOf(stations.find((s) => s.id === id)!, 0), HOURS['billboard']!];
     if (id === 'flat') return [fit({ x0: at('flat') - FLAT.half, x1: at('flat') + FLAT.half, y0: -0.25, y1: FLAT.top }, whole, W, H, 26, 0.5), 0.6];
     void want(id);
     const side = query.get('side') === 'right' ? across(0.46, 0.99, 10, H * 0.97) : across(0.02, 0.98, H * 0.02, H * 0.97);
@@ -431,7 +434,7 @@ export async function createWorld(stage: HTMLElement, data: StreetData, hooks: W
   if (matchMedia('(pointer: fine)').matches && !calm) addEventListener('pointermove', (e) => { pointer = [e.clientX / W - 0.5, 0.5 - e.clientY / view]; }, { passive: true });
   addEventListener('scroll', () => { dirty = Math.max(dirty, 1); }, { passive: true });
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); stage.classList.remove('ready'); });
-  void want(still && still !== 'street' ? still : 'home');
+  void want(posing);
   if (calm) hooks.firstWindow(null);
   last = performance.now();
   requestAnimationFrame(tick);

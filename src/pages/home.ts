@@ -20,6 +20,12 @@ function bar(): Html {
   </header>`;
 }
 
+/** A picture of the street behind the words, for visitors without 3D. Never downloaded by anyone else. */
+function scenery(name: string): Html | undefined {
+  const wide = still(`${name}-desktop`), tall = still(`${name}-phone`) ?? wide;
+  return wide && tall ? html`<picture class="scenery" aria-hidden="true"><source media="(max-aspect-ratio: 4/5)" srcset="${raw(tall)}"><img src="${raw(wide)}" alt="" loading="lazy"></picture>` : undefined;
+}
+
 function street(): Html {
   const poster = still('dusk-desktop'), tall = still('dusk-phone');
   const lit = still('street-desktop'), litTall = still('street-phone');
@@ -37,6 +43,7 @@ function street(): Html {
     </div>
   </section>
   <section class="billboard" data-station="billboard" aria-label="What influence is">
+    ${scenery('billboard')}
     <p class="strip big"><span>${site.street.statement}</span></p>
     <p class="strip"><span>${site.street.aside}</span></p>
   </section>`;
@@ -222,7 +229,7 @@ function about(): Html {
   return html`<section class="flat" id="about" aria-labelledby="about-title">
     <div class="flat-view" data-station="flat">
       ${picture && html`<img class="flat-picture" src="${raw(picture)}" alt="A cutaway view into a small, warm flat with a cat, a radio, a wall of notes, a plant, steel tins and a notebook." width="1200" height="1000" loading="lazy">`}
-      <div class="hotspots" data-hotspots data-places="${JSON.stringify(PLACES)}">${a.objects.map((o) => html`<button type="button" class="hotspot" data-object="${o.id}" aria-pressed="false"><span>${o.name}</span></button>`)}</div>
+      <div class="hotspots" data-hotspots data-places="${raw(JSON.stringify(PLACES))}">${a.objects.map((o) => html`<button type="button" class="hotspot" data-object="${o.id}" aria-pressed="false"><span>${o.name}</span></button>`)}</div>
       <div class="story" data-story aria-live="polite"><p>Six things in here have a story. Tap one.</p></div>
     </div>
     <div class="me">
@@ -245,6 +252,7 @@ function voices(): Html | false {
 
 function door(): Html {
   return html`<section class="door" id="contact" data-station="door" aria-labelledby="contact-title">
+    ${scenery('dawn')}
     <div class="door-space"><button class="knock" type="button" data-knock hidden>Knock</button></div>
     <div class="doorstep">
       <h2 id="contact-title">Knock, or just write</h2>
