@@ -16,5 +16,6 @@ for (const item of list ? list.split(',') : ['body']) {
   await page.waitForTimeout(+(process.env.PAUSE ?? 900));
   await page.screenshot({ path: `${out}/${size}-${item.replace(/[^\w-]/g, '')}.jpg`, type: 'jpeg', quality: 80 });
 }
+console.log(JSON.stringify(await page.evaluate(() => ({ ...document.querySelector('[data-stage]')?.dataset, scene: document.documentElement.className }))));
 if (page.problems.length) console.log([...new Set(page.problems)].join('\n'));
 await browser.close();

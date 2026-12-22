@@ -7,7 +7,7 @@ export const escape = (s: string): string =>
 
 /** Typewriter quotes in the content file become proper ones on the page. */
 export const curly = (s: string): string =>
-  s.replace(/(^|[\s(\[])"/g, '$1“').replace(/"/g, '”').replace(/(^|[\s(\[“])'/g, '$1‘').replace(/'/g, '’');
+  s.replace(/(^|[\s([])"/g, '$1“').replace(/"/g, '”').replace(/(^|[\s([“])'/g, '$1‘').replace(/'/g, '’');
 
 function write(part: Part): string {
   if (part === false || part === null || part === undefined) return '';

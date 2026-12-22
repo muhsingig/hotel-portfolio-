@@ -9,7 +9,7 @@ export interface CampaignData {
   total: number;
   films: { creator: string; video?: string; still?: string }[];
 }
-export interface StreetData { name: string; campaigns: CampaignData[] }
+export interface StreetData { name: string; boards: Record<string, string>; campaigns: CampaignData[] }
 
 /** A campaign spreading through its building. `time` runs from 0 to 1. */
 export interface Showing {

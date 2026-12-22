@@ -172,7 +172,8 @@ export interface Site {
     lookingFor: 'full-time' | 'freelance' | 'both';
     summary: string;
   };
-  street: { statement: string; aside: string };
+  /** `boards` are the painted signs on the street. They are scenery, so keep them short. */
+  street: { statement: string; aside: string; boards: Record<string, string> };
   campaigns: Campaign[];
   creators: Creator[];
   casting: { intro: string; briefs: CastingBrief[] };

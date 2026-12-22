@@ -32,3 +32,8 @@ The site is a miniature neighbourhood over one evening. Every window is a person
 - [ ] Review round 1, fixes, review round 2, fixes
 - [ ] Types, lint, unit, browser, build, Lighthouse
 - [ ] README, CONTENT-CHECKLIST
+
+## The look (chosen from three full explorations)
+A won: a square-on, large-format camera, one hand-painted material for everything, and a facade whose windows spell the name clearly even on a phone. It also had the best jokes. B gave its golden haze, long clouds and soft leaves in front of the lens. C gave its varied shop fronts, round balconies and paving. B and C are kept on the branches `look-b` and `look-c`.
+- The door at the end is the hero building's own front door, so the last scene lights the first one.
+- Buildings are made in a worker just before they are needed and thrown away when they are far behind.

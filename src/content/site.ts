@@ -40,6 +40,11 @@ export const site: Site = {
   street: {
     statement: "Influence isn't a billboard. It's the person next door whose taste you trust.",
     aside: '12 million followers. Nobody asked her for a restaurant.',
+    boards: {
+      billboard: 'LOOK AT ME', plaque: 'NEXT DOOR', shop: 'Good Evening Stores', cafe: 'Two Spoons Cafe',
+      chemist: 'Evergreen Chemist', mess: 'Student Mess', meals: 'Full Meals, No Speeches', tailors: 'Pinto & Daughters, Tailors', copies: 'Xerox. Lamination.',
+      rooms: 'Rooms With Rain', fish: 'Fish Today', film: 'THE NINTH TENANT', tonight: 'TONIGHT 9 PM', tickets: 'Tickets', tea: 'Tea & Bun', books: 'Second-Hand Books',
+    },
   },
 
   /* ----------------------------------------------------- THE CAMPAIGNS -- */

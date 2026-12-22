@@ -277,3 +277,7 @@ footer { background: var(--teal); color: var(--cream); padding: 26px var(--edge)
 .no-scene .flat-view { min-height: 0; } .no-scene .hotspots { position: absolute; inset: 0; height: auto; } .no-scene .story { position: relative; margin: 12px auto; bottom: auto; }
 .no-scene .door { min-height: 0; } .no-scene .door-space { height: 34svh; }
 @media (min-aspect-ratio: 4/5) { .no-scene .building { flex-direction: row; align-items: center; gap: 40px; max-width: 1200px; margin-inline: auto; } .no-scene .building .flat-picture { width: 50%; } .no-scene .building.right { flex-direction: row-reverse; } .no-scene .card { margin: 0; flex: 1; width: auto; } }
+
+/* Only the picture, for scripts/stills.mjs (?still=<slug>). */
+.still body { visibility: hidden; }
+.still .stage canvas { visibility: visible; transition: none !important; opacity: 1 !important; }

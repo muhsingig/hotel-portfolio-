@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildGraph, fitTo, lastStep, litAt, spread, type Home } from '../../src/spread/graph.ts';
+import { campaignSteps, weekAt } from '../../src/spread/campaign.ts';
+import { buildGraph, fitTo, lastStep, litAt, random, spread, type Home } from '../../src/spread/graph.ts';
 import { nameGrid, nameHomes } from '../../src/spread/name.ts';
 
 const row = (interests: number[]): Home[] =>
@@ -57,4 +58,31 @@ describe('the name', () => {
       expect(grid.mask.map((_, i) => lit.has(i))).toEqual(grid.mask);
     });
   }
+});
+
+describe('a campaign filling its building', () => {
+  const rnd = random(3), homes: Home[] = Array.from({ length: 80 }, (_, id) => ({
+    id, col: id % 10, row: Math.floor(id / 10), kind: id === 12 || id === 57 ? 'creator' : 'neighbour',
+    interests: id === 12 ? 1 : id === 57 ? 2 : 1 << Math.floor(rnd() * 2),
+  }));
+  const graph = buildGraph(homes, { reach: 3 });
+  const steps = campaignSteps(graph, [{ posts: [12], lit: 0.2 }, { posts: [57], lit: 0.6 }, { posts: [], lit: 1 }]);
+  const at = new Map(steps.map((s) => [s.home, s.at]));
+
+  it('lights each home once and reaches the share the campaign reported', () => {
+    expect(at.size).toBe(steps.length);
+    expect(steps.filter((s) => s.at <= 1 / 3)).toHaveLength(16);
+    expect(steps.filter((s) => s.at <= 2 / 3)).toHaveLength(48);
+    expect(steps).toHaveLength(80);
+  });
+  it('starts with creators, and everyone else hears from someone already lit who shares an interest', () => {
+    expect(steps.filter((s) => s.from < 0).map((s) => s.home)).toEqual([12, 57]);
+    for (const s of steps) if (s.from >= 0) {
+      expect(at.get(s.from)!).toBeLessThan(s.at);
+      expect(graph.links[s.from]!.some((l) => l.to === s.home && l.why === s.why)).toBe(true);
+    }
+  });
+  it('knows which week it is', () => {
+    expect([0, 0.01, 0.5, 1].map((t) => weekAt(t, 4))).toEqual([-1, 0, 2, 3]);
+  });
 });

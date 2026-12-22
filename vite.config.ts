@@ -7,6 +7,7 @@ export default defineConfig({
   plugins: [nextDoor()],
   server: { host: '127.0.0.1', watch: { ignored: ['**/.worktrees/**', '**/.shots/**'] } },
   optimizeDeps: { entries: ['src/*.ts'] },
+  worker: { format: 'es', plugins: () => [nextDoor()] },
   build: {
     manifest: true,
     target: 'es2022',

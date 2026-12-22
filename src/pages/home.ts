@@ -260,7 +260,7 @@ function door(): Html {
 
 export function home(): Page {
   const data = {
-    name: person.name,
+    name: person.name, boards: site.street.boards,
     campaigns: site.campaigns.map((c) => ({
       slug: c.slug, confidential: c.confidential, weeks: c.weeks, creators: creatorsOf(site, c).map((x) => x.slug), total: c.creatorsTotal,
       films: c.story.films.map((f) => ({ creator: f.creator, ...filmFiles(c.slug, f.file) })),
