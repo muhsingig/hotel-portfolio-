@@ -1,5 +1,5 @@
 /** The lens: soft bloom, a tilt-shift blur at top and bottom, film colour, grain and vignette. */
-import { GLSL3, RGBFormat, UnsignedInt101111Type, LinearFilter, Mesh, OrthographicCamera, PlaneGeometry, ShaderMaterial, Vector2, Vector4, WebGLRenderTarget, type Camera, type IUniform, type Scene, type Texture, type WebGLRenderer } from 'three';
+import { GLSL3, RGBFormat, UnsignedInt101111Type, LinearFilter, Mesh, OrthographicCamera, PlaneGeometry, ShaderMaterial, Vector2, Vector4, WebGLRenderTarget, type Camera, type IUniform, type Object3D, type Scene, type Texture, type WebGLRenderer } from 'three';
 
 const QUAD = 'out vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy * 2., 0., 1.); }';
 const HEAD = 'precision highp float; in vec2 vUv; out vec4 color; uniform sampler2D uMap; uniform vec2 uPx;';
@@ -74,6 +74,20 @@ export class Lens {
   private pass(fragmentShader: string, uniforms: Record<string, IUniform>): ShaderMaterial {
     return new ShaderMaterial({ glslVersion: GLSL3, vertexShader: QUAD, fragmentShader, depthTest: false, depthWrite: false, uniforms: { uMap: { value: null }, uPx: { value: new Vector2() }, ...uniforms } });
   }
+  /** Compile everything a first picture needs, without holding up the page. */
+  async prepare(r: WebGLRenderer, what: Object3D, camera: Camera, scene: Scene): Promise<void> {
+    const jobs: Promise<unknown>[] = [], compile = (o: Object3D, to: WebGLRenderTarget | null, c: Camera, s?: Scene): void => { r.setRenderTarget(to); jobs.push(r.compileAsync(o, c, s)); };
+    compile(what, this.scene, camera, scene);
+    if (!this.prepared) {
+      this.prepared = true;
+      compile(scene, this.scene, camera);
+      for (const m of [this.down, this.up, this.final]) { this.quad.material = m; compile(this.quad, m === this.final ? null : this.soft, this.camera); }
+      if (this.overlay) compile(this.overlay, null, this.camera);
+    }
+    r.setRenderTarget(null);
+    await Promise.all(jobs);
+  }
+  private prepared = false;
   setSize(w: number, h: number): void {
     this.scene.setSize(w, h); this.soft.setSize(w >> 1, h >> 1);
     this.steps.forEach((t, i) => t.setSize(Math.max(2, w >> (i + 2)), Math.max(2, h >> (i + 2))));

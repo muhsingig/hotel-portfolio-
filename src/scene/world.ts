@@ -27,13 +27,14 @@ const SCALES = [1.75, 1.5, 1.25, 1, 0.85, 0.7];
 
 interface Station { id: string; el: HTMLElement; top: number; height: number; card: HTMLElement | null }
 
-export async function createWorld(stage: HTMLElement, data: StreetData, hooks: WorldHooks): Promise<World> {
+export async function createWorld(stage: HTMLElement, data: StreetData, context: WebGL2RenderingContext, hooks: WorldHooks): Promise<World> {
   const query = new URLSearchParams(location.search), still = query.get('still'), calm = reducedMotion() || still !== null;
   const posing = still && !['street', 'billboard', 'dawn'].includes(still) ? still : 'home';
   if (still) document.documentElement.classList.add('still');
-  const canvas = document.createElement('canvas');
+  const canvas = context.canvas as HTMLCanvasElement;
   stage.append(canvas);
-  const renderer = new WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false, alpha: false });
+  const renderer = new WebGLRenderer({ canvas, context });
+  renderer.debug.checkShaderErrors = import.meta.env.DEV;
   const scene = new Scene(), camera = new PerspectiveCamera(), light = new Light(), sky = new Sky(light), leaves = new Leaves(light), lens = new Lens(Number(query.get('aa') ?? 2));
   scene.add(sky.mesh);
   lens.overlay = leaves.mesh;
@@ -70,6 +71,9 @@ export async function createWorld(stage: HTMLElement, data: StreetData, hooks: W
     if (id === 'home') furnish(p);
     if (id === 'come-when-its-raining') p.group.add(rain());
     if (id === 'flat') p.shade.uniforms.uRoom!.value = 1.15;
+    // The graphics driver prepares the materials in the background, so that nobody's scrolling waits for them.
+    await Promise.all([lens.prepare(renderer, p.group, camera, scene), p.shade.prepare(renderer, Object.values(p.parts)[0]!.geometry)]);
+    if (!asked.has(id)) { p.dispose(); return; }
     p.group.visible = false;
     scene.add(p.group); plots.set(id, p); fresh.push(p);
     dirty = 3;
@@ -366,7 +370,9 @@ export async function createWorld(stage: HTMLElement, data: StreetData, hooks: W
       p.settleShade(renderer, scene, [sky.mesh, ...[...plots.values()].filter((o) => o !== p).map((o) => o.group as Object3D)]); dirty = 3;
     }
     fresh.length = 0;
-    if (!readied) { if (home_ || (plots.size > 0 && (still || !f.near.includes('street')))) { readied = true; tune(shot); hooks.ready(); shownStation = current; if (!calm) setTimeout(begin, 2000); } else return; }
+    if (!readied) { if (home_ || (plots.size > 0 && (still || !f.near.includes('street')))) {
+      if (!tuning) { tuning = true; void tune().then(() => { readied = true; hooks.ready(); shownStation = current; if (!calm) setTimeout(begin, 2000); }); }
+    } return; }
 
     // Nothing is drawn faster than it changes: a still street is redrawn thirty times a second.
     const busy = moved || (!!playing && playing.run.isActive()) || !!entering || (begun && nameTime < 6) || (knocked && opened < 6) || Math.abs(target.w - shot.w) > 0.02 || Math.abs(target.x - shot.x) > 0.02;
@@ -389,17 +395,18 @@ export async function createWorld(stage: HTMLElement, data: StreetData, hooks: W
   }
 
   /** Measure this machine before anyone sees it struggle, and choose a sharpness it can keep up with. */
-  function tune(s: Shot): void {
+  let tuning = false;
+  async function tune(): Promise<void> {
     const asked_ = query.get('scale');
     scale = Math.min(devicePixelRatio * (small() ? 1 : 1.1), small() ? 1.75 : 1.5);
     if (asked_) { scale = Number(asked_); resize(); return; }
     if (still) { scale = devicePixelRatio; resize(); return; }
     const gl = renderer.getContext(), px = new Uint8Array(4), finish = (): void => gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
-    const probe = Math.min(scale, 1); const wanted = scale; scale = probe; resize();
+    const probe = Math.min(scale, 1), wanted = scale, breath = (): Promise<number> => new Promise(requestAnimationFrame); scale = probe; resize();
     // The first pictures are slow on every machine while the shaders are made. Of the rest, the quickest is the honest one.
-    draw(s); finish(); draw(s); finish();
+    for (let i = 0; i < 2; i++) { await breath(); draw(shot!); finish(); }
     let each = Infinity;
-    for (let i = 0; i < 5; i++) { const from = performance.now(); draw(s); finish(); each = Math.min(each, performance.now() - from); }
+    for (let i = 0; i < 5; i++) { await breath(); const from = performance.now(); draw(shot!); finish(); each = Math.min(each, performance.now() - from); }
     scale = SCALES.find((k) => k <= wanted + 0.01 && each * (0.3 + 0.7 * (k / probe) ** 2) < 14) ?? SCALES.at(-1)!;
     stage.dataset['draw'] = `${each.toFixed(1)}ms at ${probe}, chose ${scale}`;
     resize();

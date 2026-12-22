@@ -4,8 +4,8 @@
  * levels give soft contact shade under ledges for one or two texture reads.
  */
 import {
-  Color, DataTexture, DepthTexture, DoubleSide, HalfFloatType, LessEqualCompare, LinearFilter, LinearMipmapLinearFilter,
-  Matrix4, NearestFilter, OrthographicCamera, RedFormat, RepeatWrapping, RGBAFormat, RawShaderMaterial, GLSL3, UnsignedByteType, UnsignedIntType,
+  type BufferGeometry, Color, DataTexture, DepthTexture, DoubleSide, HalfFloatType, LessEqualCompare, LinearFilter, LinearMipmapLinearFilter,
+  Matrix4, Mesh, NearestFilter, OrthographicCamera, RedFormat, RepeatWrapping, RGBAFormat, RawShaderMaterial, GLSL3, UnsignedByteType, UnsignedIntType,
   Vector3, Vector4, WebGLRenderTarget, type IUniform, type Scene, type Texture, type WebGLRenderer,
 } from 'three';
 import { UNPACK } from './builder.ts';
@@ -92,6 +92,9 @@ const depthOnly = (fragment: string): RawShaderMaterial => new RawShaderMaterial
   fragmentShader: 'precision highp float; in float vZ; out vec4 color; ' + fragment,
 });
 
+/** Kept for the whole visit: every building draws its shadows with these two. */
+const flat = depthOnly('void main(){ color = vec4(1.); }'), height = depthOnly('void main(){ color = vec4(vZ); }');
+
 export interface Area { x0: number; x1: number; y0: number; y1: number; z0: number; z1: number }
 
 /** The weather and the hour: everything the whole street shares. */
@@ -164,7 +167,6 @@ export class Shade {
     cam.updateProjectionMatrix();
     (this.uniforms.uSunMatrix!.value as Matrix4).multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
     const before = renderer.getRenderTarget(), clear = renderer.getClearColor(new Color()), alpha = renderer.getClearAlpha();
-    const flat = depthOnly('void main(){ color = vec4(1.); }'), height = depthOnly('void main(){ color = vec4(vZ); }');
     scene.overrideMaterial = flat;
     renderer.setRenderTarget(this.shadow); renderer.clear(); renderer.render(scene, cam);
     const w = facade.x1 - facade.x0, h = facade.y1 - facade.y0;
@@ -176,7 +178,13 @@ export class Shade {
     renderer.setRenderTarget(this.relief); renderer.clear(); renderer.render(scene, front);
     renderer.setRenderTarget(before); renderer.setClearColor(clear, alpha);
     scene.overrideMaterial = null;
-    flat.dispose(); height.dispose();
+  }
+
+  /** Compile the shadow materials without holding up the page. */
+  async prepare(renderer: WebGLRenderer, geometry: BufferGeometry): Promise<void> {
+    const cam = new OrthographicCamera(), jobs = ([[flat, this.shadow], [height, this.relief]] as const).map(([m, to]) => { renderer.setRenderTarget(to); return renderer.compileAsync(new Mesh(geometry, m), cam); });
+    renderer.setRenderTarget(null);
+    await Promise.all(jobs);
   }
 
   dispose(): void { this.shadow.depthTexture?.dispose(); this.shadow.dispose(); this.relief.dispose(); }

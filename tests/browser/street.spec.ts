@@ -133,3 +133,18 @@ test('without WebGL everything is still there', async ({ page }) => {
   await expect(page.locator('.building .flat-picture')).toHaveCount(6);
   await expect(page.locator('.building .flat-picture').first()).toBeVisible();
 });
+
+test('a browser that cannot draw 3D gets the pictures', async ({ page }) => {
+  const problems: string[] = [];
+  page.on('pageerror', (e) => problems.push(e.message));
+  page.on('console', (m) => { if (m.type() === 'error') problems.push(m.text()); });
+  await page.addInitScript(() => {
+    const real = HTMLCanvasElement.prototype.getContext as (this: HTMLCanvasElement, kind: string, ...rest: unknown[]) => unknown;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, ...rest: unknown[]) { return kind.startsWith('webgl') ? null : real.call(this, kind, ...rest); } as typeof HTMLCanvasElement.prototype.getContext;
+  });
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveClass(/no-scene/);
+  await page.locator('#contact').scrollIntoViewIfNeeded();
+  await expect(page.locator('#contact .scenery img')).toBeVisible();
+  expect(problems).toEqual([]);
+});

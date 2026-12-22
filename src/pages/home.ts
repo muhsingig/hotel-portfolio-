@@ -229,7 +229,7 @@ function about(): Html {
   return html`<section class="flat" id="about" aria-labelledby="about-title">
     <div class="flat-view" data-station="flat">
       ${picture && html`<img class="flat-picture" src="${raw(picture)}" alt="A cutaway view into a small, warm flat with a cat, a radio, a wall of notes, a plant, steel tins and a notebook." width="1200" height="1000" loading="lazy">`}
-      <div class="hotspots" data-hotspots data-places="${raw(JSON.stringify(PLACES))}">${a.objects.map((o) => html`<button type="button" class="hotspot" data-object="${o.id}" aria-pressed="false"><span>${o.name}</span></button>`)}</div>
+      <div class="hotspots" data-hotspots>${a.objects.map((o) => html`<button type="button" class="hotspot" data-object="${o.id}" style="left:${PLACES[o.id]?.[0] ?? 50}%;top:${PLACES[o.id]?.[1] ?? 50}%" aria-pressed="false"><span>${o.name}</span></button>`)}</div>
       <div class="story" data-story aria-live="polite"><p>Six things in here have a story. Tap one.</p></div>
     </div>
     <div class="me">

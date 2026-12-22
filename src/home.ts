@@ -101,9 +101,9 @@ function player(card: HTMLElement): void {
 }
 
 /* ---- The 3D street ---- */
-const canDraw = (): boolean => {
-  if (new URLSearchParams(location.search).has('flat')) return false;
-  try { return !!document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }); } catch { return false; }
+/** One graphics context, made once: asking "can you?" separately would cost a slow machine half a second. */
+const paint = (): WebGL2RenderingContext | null => {
+  try { return document.createElement('canvas').getContext('webgl2', { alpha: false, antialias: false, stencil: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true }); } catch { return null; }
 };
 
 function flatVersion(): void {
@@ -111,15 +111,14 @@ function flatVersion(): void {
   root.classList.add('no-scene');
   // Nobody will spread the light here, so show the street with the name already lit.
   for (const e of document.querySelectorAll<HTMLElement>('.poster [data-lit]')) e.setAttribute(e.tagName === 'SOURCE' ? 'srcset' : 'src', e.dataset['lit']!);
-  const places: Record<string, [number, number]> = JSON.parse($('[data-hotspots]')?.dataset['places'] ?? '{}');
-  for (const s of spots) { const p = places[s.dataset['object'] ?? '']; if (p) { s.style.left = `${p[0]}%`; s.style.top = `${p[1]}%`; } }
 }
 
 async function raise(): Promise<void> {
   const stage = $('[data-stage]')!;
   const first = $<HTMLButtonElement>('[data-first-window]');
-  const { createWorld } = await import('./scene/world.ts');
-  world = await createWorld(stage, data, {
+  const code = import('./scene/world.ts'), context = paint();
+  if (!context) { flatVersion(); return; }
+  world = await (await code).createWorld(stage, data, context, {
     ready() { stage.classList.add('ready'); root.classList.add('has-scene'); },
     firstWindow(point) {
       if (!first) return;
@@ -129,7 +128,8 @@ async function raise(): Promise<void> {
     objects(points) {
       for (const s of spots) {
         const p = points[s.dataset['object'] ?? ''];
-        s.style.visibility = p?.shown ? '' : 'hidden';
+        s.style.visibility = p && !p.shown ? 'hidden' : '';
+        if (p) s.style.left = s.style.top = '0';
         if (p) s.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -50%)`;
       }
     },
@@ -162,7 +162,7 @@ async function raise(): Promise<void> {
   }
 }
 
-if (canDraw()) {
+if ('WebGL2RenderingContext' in window && !new URLSearchParams(location.search).has('flat')) {
   const go = (): void => void raise().catch((error: unknown) => { console.warn('The 3D street could not be drawn.', error); flatVersion(); });
   // Let the words and the first picture arrive before the heavy part begins.
   const soon = (): void => { if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 900 }); else setTimeout(go, 200); };
