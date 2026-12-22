@@ -47,8 +47,6 @@ button { cursor: pointer; }
 .film-missing { background: linear-gradient(var(--teal), var(--brick)); }
 
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .2s !important; transition-property: opacity !important; }

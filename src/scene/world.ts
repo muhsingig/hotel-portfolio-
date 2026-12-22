@@ -3,6 +3,7 @@
  * place to look, and scrolling moves the camera from one to the next while the
  * evening goes by. Buildings are made just before they are needed.
  */
+import gsap from 'gsap';
 import { AdditiveBlending, GLSL3, Group, Mesh, PerspectiveCamera, PlaneGeometry, Scene, ShaderMaterial, Vector4, WebGLRenderer, type Object3D } from 'three';
 import { weekAt } from '../spread/campaign.ts';
 import { buildGraph, fitTo, litAt, spread } from '../spread/graph.ts';
@@ -128,7 +129,8 @@ export async function createWorld(stage: HTMLElement, data: StreetData, hooks: W
 
   /* ---- Campaigns: scrolling tells the story once, "Play" tells it again ---- */
   const told = new Map(slugs.map((s) => [s, calm ? 1 : 0]));
-  let playing: { slug: string; time: number; direction: -1 | 0 | 1; said: string; tell: Showing['onChange'] } | null = null;
+  let playing: { slug: string; at: { time: number }; run: gsap.core.Tween; said: string; tell: Showing['onChange'] } | null = null;
+  const heading = (run: gsap.core.Tween): -1 | 0 | 1 => (!run.isActive() ? 0 : run.reversed() ? -1 : 1);
 
   /* ---- Layout ---- */
   let W = 1, H = 1, view = 1, stations: Station[] = [], dirty = 3;
@@ -204,7 +206,9 @@ export async function createWorld(stage: HTMLElement, data: StreetData, hooks: W
   }
 
   /* ---- Following the page ---- */
-  let opened = 0, knocked = false, entering: { slug: string; from: Shot; t: number; done: () => void } | null = null;
+  /** Scripted moments run on GSAP: seconds since the knock, and how far through a front door we are. */
+  const door = { time: 0 };
+  let opened = 0, knocked = false, entering: { slug: string; from: Shot; near: number } | null = null;
   let shot: Shot | null = null, hour = 0, current = '', covered = false, shaken = [0, 0], pointer = [0, 0], shownStation = '';
   let objectsShown = false;
 
@@ -245,7 +249,7 @@ export async function createWorld(stage: HTMLElement, data: StreetData, hooks: W
     homePlot?.set(levels);
     if (homePlot) { homePlot.shade.uniforms.uShops!.value = opened > 0 ? ease((opened - 0.8) / 0.5) : ease((nameTime - 3.6) / 1.4); homePlot.shade.uniforms.uSignOn!.value = 1; }
     for (const slug of slugs) {
-      const p = plots.get(slug), n = p?.homes ?? 44, t = still && query.has('share') ? Number(query.get('share')) : opened > 0.8 ? 1 : playing?.slug === slug ? playing.time : told.get(slug)!;
+      const p = plots.get(slug), n = p?.homes ?? 44, t = still && query.has('share') ? Number(query.get('share')) : opened > 0.8 ? 1 : playing?.slug === slug ? playing.at.time : told.get(slug)!;
       const part = p ? p.show(t) : t;
       if (p) { const news = ease(t * 6); p.shade.uniforms.uSignOn!.value = 0.12 + 0.88 * news; p.shade.uniforms.uShops!.value = 0.35 + 0.65 * news; }
       lit += (opened > 1.6 ? 1 : part) * n; total += n;
@@ -307,16 +311,14 @@ export async function createWorld(stage: HTMLElement, data: StreetData, hooks: W
     if (document.hidden) return;
     if (!calm) time += dt;
     if (begun && nameTime < 99) nameTime += dt;
-    if (knocked) opened = calm ? 9 : opened + dt;
+    opened = door.time;
     const y = scrollY, moved = Math.abs(y - lastScroll) > 0.4; lastScroll = y;
     const f = follow(y);
     covered = !f.open;
     tell(y);
     if (playing) {
-      const s = playing;
-      if (s.direction !== 0) { s.time = Math.min(1, Math.max(0, s.time + (s.direction * dt) / PLAY_SECONDS)); if ((s.time >= 1 && s.direction > 0) || (s.time <= 0 && s.direction < 0)) s.direction = 0; }
-      const week = weekAt(s.time, data.campaigns.find((c) => c.slug === s.slug)!.weeks.length), key = `${s.time.toFixed(4)} ${s.direction}`;
-      if (key !== s.said) { s.said = key; s.tell(s.time, week, s.direction); }
+      const s = playing, week = weekAt(s.at.time, data.campaigns.find((c) => c.slug === s.slug)!.weeks.length), going = heading(s.run), key = `${s.at.time.toFixed(4)} ${going}`;
+      if (key !== s.said) { s.said = key; s.tell(s.at.time, week, going); }
     }
     if (current === 'door' && !knocked && y + view > stations.at(-1)!.top + stations.at(-1)!.height - view * 0.12) knock();
     // Make what is near, forget what is far.
@@ -329,9 +331,8 @@ export async function createWorld(stage: HTMLElement, data: StreetData, hooks: W
     let target = f.target, goal = f.hour;
     if (current === 'door') goal += (1 - goal) * ease(opened / 3.6);
     if (entering) {
-      entering.t += dt; const p = planOf(entering.slug), [dx, dy, dw] = p.door, x = at(entering.slug) + dx;
-      target = between(entering.from, fit({ x0: x - dw * 0.55, x1: x + dw * 0.55, y0: dy - 1.3, y1: dy + 1.3 }, across(0, 1, 0, view), W, H, 60, 0.5), ease(entering.t / 0.75));
-      if (entering.t > 0.68) { entering.done(); entering.done = () => undefined; }
+      const p = planOf(entering.slug), [dx, dy, dw] = p.door, x = at(entering.slug) + dx;
+      target = between(entering.from, fit({ x0: x - dw * 0.55, x1: x + dw * 0.55, y0: dy - 1.3, y1: dy + 1.3 }, across(0, 1, 0, view), W, H, 60, 0.5), entering.near);
     }
     if (calm && shownStation !== current && readied && !still) {
       // Reduced motion: no travelling. The picture changes with a soft crossfade.
@@ -361,7 +362,7 @@ export async function createWorld(stage: HTMLElement, data: StreetData, hooks: W
     if (!readied) { if (home_ || (plots.size > 0 && (still || !f.near.includes('street')))) { readied = true; tune(shot); hooks.ready(); shownStation = current; if (!calm) setTimeout(begin, 2000); } else return; }
 
     // Nothing is drawn faster than it changes: a still street is redrawn thirty times a second.
-    const busy = moved || !!playing?.direction || !!entering || (begun && nameTime < 6) || (knocked && opened < 6) || Math.abs(target.w - shot.w) > 0.02 || Math.abs(target.x - shot.x) > 0.02;
+    const busy = moved || (!!playing && playing.run.isActive()) || !!entering || (begun && nameTime < 6) || (knocked && opened < 6) || Math.abs(target.w - shot.w) > 0.02 || Math.abs(target.x - shot.x) > 0.02;
     if (calm && dirty <= 0) return;
     if (!busy && dirty <= 0 && now - lastDraw < 31) return;
     dirty--; lastDraw = now;
@@ -408,7 +409,11 @@ export async function createWorld(stage: HTMLElement, data: StreetData, hooks: W
   }
 
   function begin(): void { if (!begun) { begun = true; nameTime = 0; hooks.firstWindow(null); } }
-  function knock(): void { if (!knocked) { knocked = true; begin(); nameTime = 99; dirty = 3; } }
+  function knock(): void {
+    if (knocked) return;
+    knocked = true; begin(); nameTime = 99; dirty = 3;
+    if (calm) door.time = 9; else gsap.to(door, { time: 9, duration: 9, ease: 'none' });
+  }
 
   measure();
   scale = 1; resize();
@@ -436,20 +441,24 @@ export async function createWorld(stage: HTMLElement, data: StreetData, hooks: W
     begin, knock,
     show(slug, onChange) {
       if (!told.has(slug)) return null;
-      const s = (playing = { slug, time: calm ? 1 : 0, direction: calm ? 0 : 1, said: '', tell: onChange });
+      playing?.run.kill();
+      const at = { time: calm ? 1 : 0 }, run = gsap.to(at, { time: 1, duration: PLAY_SECONDS, ease: 'none', paused: calm });
+      if (calm) run.progress(1);
+      const s = (playing = { slug, at, run, said: '', tell: onChange });
       dirty = 3;
       return {
-        get time() { return s.time; }, set time(t: number) { s.time = Math.min(1, Math.max(0, t)); dirty = 3; },
-        get direction() { return s.direction; }, set direction(d) { s.direction = d; },
+        get time() { return at.time; }, set time(t: number) { run.progress(Math.min(1, Math.max(0, t))); dirty = 3; },
+        get direction() { return heading(run); }, set direction(d) { if (d > 0) run.play(); else if (d < 0) run.reverse(); else run.pause(); dirty = 3; },
         onChange,
-        close() { if (playing === s) { playing = null; dirty = 3; } },
+        close() { run.kill(); if (playing === s) { playing = null; dirty = 3; } },
       };
     },
     ring(slug) { let n = 0; for (const c of slug) n = (n * 31 + c.charCodeAt(0)) >>> 0; visitors.add(n % homes.length); },
     look() { /* the story card changes; the flat itself stays as it is */ },
     enter(slug) {
       if (!shot) return Promise.resolve();
-      return new Promise((done) => { entering = { slug, from: shot!, t: 0, done }; setTimeout(done, 1200); });
+      const step = (entering = { slug, from: shot, near: 0 });
+      return new Promise((done) => { gsap.to(step, { near: 1, duration: 0.75, ease: 'power2.in', onComplete: done }); setTimeout(done, 1300); });
     },
   };
 }

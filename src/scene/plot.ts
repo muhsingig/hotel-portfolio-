@@ -16,6 +16,13 @@ export function unpack(p: Packed): BufferGeometry {
   return g;
 }
 
+/** `n` windows as far from each other as possible, always the same ones. */
+function apart(panes: Pane[], n: number): Pane[] {
+  const out = panes.slice(0, 1), away = (p: Pane): number => Math.min(...out.map((o) => Math.hypot(o.col - p.col, o.row - p.row)));
+  while (out.length < Math.min(n, panes.length)) out.push(panes.reduce((best, p) => (away(p) > away(best) ? p : best)));
+  return out;
+}
+
 export class Plot {
   readonly group = new Group();
   readonly levels: Float32Array;
@@ -52,7 +59,10 @@ export class Plot {
 
   /** Give the building its people: creators in the large windows, their communities around them. */
   settle(campaign: CampaignData, cols: number): void {
-    const { panes } = this.drawn, big = panes.filter((p) => p.film !== undefined && p.col >= 0).sort((a, b) => a.film! - b.film!), rnd = random(41);
+    const { panes } = this.drawn, rnd = random(41);
+    let big = panes.filter((p) => p.film !== undefined && p.col >= 0).sort((a, b) => a.film! - b.film!);
+    // A private campaign shows no films. Somebody still spoke first, so a few well-spaced homes start the talk.
+    if (big.length === 0) big = apart(panes.filter((p) => p.col >= 0), 7);
     const id = (p: { col: number; row: number }): number => p.row * cols + p.col;
     const ids = new Map<number, number>(), homes: Home[] = [];
     const voice = new Map(big.map((p, i) => [p, 1 << i]));
@@ -62,7 +72,7 @@ export class Plot {
       // Most people live near somebody they already listen to; a few follow someone from further away.
       const mine = voice.get(p) ?? (voice.get(near[0]!)! | (rnd() < 0.45 && near[1] ? voice.get(near[1])! : 0));
       ids.set(id(p), homes.length);
-      homes.push({ id: homes.length, col: p.col, row: p.row, kind: p.film === undefined ? 'neighbour' : 'creator', interests: mine });
+      homes.push({ id: homes.length, col: p.col, row: p.row, kind: voice.has(p) ? 'creator' : 'neighbour', interests: mine });
     }
     const graph = buildGraph(homes, { reach: 4 }), windowOf = [...ids.keys()];
     // Named creators take the first large windows; everyone else who posted shares the rest.
