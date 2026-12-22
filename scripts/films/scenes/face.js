@@ -1,4 +1,4 @@
-import { W, H, C, TAU, shape, limb, rect, oval, cut, at, fade, mix, darker, lighter, ramp, inOut, settle, wave, lerp, rng } from '../lib.js';
+import { W, H, C, TAU, shape, limb, rect, oval, cut, at, fade, mix, ramp, inOut, wave, lerp, rng } from '../lib.js';
 import { SKIN, bust, frontBust, walker, hair, flat, forearm } from '../people.js';
 
 export const films = {};
@@ -18,7 +18,7 @@ export const cam = (c, s, fx, fy, fn) => { c.save(); c.translate(fx, fy); c.scal
 films['four-oclock-face/01'] = {
   poster: 7.6,
   make(k) {
-    const skies = [['#8FBDB3', '#F7DDAE', '#FFBE8C'], ['#6FAAA8', '#BFDcC0'.toUpperCase(), '#FFF1CF'], ['#2F6A72', '#F3A878', '#F4796B', '#FFD08A']].map((s) => k.layer((c) => k.sky(c, ...s)));
+    const skies = [['#6FB0AC', '#F6DDA8', '#FFB184'], ['#58A5A8', '#A9D6C2', '#FFF0C0'], ['#5E9A98', '#E8C08C', '#FFB27A', '#FFD680']].map((s) => k.layer((c) => k.skyAt(c, 236, 690, ...s)));
     const L = 1240;
     const far = k.layer((c) => k.skyline(c, { x0: 0, x1: L - 60, y: 640, h: [60, 190], w: [44, 90], color: '#6F9A97', seed: 3, lit: 0.05, shadow: 4, win: [7, 9] }), 0, 300, L, 560);
     const mid = k.layer((c) => {
@@ -43,7 +43,7 @@ films['four-oclock-face/01'] = {
       const zoom = 1 + 0.13 * ramp(t, 5.6, 8.4), jolt = wave(t, 0.75) * 0.9 + wave(t, 2.1) * 0.8;
       const noon = 1 - Math.abs(p * 2 - 1), rim = mix(mix('#FFE2B0', '#FFB27A', p), '#FFF6E6', noon * 0.5);
       cam(c, zoom, 235, 520, () => {
-        k.put(c, skies[0]); k.put(c, skies[1], 0, 0, ramp(p, 0.05, 0.5)); k.put(c, skies[2], 0, 0, ramp(p, 0.55, 0.95));
+        k.put(c, skies[0]); k.put(c, skies[1], 0, 0, ramp(p, 0.05, 0.5)); k.put(c, skies[2], 0, 0, ramp(p, 0.66, 0.97));
         const sx = lerp(96, 210, p), sy = 470 - Math.sin(lerp(0.3, 2.75, p)) * 190; k.glow(c, sx, sy, 260, p > 0.6 ? '#FFB27A' : '#FFE9BD', 0.75); k.paper(c, oval(sx, sy, 36), '#FFF4D8', { shadow: 0, edge: 0 });
         scroll(k, c, far, x * 16); scroll(k, c, mid, x * 62);
         k.fill(c, p < 0.5 ? '#FFD9A0' : '#F4796B', 0.24 * (1 - noon), 'soft-light');
@@ -71,7 +71,7 @@ films['four-oclock-face/01'] = {
 films['four-oclock-face/02'] = {
   poster: 4.35,
   make(k) {
-    const skies = [['#5F9FA0', '#F9D6A0', '#FFA97C'], ['#5CA3A4', '#C9DDB8', '#FFF0C4'], ['#1F5C66', '#E88C6B', '#FFB27A', '#FFD680']].map((s) => k.layer((c) => k.sky(c, ...s)));
+    const skies = [['#5FA7A8', '#F6D9A2', '#FFA97C'], ['#4F9FA3', '#A9D3BC', '#FFEFBD'], ['#C48A78', '#F39A78', '#FFB87E', '#FFD680']].map((s) => k.layer((c) => k.skyAt(c, 150, 660, ...s)));
     const city = k.layer((c) => { k.skyline(c, { y: 640, h: [50, 150], w: [50, 100], color: '#6A9B95', seed: 31, lit: 0.06, shadow: 5, win: [8, 10] }); });
     const city2 = k.layer((c) => { k.skyline(c, { y: 730, h: [60, 150], w: [90, 150], color: '#2D6A70', seed: 17, lit: 0.18, shadow: 9, win: [14, 18] }); for (const x of [70, 430]) { k.paper(c, rect(x, 566, 46, 42, 6), '#1D4A53', { shadow: 6 }); k.paper(c, rect(x - 3, 560, 52, 8, 4), '#2F6C73', { shadow: 3 }); } });
     const rail = k.layer((c) => {
@@ -90,9 +90,9 @@ films['four-oclock-face/02'] = {
     return (c, t) => {
       const p = ramp(t, 0.3, 8.2) * 0.5 + (t + 0.4) / 9.4 * 0.5, noon = Math.max(0, 1 - Math.abs(p * 2 - 1) * 1.35);
       k.put(c, skies[0]); k.put(c, skies[1], 0, 0, ramp(p, 0.12, 0.45)); k.put(c, skies[2], 0, 0, ramp(p, 0.55, 0.88));
-      const a = lerp(Math.PI * 1.02, -0.02 * Math.PI, p), sx = 270 + Math.cos(a) * 205, sy = 640 - Math.sin(a) * 215, low = Math.abs(p * 2 - 1);
+      const a = lerp(Math.PI * 1.08, -0.08 * Math.PI, p), sx = 270 + Math.cos(a) * 176, sy = 520 - Math.sin(a) * 160, low = Math.abs(p * 2 - 1);
       const sun = mix('#FFF3CE', p > 0.5 ? '#FFA06C' : '#FFC183', low);
-      k.glow(c, sx, sy, 380, sun, 0.8); k.paper(c, oval(sx, sy, 118), sun, { shadow: 0, edge: 0.3 });
+      k.glow(c, sx, sy, 380, sun, 0.8); k.paper(c, oval(sx, sy, 104), sun, { shadow: 0, edge: 0.3 });
       k.put(c, city, 0, 2); k.glow(c, sx, 620, 260, sun, 0.3); k.put(c, city2);
       k.line(c, [[30, 430], [180, 452], [360, 452], [510, 424]], '#1D3F48', 2);
       for (const [x, col, w, l] of [[84, C.coral, 40, 66], [140, C.cream, 34, 52], [408, C.butter, 44, 74], [462, C.pistachio, 34, 56]]) at(c, x, 446 - Math.abs(x - 270) * 0.035, 1, wave(t, 3.4, x / 300) * 0.05, () => k.paper(c, shape([[-w / 2, 0, 1], [w / 2, 0, 1], [w / 2 + wave(t, 2.6, x / 90) * 3, l, 1], [-w / 2 + wave(t, 2.6, x / 90) * 3, l + 3, 1]]), mix(col, C.dusk, 0.2), { shadow: 6 }));
@@ -102,7 +102,7 @@ films['four-oclock-face/02'] = {
       const rim = [[side * 6, -5 - noon * 3, mix(sun, '#FFE0A8', 0.4), 0.95, 2.2], [-side * 3, -3, '#FFE9C4', 0.35 + noon * 0.4, 2]];
       frontBust(k, c, {
         x: 270 - pat * 3, y: 560, s: 2.35, tilt: 0.03 + wave(t, 5) * 0.012 - pat * 0.05, skin, coat: C.pistachio, coatTo: '#3F7566', breath: br, rim, dir: side > 0 ? [40, 0, -40, 20] : [-40, 0, 40, 20],
-        hairBack: (g) => k.paper(g, shape([[0, -68], [30, -62], [46, -38], [47, -4], [38, 24], [22, 42], [-22, 42], [-38, 24], [-47, -4], [-46, -38], [-30, -62]]), '#1F2129', { shadow: 0, edge: 0 }),
+        hairBack: (g) => k.paper(g, shape([[0, -66], [28, -60], [43, -38], [43, -4], [36, 24], [22, 42], [-30, 50], [-42, 24], [-43, -4], [-43, -38], [-28, -60]]), '#1F2129', { shadow: 0, edge: 0 }),
         over: (g) => {
           k.line(g, [[-19, 71], [0, 99], [19, 71]], C.butter, 3.2, 0.9); for (let i = 0; i < 6; i++) k.paper(g, oval(0, 110 + i * 14, 2.4), C.butter, { shadow: 1, edge: 0.4 });
           for (let i = 0; i < 26; i++) { const x = -96 + (i % 9) * 24 + ((i / 9) | 0) * 9, y = 112 + ((i / 9) | 0) * 30; if (Math.abs(x) > 12) k.paper(g, oval(x, y, 2.6, 3.8, 0.5), '#E7F0D2', { shadow: 0, edge: 0, grain: 0 }); }
@@ -116,7 +116,12 @@ films['four-oclock-face/02'] = {
         },
       });
       // Braid over the shoulder.
-      k.figure(c, (g) => { for (let i = 0; i < 8; i++) { const y = 672 + i * 34 + br, x = 176 - Math.sin(i * 0.4) * 14 + wave(t, 3.2, i * 0.04) * 1.5, w = 23 - i * 0.6; k.paper(g, shape([[x - w, y], [x, y + 16], [x + 5, y + 40], [x - w * 0.7, y + 26]]), '#23252E', { shadow: 3, edge: 0.14 }); k.paper(g, shape([[x + w, y], [x, y + 16], [x - 5, y + 40], [x + w * 0.7, y + 26]]), '#1F2129', { shadow: 3, edge: 0.14 }); } }, { rim, shadow: 8 });
+      k.figure(c, (g) => {
+        const X = (u) => 196 - Math.sin(u * 2.6) * 26 + wave(t, 3.2, u * 0.2) * 1.5, Y = (u) => 640 + u * 270 + br, R = (u) => 22 - u * 6 + Math.abs(Math.sin(u * 22)) * 2.6;
+        k.paper(g, limb(Array.from({ length: 23 }, (_, i) => [X(i / 22), Y(i / 22), R(i / 22)])), '#20222B', { shadow: 0, edge: 0 });
+        for (let i = 0; i < 8; i++) { const u = (i + 0.3) / 8, x = X(u), y = Y(u), w = R(u); k.line(g, [[x - w * 0.95, y - 6], [x - w * 0.1, y + 8], [x + 2, y + 24]], '#8A6A5C', 1.6, 0.55); k.line(g, [[x + w * 0.95, y + 8], [x + w * 0.2, y + 20], [x - 2, y + 36]], '#8A6A5C', 1.6, 0.55); }
+        k.paper(g, rect(X(0.97) - 14, Y(0.97), 28, 12, 4), C.coral, { shadow: 3, edge: 0.4 });
+      }, { rim: rim.map(([a1, b1, q, z, f]) => [a1 * 0.5, b1 * 0.4, q, z * 0.7, f]), shadow: 9 });
       // Mother's verdict.
       if (arrive > 0) at(c, lerp(660, 412, arrive) - pat * 26, 668 - arrive * 40 + pat * -8, 1.02, Math.PI + 0.32 + pat * 0.06, () => { forearm(k, c, 330, 22, 36, C.coral, { from: -58, to: C.brick, dir: [-60, -30, -60, 40] }); forearm(k, c, 60, 17, 20, SKIN.brown); for (const [i, col] of [C.butter, C.pistachio, C.butter, C.coral].entries()) k.paper(c, rect(-32 - i * 9, -23, 6.4, 46, 3), col, { shadow: 3, edge: 0.5 }); flat(k, c, SKIN.brown); });
       k.put(c, arch);
@@ -146,12 +151,12 @@ films['four-oclock-face/03'] = {
         if (i === 3) { k.paper(c, rect(x + 20, 470, 190, 12, 3), d, { shadow: 6 }); k.paper(c, rect(x + 40, 426, 40, 44, 5), C.coral, { shadow: 4 }); for (let j = 0; j < 4; j++) k.line(c, [[x + 60, 426], [x + 40 + j * 14, 372 - (j % 2) * 16]], '#4F7F63', 4); for (let j = 0; j < 4; j++) k.paper(c, oval(x + 40 + j * 14, 368 - (j % 2) * 16, 10), j % 2 ? C.butter : '#F9A78E', { shadow: 3 }); k.paper(c, oval(x + 160, 330, 28), '#FFF6E6', { shadow: 5 }); k.line(c, [[x + 160, 330], [x + 160, 314]], C.ink, 3); k.line(c, [[x + 160, 330], [x + 150, 338]], C.ink, 3); }
         c.restore();
         k.paper(c, rect(x + 114, 256, 8, 286, 2), '#0D2F39', { shadow: 4 }); k.paper(c, rect(x - 10, 544, 256, 16, 4), '#2F6C73', { shadow: 8, edge: 0.4 });
-        k.glow(c, x + 118, 400, 260, lit, 0.24);
+        k.glow(c, x + 118, 400, 158, lit, 0.3);
       }
     }, 0, 200, P * 4, 420);
-    const pool = k.layer((c) => { for (let i = 0; i < 4; i++) { const x = i * P + 40; k.beam(c, cut([x + 20, 800], [x + 216, 800], [x + 160, 960], [x - 90, 960]), lit, 0.36, 12); } }, 0, 760, P * 4, 220);
+    const pool = k.layer((c) => { for (let i = 0; i < 4; i++) { const x = i * P + 40; k.beam(c, cut([x + 20, 800], [x + 216, 800], [x + 196, 960], [x - 10, 960]), lit, 0.36, 12); } }, 0, 760, P * 4, 220);
     const wall = k.layer((c) => { k.sky(c, '#0C2B35', '#164852', '#1B525C'); k.paper(c, rect(-20, 590, 600, 14, 2), '#2F6C73', { shadow: 5 }); k.paper(c, rect(-20, 604, 600, 210, 0), '#1C5862', { shadow: 0, edge: 0 }); k.paper(c, rect(-20, 800, 600, 220, 0), '#0F3742', { shadow: 10, edge: 0.4, to: '#0A2630', dir: [0, 800, 0, 960] }); });
-    const tubes = k.layer((c) => { for (let i = 0; i < 3; i++) { const x = i * 440 + 60; k.glow(c, x + 110, 118, 240, '#EAF0CF', 0.5); k.paper(c, rect(x, 96, 220, 16, 4), '#2F6C73', { shadow: 8 }); k.paper(c, rect(x + 10, 110, 200, 9, 4), '#FBF7DD', { shadow: 0, edge: 0 }); } }, 0, 0, 1320, 380);
+    const tubes = k.layer((c) => { for (let i = 0; i < 3; i++) { const x = i * 440 + 110; k.glow(c, x + 110, 118, 215, '#EAF0CF', 0.5); k.paper(c, rect(x, 96, 220, 16, 4), '#2F6C73', { shadow: 8 }); k.paper(c, rect(x + 10, 110, 200, 9, 4), '#FBF7DD', { shadow: 0, edge: 0 }); } }, 0, 0, 1320, 380);
     const dawn = k.layer((c) => { k.sky(c, '#3F7E84', '#9DBBA4', '#FBD59C', '#FFB27A', '#F4796B'); for (const [x, y, w] of [[-30, 210, 260], [300, 150, 300], [220, 330, 240]]) k.paper(c, shape([[x, y], [x + w * 0.3, y - 20], [x + w * 0.7, y - 14], [x + w, y + 3], [x + w * 0.6, y + 14], [x + w * 0.2, y + 14]]), fade('#FFE3BC', 0.5), { shadow: 0, edge: 0.2 }); });
     const town = k.layer((c) => { k.skyline(c, { y: 760, h: [50, 170], w: [60, 120], color: '#B9785F', vary: 0.3, seed: 6, lit: 0.04, shadow: 6, win: [9, 12] }); });
     const trees = k.layer((c) => { k.paper(c, shape([[-60, 790], [80, 740], [240, 772], [420, 742], [620, 780], [620, 1020, 1], [-60, 1020, 1]]), '#2C5F5C', { shadow: 12 }); const r = rng(8); for (let i = 0; i < 6; i++) { const x = i * 24 - 20, y = 560 + r() * 170; k.paper(c, shape([[x - 60, y + 20], [x - 44, y - 36], [x, y - 60], [x + 46, y - 30], [x + 58, y + 26], [x, y + 50]]), mix('#2C5F5C', C.pistachio, 0.1 + r() * 0.35), { shadow: 9 }); } });
@@ -183,7 +188,7 @@ films['four-oclock-face/03'] = {
           k.put(c, town, -rise * 6); k.glow(c, sun[0], 660, 300, C.apricot, 0.5); k.put(c, trees, -rise * 14);
           bust(k, c, {
             x: 196, y: 560, s: 2.6, nod: -0.05 - rise * 0.05, skin, coat: scrub, coatTo: '#234F55', breath: wave(t, 2.8) * 2.6 - rise * 3, rim: [[7, -4, '#FFE0A6', 1, 2.6], [-3, -4, '#8DB9A8', 0.3, 3]],
-            hair: (g) => { hair.bun(k, g); k.line(g, [[28, -40], [38, -26], [36, -10], [40 + wave(t, 1.7) * 2, 0]], '#1F2129', 1.6); k.line(g, [[-46, 26], [-52, 40], [-48 + wave(t, 1.9) * 3, 54]], '#1F2129', 1.6); k.paper(g, oval(-6, 14, 2.6), C.butter, { shadow: 1, edge: 0.5 }); },
+            hair: (g) => { hair.bun(k, g); k.line(g, [[28, -40], [38, -26], [36, -10], [40 + wave(t, 1.7) * 2, 0]], '#1F2129', 1.6); k.paper(g, oval(-6, 14, 2.6), C.butter, { shadow: 1, edge: 0.5 }); },
             over: (g) => { k.line(g, [[14, 72], [28, 110], [24, 160]], C.coral, 4); k.paper(g, rect(10, 158, 28, 38, 4), '#FFF6E6', { shadow: 4 }); k.paper(g, oval(24, 172, 7), '#D9A37E', { shadow: 0, edge: 0 }); },
             front: (g) => k.paper(g, limb([[-52, 92, 6], [-46, 140, 6.5], [-30, 260, 6.5]]), C.brick, { shadow: 4, edge: 0.3 }),
           });

@@ -13,6 +13,8 @@ export const ramp = (t, a, b) => { const k = clamp((t - a) / (b - a)); return k 
 export const inOut = (t, a, b, c, d) => ramp(t, a, b) * (1 - ramp(t, c, d));
 /** Lands with a small overshoot, like a hand-moved puppet. */
 export const settle = (t, a, b) => { const k = clamp((t - a) / (b - a)); if (k === 0 || k === 1) return k; const s = 1.4, u = k - 1; return 1 + (s + 1) * u * u * u + s * u * u; };
+/** The part after the point, always 0 to 1. `%` goes negative when the loop looks back before zero. */
+export const cycle = (x) => x - Math.floor(x);
 export const wave = (t, period, phase = 0) => Math.sin((t / period + phase) * TAU);
 
 const rgb = (h) => { const n = parseInt(h.slice(1, 7), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
@@ -142,11 +144,13 @@ export class Kit {
     c.drawImage(g.canvas, 0, 0); c.restore();
     this.depth = d0;
   }
-  glow(c, x, y, r, col, a = 0.6, mode = 'screen') { if (a <= 0.003) return; c.save(); c.globalCompositeOperation = mode; c.globalAlpha *= a; const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, fade(col, 1)); g.addColorStop(0.25, fade(col, 0.55)); g.addColorStop(0.55, fade(col, 0.18)); g.addColorStop(1, fade(col, 0)); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); c.restore(); }
+  glow(c, x, y, r, col, a = 0.6, mode = 'screen') { if (a <= 0.003) return; c.save(); c.globalCompositeOperation = mode; c.globalAlpha *= a; const [cr, , cb] = rgb(col), far = cr - cb > 55 ? mix(col, '#F0702A', 0.55) : col, g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, fade(col, 1)); g.addColorStop(0.22, fade(mix(col, far, 0.5), 0.55)); g.addColorStop(0.55, fade(far, 0.18)); g.addColorStop(1, fade(far, 0)); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); c.restore(); }
   /** A slanted beam of light. */
   beam(c, p, col, a = 0.3, blur = 10) { c.save(); c.globalCompositeOperation = 'screen'; c.globalAlpha *= a; c.filter = `blur(${blur * this.px(c)}px)`; c.fillStyle = col; c.fill(p); c.restore(); }
   soft(c, p, col, a = 0.4, blur = 8, mode = 'multiply') { c.save(); c.globalCompositeOperation = mode; c.globalAlpha *= a; c.filter = `blur(${blur * this.px(c)}px)`; c.fillStyle = col; c.fill(p); c.restore(); }
   fill(c, col, a = 1, mode = 'source-over') { if (a <= 0.002) return; c.save(); c.globalCompositeOperation = mode; c.globalAlpha *= a; c.fillStyle = col; c.fillRect(-60, -60, this.w + 120, this.h + 120); c.restore(); }
+  /** Sky whose colours run between two heights, so the horizon colour sits on the horizon. */
+  skyAt(c, y0, y1, ...stops) { c.save(); c.fillStyle = this.lin(c, 0, y0, 0, y1, ...stops); c.fillRect(-60, -60, this.w + 120, this.h + 120); c.restore(); const p = new Path2D(); p.rect(-60, -60, this.w + 120, this.h + 120); this.grain(c, p, 0.45); }
   sky(c, ...stops) { c.save(); c.fillStyle = this.lin(c, 0, 0, 0, this.h, ...stops); c.fillRect(-60, -60, this.w + 120, this.h + 120); c.restore(); const p = new Path2D(); p.rect(-60, -60, this.w + 120, this.h + 120); this.grain(c, p, 0.45); }
   line(c, pts, col, w = 2, a = 1) { c.save(); c.globalAlpha *= a; c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke(shape(pts, false)); c.restore(); }
   steam(c, x, y, h, t, a = 0.4, w = 10) {
@@ -183,6 +187,7 @@ export class Kit {
     if (!this.b) this.b = new OffscreenCanvas(w >> 2, h >> 2).getContext('2d');
     const b = this.b; b.globalCompositeOperation = 'copy'; b.filter = `blur(${5 * S}px) contrast(1.5) brightness(.85)`; b.drawImage(c.canvas, 0, 0, w >> 2, h >> 2); b.filter = 'none';
     c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+    c.globalCompositeOperation = 'copy'; c.filter = `saturate(${o.saturate ?? 1.22}) contrast(${o.contrast ?? 1.07})`; c.drawImage(c.canvas, 0, 0); c.filter = 'none';
     c.globalCompositeOperation = 'screen'; c.globalAlpha = o.bloom ?? 0.26; c.drawImage(b.canvas, 0, 0, w, h);
     c.globalCompositeOperation = 'multiply'; c.globalAlpha = o.vignette ?? 0.55; const g = c.createRadialGradient(w / 2, h * 0.47, h * 0.28, w / 2, h / 2, h * 0.68); g.addColorStop(0, '#fff'); g.addColorStop(1, '#2b4a55'); c.fillStyle = g; c.fillRect(0, 0, w, h);
     c.globalCompositeOperation = 'soft-light'; c.globalAlpha = o.grain ?? 0.3; c.scale(S, S); c.fillStyle = c.createPattern(GRAIN, 'repeat'); c.fillRect(0, 0, w, h);

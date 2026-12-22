@@ -14,6 +14,8 @@ The site is a miniature neighbourhood over one evening. Every window is a person
 | 6 | Spread of light = shortest path over a real graph (`src/spread`). A lit window is a pure function of time. | Replay, reverse, scrub and test for free. |
 | 7 | Rates (engagement, cost per view) are calculated by code from the raw numbers in the content file. | A rate can never disagree with its own figures. |
 | 8 | TypeScript 6.0 rather than 7: the linter does not support 7 yet. | |
+| 9a | On a phone the flat is shown closer, and scrolling walks from the sofa to the kitchen. | The whole room at phone width was too small to enjoy. |
+| 9b | The first picture shows one lit window; visitors without 3D get the picture with the name lit. | The live street starts dark, so the first picture must match it. |
 | 9 | Placeholder films are drawn on canvas and encoded to MP4 once, by script. | Real video elements, real captions, no stock. |
 
 ## Risks
@@ -22,11 +24,11 @@ The site is a miniature neighbourhood over one evening. Every window is a person
 - Names longer than ten letters: the building grows wider and the camera steps back.
 
 ## Checklist
-- [ ] Words written and reviewed by a brand manager and a creator
-- [ ] Three hero explorations, one chosen
-- [ ] Hero
-- [ ] First building and case study
-- [ ] Other five buildings, creators, casting call, rules, flat, door
+- [x] Words written and reviewed by a brand manager and a creator
+- [x] Three hero explorations, one chosen
+- [x] Hero
+- [x] First building and case study
+- [x] Other five buildings, creators, casting call, rules, flat, door
 - [ ] /quick and its one-page PDF
 - [ ] Viewed at 390, 768 and 1440
 - [ ] Review round 1, fixes, review round 2, fixes

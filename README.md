@@ -28,7 +28,7 @@ Everything is in one file: **`src/content/site.ts`**. Change the text between th
 1. Answer the questions in `CONTENT-CHECKLIST.md`.
 2. In `src/content/site.ts`, replace one of the six sample campaigns. Its `slug` becomes the web address, so use small letters and dashes: `my-campaign`.
 3. Put the videos in `public/campaigns/my-campaign/` as `01.mp4`, `02.mp4` and so on, with a still (`01.jpg`) and captions (`01.vtt`) next to each. They are picked up automatically.
-4. Run `npm run stills` to take new pictures of the street, for link previews and for browsers without 3D.
+4. Keep `npm run dev` open, and in a second terminal run `npm run stills` to take new pictures of the street, for link previews and for browsers without 3D.
 
 There are six buildings, given out in order. A seventh campaign works too, and borrows a building in the same order.
 

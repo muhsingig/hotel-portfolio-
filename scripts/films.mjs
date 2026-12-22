@@ -47,12 +47,12 @@ try {
   await page.waitForFunction(() => window.ready, null, { timeout: 20000 });
   for (const job of jobs) {
     const t0 = Date.now(), name = job.id.replace('/', '-');
-    if (checking) { console.log(job.id, JSON.stringify(await page.evaluate((u) => window.check(u), '/' + job.out + '.mp4'))); continue; }
+    if (checking) { const { strip, ...facts } = await page.evaluate((u) => window.check(u), '/' + job.out + '.mp4'); await save(`.shots/films/${name}-mp4.jpg`, strip); console.log(job.id, JSON.stringify(facts)); continue; }
     if (stills) { await save(`.shots/films/${name}.jpg`, await page.evaluate(([id, ts]) => window.sheet(id, ts), [job.id, times])); console.log(job.id, 'sheet', Date.now() - t0, 'ms'); continue; }
     const film = await page.evaluate((id) => window.encode(id), job.id);
     const kb = await save(job.out + '.mp4', film.mp4), jpg = await save(job.out + '.jpg', film.jpg);
     await writeFile(join(root, job.out + '.vtt'), vtt(job.captions, film.dur));
-    console.log(job.id, `mp4 ${kb} KB, jpg ${jpg} KB, ${film.dur}s, ${((Date.now() - t0) / 1000).toFixed(1)}s to make`);
+    console.log(job.id, `mp4 ${kb} KB (${film.parts.join(' + ')}), jpg ${jpg} KB, ${film.dur}s, ${((Date.now() - t0) / 1000).toFixed(1)}s to make`);
   }
   if (portrait && !checking) console.log('portrait', await save(stills ? '.shots/films/portrait.jpg' : 'public/portrait.jpg', await page.evaluate(() => window.portrait())), 'KB');
 } finally { await browser?.close(); server.close(); }

@@ -22,16 +22,22 @@ export function profileFace(k, c, skin, o = {}) {
 /** Front face with lowered eyes. */
 export const facePath = () => shape([[0, -56], [24, -50], [35, -28], [35.5, -6], [32, 14], [22, 33], [9, 45], [0, 47.5], [-9, 45], [-22, 33], [-32, 14], [-35.5, -6], [-35, -28], [-24, -50]]);
 export function frontFace(k, c, skin, o = {}) {
-  const ink = o.ink ?? darker(skin, 0.75), g = o.turn ?? 0;
+  const ink = o.ink ?? darker(skin, 0.75), g = o.turn ?? 5, near = (s) => 1 - s * g * 0.018;
+  k.soft(c, shape([[8 + g, -30], [44, -40], [44, 50], [0, 52], [8 + g, 20], [11 + g * 1.4, 4]]), darker(skin, 0.45), o.side ?? 0.3, 6, 'source-atop');
   for (const s of [-1, 1]) {
-    k.soft(c, oval(s * 20 + g, 13, 9, 6.5), C.coral, o.blush ?? 0.4, 5, 'source-atop');
-    k.line(c, [[s * 8 + g, -3], [s * 15 + g, 0.6], [s * 23.5 + g * 0.6, -3.4]], ink, o.lash ?? 2.4);
-    k.line(c, [[s * 7.5 + g, -15], [s * 16 + g, -18.6], [s * 25.5 + g * 0.6, -14.5]], ink, 2.6, 0.85);
+    const x = (d) => s * d * near(s) + g;
+    k.soft(c, oval(x(20), 13, 9, 6.5), C.coral, o.blush ?? 0.42, 5, 'source-atop');
+    k.soft(c, shape([[x(7), -3], [x(15), -8.5], [x(24), -4], [x(15), 2]]), darker(skin, 0.5), 0.35, 1.6, 'source-atop');
+    k.line(c, [[x(7.5), -2.6], [x(14.5), 1.2], [x(23.5), -2.4]], ink, o.lash ?? 2);
+    k.line(c, [[x(21.5), -1], [x(26), -4]], ink, 1.4);
+    k.line(c, [[x(15), 1.2], [x(16), 3.4]], ink, 0.9); k.line(c, [[x(19), 0.4], [x(21), 2.4]], ink, 0.9);
+    k.paper(c, shape([[x(7), -13.4], [x(16), -18], [x(26.5), -12.6, 1], [x(16), -15.4], [x(8), -11]]), ink, { shadow: 0, edge: 0, grain: 0 });
   }
-  k.line(c, [[4 + g, -8], [6.4 + g * 1.5, 7], [4.6 + g * 1.4, 12], [-1 + g * 1.4, 12.6]], darker(skin, 0.4), 1.6, 0.75);
+  k.line(c, [[4.6 + g, -7], [6 + g * 1.7, 6], [4.6 + g * 1.7, 11.6], [-1 + g * 1.5, 12.4]], darker(skin, 0.42), 1.5, 0.75);
   if (o.mouth !== false) {
-    k.paper(c, shape([[-9 + g, 24, 1], [-3.4 + g, 21.8], [0 + g, 23], [3.4 + g, 21.8], [9 + g, 24, 1], [4 + g, 28.6], [-4 + g, 28.6]]), o.lips ?? mix(skin, C.brick, 0.6), { shadow: 0, edge: 0 });
-    k.line(c, [[-9.6 + g, 23.8], [0 + g, 24.6], [9.6 + g, 23.6]], ink, 1.1, 0.8);
+    const m = g * 1.15, w = 8;
+    k.paper(c, shape([[-w + m, 24.2, 1], [-3 + m, 22], [m, 23], [3 + m, 22], [w + m, 24.2, 1], [4 + m, 28.2], [-4 + m, 28.2]]), o.lips ?? mix(skin, C.brick, 0.6), { shadow: 0, edge: 0 });
+    k.line(c, [[-w - 0.6 + m, 23.8], [m, 24.8], [w + 0.6 + m, 23.4]], ink, 1, 0.8);
   }
 }
 /** Neck for the front face, reaching down to y. */
@@ -93,6 +99,14 @@ export const hair = {
     strands(k, g, [[[20, -54], [-6, -44], [-28, -20], [-40, 10]], [[8, -60], [-22, -46], [-40, -18], [-46, 6]], [[26, -44], [6, -32], [-14, -12], [-30, 14]]]);
     k.line(g, [[22, -30], [15, -12], [16, 6], [12, 18]], col, 1.8, 0.9);
   },
+  tail(k, g, o = {}) {
+    const col = o.color ?? INK, w = o.swing ?? 0;
+    k.paper(g, shape([[-44, -34], [-66, -34], [-82 + w * 0.4, -10], [-80 + w, 34], [-92 + w, 66, 1], [-68 + w, 50], [-60 + w * 0.6, 16], [-54, -10]]), col, { shadow: 3, edge: 0.1, edgeWidth: 1 });
+    strands(k, g, [[[-52, -28], [-72 + w * 0.3, -6], [-74 + w, 44]]]);
+    k.paper(g, shape([[33, -44, 1], [24, -58], [2, -67], [-26, -62], [-48, -42], [-52, -18], [-44, 2], [-34, 18], [-22, 16], [-12, 2], [-6, -8], [6, -20], [22, -32]]), col, { shadow: 2, edge: 0.1, edgeWidth: 1 });
+    k.paper(g, oval(-49, -30, 6, 10, 0.2), o.tie ?? C.coral, { shadow: 2, edge: 0.4, edgeWidth: 1 });
+    strands(k, g, [[[22, -54], [-10, -46], [-42, -32]], [[14, -36], [-14, -30], [-42, -26]], [[-4, -14], [-24, -14], [-44, -24]]]);
+  },
   short(k, g, o = {}) {
     const col = o.color ?? INK;
     k.paper(g, shape([[34, -40, 1], [38, -54], [24, -66], [0, -70], [-26, -64], [-45, -46], [-51, -20], [-47, 6], [-38, 26, 1], [-26, 20], [-16, 14], [-12, 0], [-7, -14], [2, -12, 1], [5, -26], [16, -32], [26, -36]]), col, { shadow: 2, edge: 0.1, edgeWidth: 1 });
@@ -123,6 +137,18 @@ export const hair = {
   },
 };
 
+/** Turban and beard from the front. */
+export function turbanFront(k, g, col = C.coral) {
+  const d = (n) => darker(col, n);
+  k.paper(g, shape([[-38, -8, 1], [-50, -30], [-48, -62], [-26, -84], [4, -88], [34, -80], [50, -56], [50, -28], [38, -8, 1], [24, -30], [0, -46], [-24, -30]]), col, { shadow: 3, edge: 0.18, edgeWidth: 1, to: d(0.4), dir: [-30, -80, 50, 0] });
+  for (const [i, u] of [0, 0.3, 0.6, 0.85].entries()) { k.line(g, [[-40 - u * 9, -16 - u * 26], [-22 - u * 6, -40 - u * 20], [2, -50 - u * 26]], i % 2 ? lighter(col, 0.3) : d(0.5), 1.5, 0.6); k.line(g, [[40 + u * 9, -16 - u * 26], [22 + u * 8, -40 - u * 20], [2, -50 - u * 26]], i % 2 ? lighter(col, 0.3) : d(0.5), 1.5, 0.6); }
+}
+export function beardFront(k, g, col = '#24252C') {
+  k.paper(g, shape([[-35, -2, 1], [-29, 14], [-16, 18], [-9, 15], [5, 13.5], [18, 15], [25, 17], [32, 12], [35, -2, 1], [37, 24], [30, 50], [12, 68], [-6, 68], [-26, 52], [-37, 24]]), col, { shadow: 2, edge: 0.1, edgeWidth: 1 });
+  k.paper(g, shape([[-6, 23.6, 1], [5, 22], [16, 23.6, 1], [11, 28], [0, 28]]), '#9A4A3C', { shadow: 0, edge: 0 });
+  for (const l of [[[-24, 26], [-18, 46], [-6, 60]], [[-10, 34], [-4, 50], [2, 62]], [[20, 34], [16, 50], [8, 62]], [[31, 24], [26, 44], [16, 58]]]) k.line(g, l, '#8A6A5C', 0.9, 0.4);
+}
+
 /**
  * Head and shoulders in profile. o: x, y (ear), s, flip, nod, skin, coat, coatTo, hair(g), face opts, over(g) garment details,
  * front(g) things on the head, rim, breath (px).
@@ -151,6 +177,7 @@ const legAt = (hx, hy, a, b, L1, L2) => { const kx = hx + Math.sin(a) * L1, ky =
 export function walker(k, g, o) {
   const f = (o.phase ?? 0) * Math.PI * 2, L1 = 186, L2 = 178, b = o.bulk ?? 1, amp = o.stride ?? 0.4;
   const step = (p) => [Math.sin(p) * amp, 0.1 + 0.85 * Math.max(0, Math.cos(p + 0.35)) * (amp / 0.4)];
+  // Shoulder, elbow and wrist angles come from o.arms: [near arm, near elbow, far arm, far elbow].
   const [a1, b1, a2, b2] = o.pose ?? [...step(f), ...step(f + Math.PI)];
   const near = legAt(0, 0, a1, b1, L1, L2), far = legAt(4, 0, a2, b2, L1, L2);
   const hy = -30 - Math.max(near.ay, far.ay), sh = hy - 222;
@@ -158,21 +185,22 @@ export function walker(k, g, o) {
   const leg = (l, hx, col) => {
     const toe = clampA(l.q * 0.8), foot = shape([[-13, -14], [12, -16], [38, 4], [54, 14], [52, 24, 1], [-17, 24, 1]]);
     at(g, l.ax, hy + l.ay, 1, -toe * 0.9, () => k.paper(g, foot, o.shoe ?? '#15191F', { shadow: 0, edge: 0.25 }));
-    k.paper(g, limb([[hx, hy, w * 1.35], [l.kx, hy + l.ky, w * 0.86], [l.ax, hy + l.ay, w * (o.flare ?? 0.62)]]), col, { shadow: 0, edge: 0.08 });
+    const p = limb([[hx, hy, w * 1.35], [l.kx, hy + l.ky, w * 0.9]]); p.addPath(limb([[l.kx, hy + l.ky, w * 0.9], [l.ax, hy + l.ay, w * (o.flare ?? 0.62)]])); k.paper(g, p, col, { shadow: 0, edge: 0, to: darker(col, 0.3), dir: [30, 0, -60, 0] });
   };
   const arm = (a, e, col, sk, hold) => {
     const sx = -6, sy = sh + 26, ex = sx + Math.sin(a) * 112, ey = sy + Math.cos(a) * 112, wx = ex + Math.sin(a + e) * 96, wy = ey + Math.cos(a + e) * 96, r = 21 * (0.7 + b * 0.3);
     k.paper(g, limb([[ex, ey, 14], [wx, wy, 10]]), sk, { shadow: 0, edge: 0 });
     at(g, wx, wy, 0.42, Math.PI / 2 - (a + e), () => { hold?.(g); k.paper(g, shape([[-10, -20], [30, -26], [56, -16], [66, 6], [50, 26], [14, 26], [-10, 18]]), sk, { shadow: 0, edge: 0.1 }); });
     const cx = lerpP(ex, wx, o.sleeve ?? 0.9), cy = lerpP(ey, wy, o.sleeve ?? 0.9);
-    k.paper(g, limb([[sx, sy, r * 1.25], [ex, ey, r * 0.92], [cx, cy, r * 0.76]]), col, { shadow: 4, edge: 0.14 });
+    k.paper(g, limb([[sx, sy, r * 1.25], [ex, ey, r * 0.92], [cx, cy, r * 0.76]]), col, { shadow: 4, edge: 0.14, to: mix(col, o.coatTo ?? darker(col, 0.3), 0.7), dir: [sx + 30, 0, sx - 34, 0] });
   };
   const s1 = Math.sin(f), sw = o.swing ?? 0.45;
   const A = o.arms ?? [-s1 * sw, 0.25 + Math.max(0, -s1) * 0.35, s1 * sw, 0.25 + Math.max(0, s1) * 0.35];
-  arm(A[2], A[3], darker(o.coat, 0.4), darker(skin, 0.3), o.holdFar);
+  o.behind?.(g, { sh, hy });
+  arm(A[2], A[3], darker(mix(o.coat, o.coatTo ?? darker(o.coat, 0.4), 0.8), 0.16), darker(skin, 0.3), o.holdFar);
   leg(far, 4, darker(pants, 0.45)); leg(near, 0, pants);
   const kf = Math.max(near.kx, far.kx) * (hem / L1), kb = Math.min(near.kx, far.kx) * (hem / L1);
-  k.paper(g, shape([[-8, sh - 12], [22, sh - 4], [44 * b, sh + 46], [(o.belly ?? 40) * b, sh + 140], [42 * b, hy - 10], [Math.max(46 * b, kf + 34 * b), hy + hem, 1], [Math.min(-46 * b, kb - 32 * b), hy + hem, 1], [-48 * b, hy - 10], [-38 * b, sh + 130], [-46 * b, sh + 50], [-34, sh]]), o.coat, { shadow: 3, edge: 0.12, to: o.coatTo ?? darker(o.coat, 0.4), dir: [60, 0, -60, 0] });
+  k.paper(g, shape([[-8, sh - 12], [22, sh - 4], [44 * b, sh + 46], [(o.belly ?? 40) * b, sh + 140], [42 * b, hy - 10], [Math.min(Math.max(46 * b, kf + 34 * b), o.hemMax ?? 999), hy + hem, 1], [Math.min(-46 * b, kb - 32 * b), hy + hem, 1], [-48 * b, hy - 10], [-38 * b, sh + 130], [-46 * b, sh + 50], [-34, sh]]), o.coat, { shadow: 3, edge: 0.12, to: o.coatTo ?? darker(o.coat, 0.4), dir: [60, 0, -60, 0] });
   o.torso?.(g, { sh, hy, kf, kb });
   at(g, 6, sh - 82, 1, o.nod ?? 0, () => {
     k.paper(g, profilePath({ ny: 80 }), skin, { shadow: 0, edge: 0, to: darker(skin, 0.42), dir: [40, 0, -34, 10] });
@@ -188,8 +216,8 @@ export function frontBust(k, c, o) {
   const { x, y, s, tilt = 0, skin, coat } = o, br = o.breath ?? 0, b = o.bulk ?? 1;
   k.figure(c, (g) => { at(g, x, y + br * 0.7, s, tilt, () => o.hairBack?.(g)); }, { rim: o.rim, shadow: 10 });
   k.figure(c, (g) => at(g, x, y + br, s, 0, () => {
-    neck(k, g, skin, 88);
-    k.paper(g, o.body ?? shape([[-19, 70, 1], [0, 98], [19, 70, 1], [44, 80], [82 * b, 96], [100 * b, 130], [112 * b, 260, 1], [-112 * b, 260, 1], [-100 * b, 130], [-82 * b, 96], [-44, 80]]), coat, { shadow: 3, edge: 0.14, edgeWidth: 1.2, to: o.coatTo ?? darker(coat, 0.4), dir: o.dir ?? [-90, 90, 90, 180] });
+    neck(k, g, skin, 106);
+    k.paper(g, o.body ?? shape([[-19, 70, 1], [0, 98], [19, 70, 1], [44, 80], [82 * b, 96], [100 * b, 130], [112 * b, 330, 1], [-112 * b, 330, 1], [-100 * b, 130], [-82 * b, 96], [-44, 80]]), coat, { shadow: 3, edge: 0.14, edgeWidth: 1.2, to: o.coatTo ?? darker(coat, 0.4), dir: o.dir ?? [-90, 90, 90, 180] });
     o.over?.(g);
   }), { rim: o.rim, shadow: 10 });
   k.figure(c, (g) => at(g, x, y + br * 0.7, s, tilt, () => {
