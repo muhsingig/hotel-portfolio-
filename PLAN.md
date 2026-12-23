@@ -6,7 +6,7 @@ The site is a miniature neighbourhood over one evening. Every window is a person
 ## Decisions
 | # | Decision | Why |
 |---|---|---|
-| 1 | Brief fields were left blank, so the defaults are used (Alex Rowe, Mumbai, hello@example.com). All in `src/content/site.ts`. | Nothing personal is invented or borrowed. |
+| 1 | Brief fields were left blank, so the defaults are used (Mumbai, hello@example.com). The name was Alex Rowe until 2026-12-23, when the owner changed it to Uzma. All in `src/content/site.ts`. | Nothing personal is invented or borrowed. |
 | 2 | Static multi-page site: every route is pre-rendered HTML. No UI framework. | Text is there before any script, link previews work per campaign, `/quick` cannot load 3D by accident. |
 | 3 | One fixed WebGL canvas behind the home page. HTML sections sit on solid paper, brass and wood, never on glass. | Contrast is guaranteed at every hour of the evening. |
 | 4 | Case studies are HTML and CSS with pre-rendered stills of the same 3D buildings, no live 3D. | Calm, quick, forwardable. |

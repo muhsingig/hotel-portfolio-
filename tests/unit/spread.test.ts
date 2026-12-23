@@ -47,7 +47,13 @@ describe('the spread', () => {
 });
 
 describe('the name', () => {
-  for (const name of ['Alex Rowe', 'Priya', 'Maximiliana Venkataraghavan', 'Zoë D’Souza-Li', 'Wm. Q. Jinx']) {
+  it('keeps its height for one short word, with the name in the upper half', () => {
+    const one = nameGrid('Uzma'), two = nameGrid('Alex Rowe');
+    expect(one.rows).toBe(two.rows);
+    const rows = one.mask.flatMap((on, i) => (on ? [Math.floor(i / one.cols)] : []));
+    expect((Math.min(...rows) + Math.max(...rows)) / 2).toBeLessThan(one.rows / 2);
+  });
+  for (const name of ['Alex Rowe', 'Uzma', 'Priya', 'Maximiliana Venkataraghavan', 'Zoë D’Souza-Li', 'Wm. Q. Jinx']) {
     it(`spells ${name}, exactly, through shared interests`, () => {
       const grid = nameGrid(name);
       const homes = nameHomes(grid);

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { site } from '../../src/content/site.ts';
 
 const lit = (page: Page) => page.locator('[data-stage]').getAttribute('data-lit').then(Number);
 const arrive = async (page: Page, path = '/') => {
@@ -14,7 +15,7 @@ const to = (page: Page, selector: string) => page.evaluate((s) => document.query
 test('the name is text from the start, before any 3D', async ({ page }) => {
   await page.route('**/*.js', (r) => r.abort());
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Alex Rowe');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(site.person.name);
   await expect(page.getByRole('link', { name: 'Meet the campaigns' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'The quick version' }).first()).toBeVisible();
 });
@@ -98,7 +99,7 @@ test('contact: the email changes with the reason, and the links need no knocking
   await page.locator('.reasons label', { hasText: 'A role to fill' }).click();
   const after = await write.getAttribute('href');
   expect(after).not.toBe(before);
-  expect(decodeURIComponent(after!)).toContain('Hello Alex');
+  expect(decodeURIComponent(after!)).toContain(`Hello ${site.person.name.split(' ')[0]}`);
   await expect(page.locator('.doorstep .links a').first()).toBeVisible();
 });
 

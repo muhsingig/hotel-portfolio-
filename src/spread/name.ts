@@ -28,6 +28,8 @@ export interface NameGrid {
 
 export interface NameGridOptions {
   minCols?: number;
+  /** The building keeps this height even for one short word, so the street around it stays in frame. */
+  minRows?: number;
   side?: number;
   above?: number;
   below?: number;
@@ -35,7 +37,7 @@ export interface NameGridOptions {
 }
 
 export function nameGrid(name: string, options: NameGridOptions = {}): NameGrid {
-  const { minCols = 22, side = 1, above = 2, below = 4, between = 2 } = options;
+  const { minCols = 22, minRows = 22, side = 1, below = 4, between = 2 } = options;
   const words = name
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -46,7 +48,10 @@ export function nameGrid(name: string, options: NameGridOptions = {}): NameGrid 
   const glyphs = words.map((w) => w.map((c) => F[c]!.split(' ')));
   const widths = glyphs.map((w) => w.reduce((n, g) => n + g[0]!.length, 0) + w.length - 1);
   const cols = Math.max(minCols, ...widths.map((w) => w + side * 2));
-  const rows = above + below + glyphs.length * 7 + Math.max(0, glyphs.length - 1) * between;
+  const tall = glyphs.length * 7 + Math.max(0, glyphs.length - 1) * between, least = options.above ?? 2;
+  const rows = Math.max(minRows, least + below + tall);
+  // Spare floors: a third above the name, the rest below, so it stays high and clear of the trees.
+  const above = least + Math.floor((rows - least - below - tall) / 3);
   const mask = new Array<boolean>(cols * rows).fill(false);
   glyphs.forEach((word, line) => {
     let x = Math.floor((cols - widths[line]!) / 2);

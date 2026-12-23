@@ -23,7 +23,7 @@ export const site: Site = {
 
   /* ---------------------------------------------------------------- YOU -- */
   person: {
-    name: 'Alex Rowe',
+    name: 'Uzma',
     title: 'Influencer Marketing Specialist',
     pitch: 'I find the people your people already listen to.',
     email: 'hello@example.com',
@@ -708,7 +708,7 @@ export const site: Site = {
   /* ---------------------------------------------------------- MY PLACE -- */
   about: {
     sample: true,
-    portraitAlt: 'Illustrated portrait of Alex Rowe at a window in the evening, holding a cup of tea.',
+    portraitAlt: 'Illustrated portrait of Uzma at a window in the evening, holding a cup of tea.',
     bio: [
       "I started in breakfast radio, where I learned that people will forgive almost anything except being talked at. Then I managed creators, so I have sat on the other side of the brief and read it twice looking for the point.",
       "Now I put the two together. I live in Mumbai, in a building where everyone knows which chemist is open and whose nephew can fix a fridge. That's the business I am in, really. I find the person people already ask.",
