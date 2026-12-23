@@ -34,9 +34,15 @@ The site is a miniature neighbourhood over one evening. Every window is a person
 - [x] Other five buildings, creators, casting call, rules, flat, door
 - [x] /quick and its one-page PDF
 - [x] Viewed at 390, 768 and 1440
-- [ ] Review round 1, fixes, review round 2, fixes
-- [ ] Types, lint, unit, browser, build, Lighthouse
-- [ ] README, CONTENT-CHECKLIST
+- [x] Review round 1, fixes, review round 2, fixes
+- [x] Types, lint, unit, browser, build, Lighthouse
+- [x] README, CONTENT-CHECKLIST
+
+## Measured on the finished build
+- Unit tests 28 of 28. Browser tests 59 passed, 1 skipped (a Tab-key test, on phone).
+- Lighthouse desktop: home 86 to 94, case study 100, /quick 100. Simulated phone: home 74 to 76, case study 100, /quick 100. Accessibility, Best Practices and SEO 100 on all of them.
+- Largest paint 0.3 to 1.7 s, layout shift 0, all JavaScript 303 KB gzipped, no console errors.
+- Scrolling on the build computer: 16.7 ms a frame at phone and desktop size. Desktop has a few slower frames (worst 167 ms). Not yet tried on a real phone.
 
 ## The look (chosen from three full explorations)
 A won: a square-on, large-format camera, one hand-painted material for everything, and a facade whose windows spell the name clearly even on a phone. It also had the best jokes. B gave its golden haze, long clouds and soft leaves in front of the lens. C gave its varied shop fronts, round balconies and paving. B and C are kept on the branches `look-b` and `look-c`.
