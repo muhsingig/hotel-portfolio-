@@ -16,6 +16,9 @@ The site is a miniature neighbourhood over one evening. Every window is a person
 | 8 | TypeScript 6.0 rather than 7: the linter does not support 7 yet. | |
 | 9a | On a phone the flat is shown closer, and scrolling walks from the sofa to the kitchen. | The whole room at phone width was too small to enjoy. |
 | 9b | The first picture shows one lit window; visitors without 3D get the picture with the name lit. | The live street starts dark, so the first picture must match it. |
+| 9c | The door only opens for a knock. People who scroll past still get every window and the morning, but the door stays shut. | An outside reviewer felt cheated when it opened by itself. |
+| 9d | Contact links sit beside the closed door and in the menu on every screen. | Nobody should have to play along to write an email. |
+| 9e | The casting call keeps its creators fictional even after real work goes in. | Real people should not be turned down in public. |
 | 9 | Placeholder films are drawn on canvas and encoded to MP4 once, by script. | Real video elements, real captions, no stock. |
 
 ## Risks
@@ -29,8 +32,8 @@ The site is a miniature neighbourhood over one evening. Every window is a person
 - [x] Hero
 - [x] First building and case study
 - [x] Other five buildings, creators, casting call, rules, flat, door
-- [ ] /quick and its one-page PDF
-- [ ] Viewed at 390, 768 and 1440
+- [x] /quick and its one-page PDF
+- [x] Viewed at 390, 768 and 1440
 - [ ] Review round 1, fixes, review round 2, fixes
 - [ ] Types, lint, unit, browser, build, Lighthouse
 - [ ] README, CONTENT-CHECKLIST

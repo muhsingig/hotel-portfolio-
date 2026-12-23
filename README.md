@@ -38,6 +38,8 @@ There are six buildings, given out in order. A seventh campaign works too, and b
 
 **Portrait:** replace `public/portrait.jpg`.
 
+**The casting call:** the creators in it are invented on purpose, so nobody real is ever turned down in public. Their pictures are in `public/casting/`, one per `id` in `site.ts`. Without a picture, the first letter of the name is shown.
+
 ## Putting it online
 
 1. In `src/content/site.ts`, set `url` to your real address. Link previews need it.
