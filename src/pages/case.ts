@@ -25,7 +25,7 @@ export function caseStudy(slug: string): Page | null {
   const s = c.story;
   const creators = creatorsOf(site, c);
   const nameOf = (id: string) => site.creators.find((x) => x.slug === id)?.name ?? '';
-  const picture = still(c.slug);
+  const picture = still(c.slug), small = still(`${c.slug}-small`);
   // The results floor opens with the same figure as the headline.
   const wanted = c.headline.figure.split(' to ').at(-1) ?? '';
   const first = s.results.find((r) => r.figure.startsWith(wanted)) ?? s.results[0];
@@ -34,7 +34,7 @@ export function caseStudy(slug: string): Page | null {
     path: `/campaign/${c.slug}`, title: `${c.name}, a campaign by ${person.name}`,
     description: `${c.line} ${c.headline.figure} ${c.headline.words}. ${c.brand}, ${c.year}.`,
     image: share(c.slug), imageAlt: c.buildingAlt, bodyClass: `case tone-${index % 6}`, style: 'case', entry: 'case',
-    head: picture ? html`<link rel="preload" as="image" href="${raw(picture)}" fetchpriority="high">` : undefined,
+    head: picture ? html`${small && html`<link rel="preload" as="image" href="${raw(small)}" media="(max-width: 859px)" fetchpriority="high">`}<link rel="preload" as="image" href="${raw(picture)}"${small && html` media="(min-width: 860px)"`} fetchpriority="high">` : undefined,
     body: html`<header class="case-bar"><a class="bar-name" href="/#c-${c.slug}">${person.name}</a><a href="/#c-${c.slug}" class="back">Back to the street</a><a class="button small" href="#contact">Contact</a></header>
     <main id="main">
       <p class="print-name"><b>${person.name}</b><span>${person.title}, ${person.city}. ${person.email}</span></p>
@@ -46,7 +46,7 @@ export function caseStudy(slug: string): Page | null {
           <p class="result"><strong>${c.headline.figure}</strong> ${c.headline.words}</p>
           <dl class="particulars"><div><dt>My role</dt><dd>${c.role}</dd></div><div><dt>When</dt><dd>${c.period}</dd></div><div><dt>Where</dt><dd>${c.city}</dd></div><div><dt>Creators</dt><dd>${c.creatorsTotal}</dd></div>${c.spend && html`<div><dt>Spent</dt><dd>${rupees(c.spend.amount)} on ${c.spend.on}, before my fee</dd></div>`}${c.confidential && html`<div><dt>Spent</dt><dd>${site.privateSpend}</dd></div>`}</dl>
         </div>
-        ${picture && html`<img class="doorway-picture" src="${raw(picture)}" alt="${c.buildingAlt}" width="960" height="1200" fetchpriority="high">`}
+        ${picture && html`<picture class="doorway-frame">${small && html`<source media="(max-width: 859px)" srcset="${raw(small)}">`}<img class="doorway-picture" src="${raw(picture)}" alt="${c.buildingAlt}" width="960" height="1200" fetchpriority="high"></picture>`}
       </div>
       <nav class="lift" aria-label="Floors" data-lift>
         <p class="lift-dial" aria-hidden="true"><i data-needle></i></p>

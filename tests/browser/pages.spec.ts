@@ -67,3 +67,14 @@ test('the lift follows you and takes you to a floor', async ({ page }) => {
   await page.locator('[data-to="G"]').click();
   await expect(page.locator('[data-to="G"]')).toHaveAttribute('aria-current', 'true');
 });
+
+test('a case study loads one building picture, beside the words on desktop and above them on phones', async ({ page }, info) => {
+  const phone = info.project.name === 'phone', got: string[] = [];
+  page.on('request', (r) => { if (r.url().includes('/stills/')) got.push(new URL(r.url()).pathname); });
+  await page.goto('/campaign/nine-doors');
+  await page.waitForLoadState('networkidle');
+  expect([...new Set(got)]).toEqual([phone ? '/stills/nine-doors-small.webp' : '/stills/nine-doors.webp']);
+  const picture = (await page.locator('.doorway-picture').boundingBox())!, words = (await page.locator('.doorway-words').boundingBox())!;
+  if (phone) expect(picture.y).toBeLessThan(words.y);
+  else expect(picture.x).toBeGreaterThanOrEqual(words.x + words.width - 1);
+});

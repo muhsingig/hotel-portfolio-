@@ -30,11 +30,12 @@ async function shoot(plot, width, height, scale, query = '') {
 }
 const lab = await browser.newPage();
 /** PNG in, smaller picture out. */
-const pack = async (png, type, quality) => Buffer.from(await lab.evaluate(async ([d, t, q]) => {
+const pack = async (png, type, quality, width = 0) => Buffer.from(await lab.evaluate(async ([d, t, q, w]) => {
   const i = new Image(); i.src = `data:image/png;base64,${d}`; await i.decode();
-  const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; c.getContext('2d').drawImage(i, 0, 0);
+  const c = document.createElement('canvas'); c.width = w || i.naturalWidth; c.height = Math.round((c.width * i.naturalHeight) / i.naturalWidth);
+  const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(i, 0, 0, c.width, c.height);
   return c.toDataURL(t, q).split(',')[1];
-}, [png.toString('base64'), type, quality]), 'base64');
+}, [png.toString('base64'), type, quality, width]), 'base64');
 const esc = (s) => String(s).replace(/(\w)'(\w)/g, '$1’$2').replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 /** A share image: the photograph with words on cut paper, 1200 by 630. */
@@ -69,6 +70,7 @@ try {
   for (const slug of slugs) if (wanted(slug)) {
     const c = site.campaigns.find((x) => x.slug === slug);
     const { png } = await shoot(slug, 960, 1200, 1), out = await pack(png, 'image/webp', 0.8);
+    writeFileSync(file(`stills/${slug}-small.webp`), await pack(png, 'image/webp', 0.72, 640)); // for phones
     writeFileSync(file(`stills/${slug}.webp`), out); console.log(`stills/${slug}.webp`, kb(out));
     await card(slug, (await shoot(slug, 1200, 630, 1.5, '&side=right')).png, c.name, `${c.headline.figure} ${c.headline.words}`);
   }

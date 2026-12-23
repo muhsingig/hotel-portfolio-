@@ -16,7 +16,8 @@ body { background: var(--paper); padding-bottom: 76px; }
 .result { margin-top: 20px; font-size: 19px; font-weight: 550; max-width: 24em; }
 .result strong { font: 400 clamp(44px, 6vw, 76px)/1 var(--display); color: var(--deep); display: block; margin-bottom: 4px; }
 .particulars { display: grid; gap: 12px 32px; margin-top: 26px; } .particulars dt { font-size: 15px; } .particulars dd { font-weight: 600; line-height: 1.36; }
-.doorway-picture { width: 100%; height: auto; object-fit: cover; }
+.doorway-frame { display: block; }
+.doorway-picture { display: block; width: 100%; height: auto; object-fit: cover; }
 @media (min-width: 860px) {
   .doorway { grid-template-columns: 1.15fr 1fr; align-items: stretch; } .doorway-words { padding-block: 56px 60px; align-self: center; }
   .particulars { grid-template-columns: 1fr 1fr; } .doorway-picture { height: 100%; max-height: 860px; }
@@ -107,4 +108,4 @@ body { background: var(--paper); padding-bottom: 76px; }
   .first-result { padding-bottom: 8pt; gap: 2pt; } .first-result > strong { font-size: 30pt; } .first-result h3 { font-size: 11pt; } .results { grid-template-columns: 1fr 1fr; gap: 8pt 18pt; } .results strong { font-size: 17pt; } .floor-body .workings p, .basis { font-size: 8.8pt; }
   .not-chosen { padding: 10pt 12pt; margin-top: 8pt; background: none; color: var(--ink); border: 1pt solid var(--ink); } .brief-list li { font-size: 10pt; padding: 1.5pt 0 1.5pt 14pt; } .brief-list li::before { top: 6pt; width: 5pt; height: 5pt; } .floor-rooftop { background: none !important; } .wide { margin-top: 8pt; }
 }
-@media screen and (max-width: 859px) { .doorway-picture { order: -1; height: 44svh; object-fit: cover; object-position: 50% 32%; } }
+@media screen and (max-width: 859px) { .doorway-frame { order: -1; } .doorway-picture { height: 44svh; object-fit: cover; object-position: 50% 32%; } }
