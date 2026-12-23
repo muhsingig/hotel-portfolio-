@@ -8,3 +8,4 @@ playwright-report
 .lighthouse
 *.local
 .vercel
+.env*

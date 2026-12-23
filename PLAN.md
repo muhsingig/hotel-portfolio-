@@ -20,6 +20,7 @@ The site is a miniature neighbourhood over one evening. Every window is a person
 | 9d | Contact links sit beside the closed door and in the menu on every screen. | Nobody should have to play along to write an email. |
 | 9e | The casting call keeps its creators fictional even after real work goes in. | Real people should not be turned down in public. |
 | 9 | Placeholder films are drawn on canvas and encoded to MP4 once, by script. | Real video elements, real captions, no stock. |
+| 10 | Live at https://uzma-next-door.vercel.app (Vercel project `uzma-portfolio`), code at github.com/muhsingig/hotel-portfolio-. | The owner asked for it on 2026-12-23. |
 
 ## Risks
 - Integrated and phone GPUs: capped pixel ratio, adaptive quality, static shadow map, at most three videos.

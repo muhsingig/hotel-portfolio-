@@ -19,7 +19,7 @@ import type { Site } from './types.ts';
 
 export const site: Site = {
   /* The address the site will live at, without a slash at the end. */
-  url: 'https://example.com',
+  url: 'https://uzma-next-door.vercel.app',
 
   /* ---------------------------------------------------------------- YOU -- */
   person: {
