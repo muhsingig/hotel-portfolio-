@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { site } from '../../src/content/site.ts';
-import { publicSite, rate, short, showResult } from '../../src/content/public.ts';
+import { budgets, publicSite, rate, short, showResult } from '../../src/content/public.ts';
 
 const shown = publicSite(site);
 const slugs = new Set(site.campaigns.map((c) => c.slug));
@@ -44,6 +44,13 @@ describe('the content file', () => {
       for (const n of c.headline.figure.split(' to ')) expect(figures, c.name).toContain(n);
     }
   });
+  it('uses the same spend at the front door as in every cost on the results floor', () => {
+    for (const c of site.campaigns) {
+      const costs = c.story.results.filter((r) => r.kind === 'rate' && r.show === 'rupees');
+      for (const r of costs) expect(r.kind === 'rate' && r.top, c.name).toBe(c.spend?.amount);
+    }
+    expect(budgets(shown.campaigns)).toBe('₹1.6 lakh to ₹52 lakh a campaign');
+  });
   it('keeps private details out of creator profiles', () => {
     expect(JSON.stringify(site.creators)).not.toMatch(/₹|\bfee\b|@|\+?\d{10}/i);
   });
@@ -60,6 +67,7 @@ describe('confidential campaigns', () => {
       const out = shown.campaigns.find((x) => x.slug === c.slug)!;
       const text = JSON.stringify(out);
       expect(text).not.toContain(c.brand);
+      expect(out.spend).toBeUndefined();
       expect(out.story.films).toEqual([]);
       expect(out.story.casting.chosen.every((x) => !('creator' in x))).toBe(true);
       for (const r of c.story.results) if (r.kind === 'count' && r.value > 1000) expect(text).not.toContain(String(r.value));

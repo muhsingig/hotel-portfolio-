@@ -1,5 +1,6 @@
 import { Output, Mp4OutputFormat, BufferTarget, EncodedVideoPacketSource, EncodedPacket } from '/node_modules/mediabunny/dist/bundles/mediabunny.min.mjs';
 import { Kit, W, H, ramp } from './lib.js';
+import { headshot, headshots, headshotSheet } from './scenes/headshots.js';
 const FPS = 24, CROSS = 0.75, REST = 0.42;
 const GROUPS = ['face', 'mess', 'shirt', 'rain', 'doors', 'station', 'portrait'];
 const mods = await Promise.all(GROUPS.map((g) => import(`./scenes/${g}.js`).catch((e) => (console.error(g, e.message), {}))));
@@ -68,6 +69,7 @@ window.encode = async (id) => {
   return { dur, parts, mp4: await b64(new Blob([target.buffer])), jpg: await jpg(poster, 0.82) };
 };
 window.portrait = async () => jpg(portrait(), 0.76);
+window.heads = headshots; window.headshot = (id) => jpg(headshot(id), 0.8); window.headSheet = () => jpg(headshotSheet(), 0.9);
 window.check = async (url) => {
   const v = document.createElement('video'); v.muted = true; v.src = URL.createObjectURL(await (await fetch(url)).blob()); // a blob can be seeked, our tiny server cannot
   document.body.append(v);

@@ -7,8 +7,9 @@ body { background: var(--teal); }
 address { font-style: normal; display: flex; flex-wrap: wrap; gap: 0 20px; } address a { padding: 10px 0; font-weight: 650; }
 .pitch { font-size: 24px; line-height: 1.32; margin: 18px 0 30px; font-weight: 600; max-width: 30em; } .pitch span { font-weight: 400; font-size: 18px; display: block; margin-top: 8px; line-height: 1.5; }
 .sheet h2 { font-size: 28px; margin: 0 0 12px; } .sheet h3 { font: 700 20px/1.25 var(--text); margin-top: 6px; }
-.work article { padding-bottom: 24px; } .figure { font-weight: 600; line-height: 1.3; } .figure strong { font: 400 44px/1 var(--display); color: var(--brick); display: block; margin-bottom: 4px; }
+.work article { padding-bottom: 24px; } .figure { font-weight: 600; line-height: 1.3; } .figure strong { font: 400 38px/1 var(--display); white-space: nowrap; color: var(--brick); display: block; margin-bottom: 4px; }
 .sheet section { margin-bottom: 26px; } .who li, .past li { padding: 3px 0; line-height: 1.4; } .past span { font-weight: 650; display: block; } .past li { padding: 6px 0; } .can h2 + p { margin-bottom: 18px; }
+.facts dl { display: grid; gap: 4px; } .facts dt { display: inline; font-weight: 650; } .facts dd { display: inline; margin-left: 6px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; } .actions .plain { background: var(--butter); }
 @media (min-width: 720px) {
   .sheet header { grid-template-columns: 1fr auto; } address { flex-direction: column; text-align: right; } address a { padding: 5px 0; }

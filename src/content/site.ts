@@ -67,6 +67,7 @@ export const site: Site = {
       building: 'A coral stucco apartment house with arched balconies',
       buildingAlt:
         'A miniature coral apartment house with arched balconies, pistachio shutters and a hand-painted sign on the roof that reads Saanjh.',
+      spend: { amount: 1150000, on: 'creators and ads' },
       creatorsTotal: 11,
       weeks: [
         { label: 'Week 1', what: 'Ira posts first. Her 4 pm face has survived a Virar local.', posts: ['ira-fonseca'], lit: 12 },
@@ -135,7 +136,7 @@ export const site: Site = {
           { kind: 'rate', label: 'Cost per view', top: 1150000, bottom: 1840000, show: 'rupees', how: 'creator fees + ad spend, divided by all views', basis: 'organic and paid' },
           { kind: 'count', label: 'Clicks to the shop', value: 22700, basis: 'organic and paid', note: 'Story links, bio links and ad clicks.' },
           { kind: 'count', label: 'Sold on creator codes', value: 1790, after: ' units', basis: 'organic and paid', note: 'Codes only. Anyone who bought without a code is not in this number.' },
-          { kind: 'rate', label: 'Cost per sale', top: 1150000, bottom: 1790, show: 'rupees', how: 'creator fees + ad spend, divided by units sold on codes', basis: 'organic and paid', note: 'More than one tube earns. It pays only if people come back, and I do not have the repeat orders.' },
+          { kind: 'rate', label: 'Cost per sale', top: 1150000, bottom: 1790, show: 'rupees', how: 'creator fees + ad spend, divided by units sold on codes', basis: 'organic and paid', note: 'A tube sells for ₹549, so a first sale costs more than it brings in. It pays only if people come back, and I do not have the repeat orders.' },
         ],
         resultsNote: 'Views and engagement come from each creator’s own insights, collected seven days after posting. Sales come from the brand’s shop.',
         rooftop: {
@@ -164,6 +165,7 @@ export const site: Site = {
       building: 'A small wooden chawl with shared galleries',
       buildingAlt:
         'A miniature chawl, three floors of wooden galleries hung with laundry, with a giant painted pickle jar and the words Badi Barni on the roof.',
+      spend: { amount: 160000, on: 'creators, jars and couriers' },
       creatorsTotal: 14,
       weeks: [
         { label: 'Day 1', what: 'Fourteen boxes arrive. Omkar opens his at dinner. By dessert he has eleven new friends.', posts: ['omkar-jadhav'], lit: 14 },
@@ -176,7 +178,7 @@ export const site: Site = {
         brief: {
           ask: 'Sell one batch, 2,310 jars, before the rent on the kitchen is due.',
           problem:
-            'Two sisters in Nashik make a very good mango pickle. So does everybody’s grandmother. "Home-made taste" is what every jar in India says, usually from a factory. They had ₹1.6 lakh, no shop and one month.',
+            'Two sisters in Nashik make a very good mango pickle. So does everybody’s grandmother. "Home-made taste" is what every jar in India says, usually from a factory. They had ₹1.6 lakh for creators, jars and couriers, no shop and one month.',
         },
         audience: {
           who: 'Hostel students of 18 to 22, and the parents who worry about what they are eating.',
@@ -222,7 +224,7 @@ export const site: Site = {
           { kind: 'rate', label: 'Average views, without the big one', top: 424000, bottom: 30, show: 'number', how: 'views of 30 videos, divided by 30', basis: 'organic', note: 'One video did 188,000. I leave it out so the average is one you could plan with.' },
           { kind: 'rate', label: 'Engagement rate', top: 57890, bottom: 612000, show: 'percent', how: 'likes + comments + saves + shares, divided by views', basis: 'organic' },
           { kind: 'count', label: 'Shares', value: 9460, basis: 'organic', note: 'Mostly to one person. That is the good kind.' },
-          { kind: 'rate', label: 'Cost per view', top: 160000, bottom: 612000, show: 'rupees', how: 'creator fees, jars and couriers, divided by views', basis: 'organic', note: 'My own fee is not included.' },
+          { kind: 'rate', label: 'Cost per view', top: 160000, bottom: 612000, show: 'rupees', how: 'creator fees, jars and couriers, divided by views', basis: 'organic', note: 'My own fee is not included. The sisters paid it separately.' },
           { kind: 'count', label: 'Orders', value: 1284, basis: 'organic', note: 'From the brand’s order sheet. Every order in the period, not only those with a code.' },
           { kind: 'count', label: 'Jars sold', value: 2310, basis: 'organic', note: 'The whole batch, in 23 days.' },
         ],
@@ -252,6 +254,7 @@ export const site: Site = {
       building: 'A red brick walk-up above a tailor’s shop',
       buildingAlt:
         'A miniature red brick walk-up with an outside staircase, a tailor’s shop with a striped awning at street level, and stitched lettering on the roof that reads Itwaar.',
+      spend: { amount: 1020000, on: 'creators and ads' },
       creatorsTotal: 5,
       weeks: [
         { label: 'Weeks 1 and 2', what: 'Harpreet wears the 3XL to the bank, the gym and a wedding he was not dressed for.', posts: ['harpreet-gill'], lit: 26 },
@@ -306,6 +309,7 @@ export const site: Site = {
         results: [
           { kind: 'rate', label: 'Returns after', top: 1083, bottom: 5700, show: 'percent', how: 'returned orders, divided by orders of this shirt, 1 September to 26 October', note: 'The size chart was rewritten in the same month, so not all of this is ours.' },
           { kind: 'rate', label: 'Returns before', top: 1271, bottom: 4100, show: 'percent', how: 'the same sum for the eight weeks before' },
+          { kind: 'count', label: 'Shirts people kept', value: 4617, note: 'Orders minus returns, up from 2,829 in the eight weeks before. September and October are festival months, so some of that rise is the calendar.' },
           { kind: 'count', label: 'Views', value: 1410000, basis: 'organic and paid', note: '480,000 organic and 930,000 paid.' },
           { kind: 'rate', label: 'Engagement rate', top: 35900, bottom: 480000, show: 'percent', how: 'likes + comments + saves + shares, divided by views', basis: 'organic' },
           { kind: 'count', label: 'Saves', value: 8900, basis: 'organic', note: 'People save things they plan to measure.' },
@@ -344,7 +348,7 @@ export const site: Site = {
       creatorsTotal: 7,
       weeks: [
         { label: 'Weeks 1 and 2', what: 'A schoolteacher puts his own salary on the blackboard and subtracts it, line by line.', posts: [], lit: 24 },
-        { label: 'Weeks 3 to 5', what: 'Someone on night shifts shows her month. The line that gets everyone is "sent home".', posts: [], lit: 52 },
+        { label: 'Weeks 3 to 5', what: 'A second person shows her month. The line that gets everyone is "sent home".', posts: [], lit: 52 },
         { label: 'Weeks 6 and 7', what: 'Five more people open their month. Viewers begin posting their own lists.', posts: [], lit: 80 },
         { label: 'Weeks 8 to 10', what: 'Videos run as ads, but only to people who watched one to the end.', posts: [], lit: 100 },
       ],
@@ -363,7 +367,7 @@ export const site: Site = {
           intro: 'Seven people with ordinary jobs and an audience that knows it.',
           chosen: [
             { who: 'A schoolteacher', why: 'His town already trusts him with its children’s exams.' },
-            { who: 'Someone who works nights', why: 'She has talked about shifts, sleep and rent for three years. Money was the obvious next chapter.' },
+            { who: 'Someone whose job nobody makes videos about', why: 'She had been honest about everything else for three years. Money was the obvious next chapter.' },
           ],
           others: 'Five more, all paid monthly, all in different trades.',
           notChosen:
@@ -408,6 +412,7 @@ export const site: Site = {
       building: 'A tiled seaside block with a terracotta roof',
       buildingAlt:
         'A miniature seaside block covered in blue and white tiles, with a terracotta roof, wooden shutters and a painted sign that reads Lal Mitti.',
+      spend: { amount: 1180000, on: 'creators, travel and ads' },
       creatorsTotal: 6,
       weeks: [
         { label: 'Weeks 1 and 2', what: 'Devika posts four minutes of rain on a tin roof. No talking.', posts: ['devika-naik'], lit: 28 },
@@ -465,7 +470,7 @@ export const site: Site = {
           { kind: 'count', label: 'Views', value: 1340000, basis: 'organic and paid', note: '700,000 organic and 640,000 paid.' },
           { kind: 'rate', label: 'Engagement rate', top: 61300, bottom: 700000, show: 'percent', how: 'likes + comments + saves + shares, divided by views', basis: 'organic' },
           { kind: 'count', label: 'Saves', value: 19800, basis: 'organic', note: 'In travel, a save is a plan.' },
-          { kind: 'rate', label: 'Cost per night booked', top: 1180000, bottom: 690, show: 'rupees', how: 'creator fees, travel + ad spend, divided by nights booked through creator links', basis: 'organic and paid' },
+          { kind: 'rate', label: 'Cost per night booked', top: 1180000, bottom: 690, show: 'rupees', how: 'creator fees, travel + ad spend, divided by nights booked through creator links', basis: 'organic and paid', note: 'A guest pays ₹3,400 a night on average, about twice that. Bookings made without a link are not counted here.' },
         ],
         resultsNote: 'Bookings come from the homestays’ shared calendar. Views come from creator insights, seven days after each post.',
         rooftop: {
@@ -493,6 +498,7 @@ export const site: Site = {
       building: 'A curved Art Deco corner with a cinema on the ground floor',
       buildingAlt:
         'A miniature curved Art Deco corner building in cream and coral, with a cinema marquee at street level and tall letters on the roof that read Matinee House.',
+      spend: { amount: 5200000, on: 'creators and ads' },
       creatorsTotal: 9,
       weeks: [
         { label: 'Week 1', what: 'Kabir opens the first envelope on his stairs. It contains a key and no explanation.', posts: ['kabir-anand'], lit: 20 },
@@ -599,21 +605,22 @@ export const site: Site = {
         budget: '₹8 lakh for fees and ads, six weeks',
         catch: 'Every one of them already owns a pressure cooker.',
         creators: [
-          { id: 'sunita', name: 'Sunita Deshmukh', what: 'Weekday Marathi cooking', look: 'bun', followers: 64000, averageViews: 60000, audience: '71% Maharashtra, mostly Nagpur and Nashik', comments: 'Ask how many whistles', ads: '1 post in 15', note: 'Views almost equal to followers, in two of our three cities. And they are already asking about whistles.' },
-          { id: 'rohan', name: 'Chef Rohan Malhotra', what: 'Restaurant chef, knife skills', look: 'beard', followers: 1900000, averageViews: 60000, audience: '44% Delhi and Mumbai, 18% outside India', comments: 'One-word praise', ads: '1 post in 3', note: 'His average views are 3% of his followers. You pay for the first number and receive the second.' },
-          { id: 'behnein', name: 'Do Behnein', what: 'Two sisters-in-law, kitchen comedy', look: 'two', followers: 210000, averageViews: 180000, audience: '63% Madhya Pradesh and Rajasthan', comments: 'Tag their own sister-in-law', ads: '1 post in 9', note: 'When people tag family, the video leaves the app and enters a kitchen.' },
-          { id: 'gadget', name: 'Gadget Ghar', what: 'Honest appliance reviews in Hindi', look: 'short', followers: 320000, averageViews: 140000, audience: '52% UP, MP and Bihar. 81% men', comments: 'Ask about warranty and price', ads: '1 post in 4', note: 'The wrong gender on paper. But these comments come from people with a card in their hand.' },
-          { id: 'aarti', name: 'Aarti’s Thali', what: 'Festival recipes', look: 'plait', followers: 88000, averageViews: 9000, audience: '66% Maharashtra', comments: '"Nice recipe", from the same forty accounts', ads: '1 post in 10', note: 'Right place, right topic, but forty friends are keeping the comments warm. Look at the views.' },
-          { id: 'lunchbox', name: 'Little Lunchbox', what: 'Toddler meals, in English', look: 'curls', followers: 140000, averageViews: 95000, audience: '58% Mumbai, Delhi and Bengaluru', comments: 'Long and specific', ads: '1 post in 5', note: 'A very good creator for a different map. If this brief said metros, I would ring her first.' },
-          { id: 'nani', name: 'Nani Ke Nuskhe', what: 'A grandmother in Indore', look: 'grey', followers: 35000, averageViews: 40000, audience: '57% Madhya Pradesh', comments: 'Long, and many ask for blessings', ads: '1 post in 30', note: 'I came close. But she has used the same cooker since 1987 and says so on camera. That is loyalty, and I would not pay her to end it.' },
-          { id: 'spice', name: 'Spice Route Reels', what: 'Cooking sounds, no talking', look: 'screen', followers: 760000, averageViews: 610000, audience: '22% India. The rest mostly Indonesia and Brazil', comments: 'In eleven languages', ads: '1 post in 8', note: 'Beautiful views, and nearly four in five are in countries where the cooker is not sold.' },
+          { id: 'sunita', name: 'Sunita Deshmukh', what: 'Weekday Marathi cooking', followers: 64000, averageViews: 60000, audience: '71% Maharashtra, mostly Nagpur and Nashik', comments: 'Ask how many whistles', ads: '1 post in 15', note: 'Views almost equal to followers, in two of our three cities. And they are already asking about whistles.' },
+          { id: 'rohan', name: 'Chef Rohan Malhotra', what: 'Restaurant chef, knife skills', followers: 1900000, averageViews: 60000, audience: '44% Delhi and Mumbai, 18% outside India', comments: 'One-word praise', ads: '1 post in 3', note: 'His average views are 3% of his followers. You pay for the first number and receive the second.' },
+          { id: 'behnein', name: 'Do Behnein', what: 'Two sisters-in-law, kitchen comedy', followers: 210000, averageViews: 180000, audience: '63% Madhya Pradesh and Rajasthan', comments: 'Tag their own sister-in-law', ads: '1 post in 9', note: 'When people tag family, the video leaves the app and enters a kitchen.' },
+          { id: 'gadget', name: 'Gadget Ghar', what: 'Honest appliance reviews in Hindi', followers: 320000, averageViews: 140000, audience: '52% UP, MP and Bihar. 81% men', comments: 'Ask about warranty and price', ads: '1 post in 4', note: 'The wrong gender on paper. But these comments come from people with a card in their hand.' },
+          { id: 'aarti', name: 'Aarti’s Thali', what: 'Festival recipes', followers: 88000, averageViews: 9000, audience: '66% Maharashtra', comments: '"Nice recipe", from the same forty accounts', ads: '1 post in 10', note: 'Right place, right topic, but forty friends are keeping the comments warm. Look at the views.' },
+          { id: 'lunchbox', name: 'Little Lunchbox', what: 'Toddler meals, in English', followers: 140000, averageViews: 95000, audience: '58% Mumbai, Delhi and Bengaluru', comments: 'Long and specific', ads: '1 post in 5', note: 'A very good creator for a different map. If this brief said metros, I would ring her first.' },
+          { id: 'nani', name: 'Nani Ke Nuskhe', what: 'A grandmother in Indore', followers: 35000, averageViews: 40000, audience: '57% Madhya Pradesh', comments: 'Long, and many ask for blessings', ads: '1 post in 30', note: 'I came close. But she has used the same cooker since 1987 and says so on camera. That is loyalty, and I would not pay her to end it.' },
+          { id: 'spice', name: 'Spice Route Reels', what: 'Cooking sounds, no talking', followers: 760000, averageViews: 610000, audience: '22% India. The rest mostly Indonesia and Brazil', comments: 'In eleven languages', ads: '1 post in 8', note: 'Beautiful views, and nearly four in five are in countries where the cooker is not sold.' },
         ],
         mine: [
           { id: 'behnein', why: 'They go first. A cooker that does not whistle means two sisters-in-law can finally hear each other, which is the problem. The product is the punchline, so nobody has to mention "features".' },
           { id: 'sunita', why: 'She goes second and answers the question the joke raises: without a whistle, how do I know it is done? A cook they trust, in the cities we need.' },
-          { id: 'gadget', why: 'He goes last. ₹2,400 is a purchase people look up. It goes on YouTube, where people search before they spend it.' },
+          { id: 'gadget', why: 'He goes last, and not for his followers, who are mostly men in other states. ₹2,400 is a purchase people look up first. His review sits on YouTube, where a woman in Nashik finds it the evening she searches for one.' },
         ],
         mistake: { id: 'rohan', why: 'Chef Rohan is the name that gets a nod in the meeting. For what he would probably cost, we would get about 60,000 views, and 62% of them would be in Delhi, Mumbai or another country. He also has a restaurant kitchen. Nobody in it has ever waited for a whistle.' },
+        plan: { videosEach: 2, split: '₹5 lakh for the three of them, ₹2.5 lakh for ads, ₹50,000 kept back for whichever video surprises us.', aim: 'Only part of those views will be in our three cities. That is what the ads are for: women of 28 to 45, there and nowhere else.' },
         closing: 'If you swapped Gadget Ghar for Nani, I would argue with you, and enjoy it.',
       },
       {
@@ -626,14 +633,14 @@ export const site: Site = {
         budget: '₹10 lakh for fees and ads, four weeks',
         catch: 'It claims to be smudge-proof. So does every kajal ever made.',
         creators: [
-          { id: 'pihu', name: 'Pihu Rawat', what: 'Ready in four minutes for an 8 am lecture', look: 'long', followers: 41000, averageViews: 65000, audience: '78% women of 18 to 24, Jaipur, Delhi, Lucknow', comments: '"Which one is that?"', ads: '1 post in 11', note: '"Which one is that?" is the most valuable comment in beauty. She gets it weekly.' },
-          { id: 'natasha', name: 'Glam by Natasha', what: 'Full-face tutorials', look: 'curls', followers: 2400000, averageViews: 70000, audience: '35% India', comments: '"Queen", repeatedly', ads: 'Every other post', note: 'Her last twelve ads were for nine brands. Three of them were kajals.' },
-          { id: 'crying', name: 'Crying at the Movies', what: 'Watches sad films, reviews them in tears', look: 'bun', followers: 122000, averageViews: 140000, audience: '70% women, most of them 18 to 27', comments: 'People describe where they cried', ads: '1 post in 20', note: 'Her viewers already watch her eyes. That is where our whole story is.' },
-          { id: 'soft', name: 'Soft Hours', what: 'Slow, pretty bedroom films', look: 'screen', followers: 480000, averageViews: 390000, audience: '61% women of 18 to 24, all India', comments: '"What is the song?"', ads: '1 post in 6', note: 'Great numbers, right audience, and in forty videos nobody asked about anything except the song.' },
-          { id: 'abhinaya', name: 'Revathi Kannan', what: 'Bharatanatyam practice and make-up', look: 'plait', followers: 57000, averageViews: 50000, audience: '64% Tamil Nadu and Kerala', comments: 'Ask how her eyes survive two hours', ads: '1 post in 18', note: 'Her eyes are her instrument, she sweats for two hours, and people already ask how the make-up stays on.' },
-          { id: 'doctor', name: 'Dr Kavya, eye doctor', what: 'What not to put near your eyes', look: 'short', followers: 96000, averageViews: 110000, audience: '54% women, mostly 25 to 40', comments: 'Real medical questions', ads: 'Never', note: 'The safety tests are done and I have read them. But she never takes ads, and a doctor selling make-up is a line I would not ask her to cross.' },
-          { id: 'room14', name: 'Hostel Room 14', what: 'Four roommates, one mirror', look: 'two', followers: 18000, averageViews: 50000, audience: '69% women of 18 to 22, Pune and Bengaluru', comments: 'Mostly inside jokes', ads: 'None yet', note: 'Lovely, but there are only eleven posts so far. I would pay them for one small video next season, and leave the inside jokes alone.' },
-          { id: 'looks', name: 'Bollywood Looks Daily', what: 'Clips of actors’ make-up', look: 'screen', followers: 1100000, averageViews: 640000, audience: '72% India', comments: 'Arguments about actors', ads: '1 post in 4', note: 'It is not a person, and it does not own the clips. Two reasons, and either is enough.' },
+          { id: 'pihu', name: 'Pihu Rawat', what: 'Ready in four minutes for an 8 am lecture', followers: 41000, averageViews: 65000, audience: '78% women of 18 to 24, Jaipur, Delhi, Lucknow', comments: '"Which one is that?"', ads: '1 post in 11', note: '"Which one is that?" is the most valuable comment in beauty. She gets it weekly.' },
+          { id: 'natasha', name: 'Glam by Natasha', what: 'Full-face tutorials', followers: 2400000, averageViews: 70000, audience: '35% India', comments: '"Queen", repeatedly', ads: 'Every other post', note: 'Her last twelve ads were for nine brands. Three of them were kajals.' },
+          { id: 'crying', name: 'Crying at the Movies', what: 'Watches sad films, reviews them in tears', followers: 122000, averageViews: 140000, audience: '70% women, most of them 18 to 27', comments: 'People describe where they cried', ads: '1 post in 20', note: 'Her viewers already watch her eyes. That is where our whole story is.' },
+          { id: 'soft', name: 'Soft Hours', what: 'Slow, pretty bedroom films', followers: 480000, averageViews: 390000, audience: '61% women of 18 to 24, all India', comments: '"What is the song?"', ads: '1 post in 6', note: 'Great numbers, right audience, and in forty videos nobody asked about anything except the song.' },
+          { id: 'abhinaya', name: 'Revathi Kannan', what: 'Bharatanatyam practice and make-up', followers: 57000, averageViews: 50000, audience: '64% Tamil Nadu and Kerala', comments: 'Ask how her eyes survive two hours', ads: '1 post in 18', note: 'Her eyes are her instrument, she sweats for two hours, and people already ask how the make-up stays on.' },
+          { id: 'doctor', name: 'Dr Kavya, eye doctor', what: 'What not to put near your eyes', followers: 96000, averageViews: 110000, audience: '54% women, mostly 25 to 40', comments: 'Real medical questions', ads: 'Never', note: 'The safety tests are done and I have read them. But she never takes ads, and a doctor selling make-up is a line I would not ask her to cross.' },
+          { id: 'room14', name: 'Hostel Room 14', what: 'Four roommates, one mirror', followers: 18000, averageViews: 50000, audience: '69% women of 18 to 22, Pune and Bengaluru', comments: 'Mostly inside jokes', ads: 'None yet', note: 'Lovely, but there are only eleven posts so far. I would pay them for one small video next season, and leave the inside jokes alone.' },
+          { id: 'looks', name: 'Bollywood Looks Daily', what: 'Clips of actors’ make-up', followers: 1100000, averageViews: 640000, audience: '72% India', comments: 'Arguments about actors', ads: '1 post in 4', note: 'It is not a person, and it does not own the clips. Two reasons, and either is enough.' },
         ],
         mine: [
           { id: 'crying', why: 'A smudge-proof kajal and a woman who cries through every film. It is the only smudge test in India that people already watch for fun. She picks the film, and if it runs, it runs.' },
@@ -641,6 +648,7 @@ export const site: Site = {
           { id: 'abhinaya', why: 'Two hours of dance under hot lights, for an audience the other two barely touch. If it fails, she will know by the second song.' },
         ],
         mistake: { id: 'soft', why: 'Not Natasha. You saw that one coming. The real trap is Soft Hours: right age, strong views, tidy ad ratio. But her audience comes to feel something, not to find something. We would get a gorgeous video, a wonderful report, and eleven orders.' },
+        plan: { videosEach: 2, split: '₹5.5 lakh for the three of them, ₹4 lakh for ads, ₹50,000 kept back.', aim: 'The ads run only where the delivery apps deliver, and only in the evening, when a person might really order a kajal.' },
         closing: 'If you picked Room 14, you have good taste and more patience than most clients.',
       },
       {
@@ -653,14 +661,14 @@ export const site: Site = {
         budget: '₹15 lakh for fees and ads, eight weeks',
         catch: 'You cannot say "safe" in an ad and be believed. Often it does the opposite.',
         creators: [
-          { id: 'lakshmi', name: 'Lakshmi Goes Home', what: 'Software tester who takes a night bus home every month', look: 'long', followers: 29000, averageViews: 45000, audience: '74% Karnataka and Telangana, 68% women', comments: 'Compare boarding points', ads: '1 post in 25', note: 'Her comments are already a timetable. We would be joining a conversation, not starting one.' },
-          { id: 'rhea', name: 'Wander With Rhea', what: 'Villas, flights, infinity pools', look: 'curls', followers: 1300000, averageViews: 55000, audience: '49% India, mostly Mumbai and Delhi', comments: '"Take me with you"', ads: 'Every other post', note: 'Her viewers come for villas. A bus would confuse them and be unfair to her.' },
-          { id: 'amma', name: 'Amma Calling', what: 'Comedy: a mother phones her daughter', look: 'two', followers: 260000, averageViews: 230000, audience: '69% women in Tamil Nadu, Andhra and Telangana', comments: 'Tag their mother', ads: '1 post in 10', note: 'The daughter buys the ticket. The mother stays up until it arrives.' },
-          { id: 'arjun', name: 'Bus Fan Arjun', what: 'Coach engines, routes and horns', look: 'cap', followers: 180000, averageViews: 210000, audience: '94% men, all over the south', comments: 'Know the suspension by name', ads: '1 post in 12', note: 'Loves buses more than anyone alive. 94% men. I would happily hire him for the next brief.' },
-          { id: 'chandrika', name: 'Inspector Chandrika (retired)', what: 'Practical safety, no drama', look: 'grey', followers: 74000, averageViews: 60000, audience: '66% Telangana and Andhra, 71% women', comments: 'Long, personal, often thankful', ads: 'Never', note: 'She has never done an ad. I would pay for her time and leave the verdict to her.' },
-          { id: 'sixty', name: 'Solo at Sixty', what: 'A retired teacher travels alone', look: 'bun', followers: 47000, averageViews: 40000, audience: '61% south India, mostly women over 40', comments: '"I showed this to my husband"', ads: '1 post in 14', note: 'My fourth name. Slightly older than the brief, and I would try to move the brief.' },
-          { id: 'owl', name: 'Night Owl Eats', what: 'Bengaluru after midnight', look: 'beard', followers: 340000, averageViews: 160000, audience: '77% Bengaluru, evenly split', comments: 'Argue about dosa', ads: '1 post in 4', note: 'Right city, right hour, wrong subject. People would remember the dosa.' },
-          { id: 'streets', name: 'Safe Streets Daily', what: 'Reposts frightening street footage', look: 'screen', followers: 520000, averageViews: 480000, audience: '58% women, all India', comments: 'Angry and afraid', ads: '1 post in 7', note: 'The views come from fear. Stand next to that and you have told women exactly where bad things happen.' },
+          { id: 'lakshmi', name: 'Lakshmi Goes Home', what: 'Software tester who takes a night bus home every month', followers: 29000, averageViews: 45000, audience: '74% Karnataka and Telangana, 68% women', comments: 'Compare boarding points', ads: '1 post in 25', note: 'Her comments are already a timetable. We would be joining a conversation, not starting one.' },
+          { id: 'rhea', name: 'Wander With Rhea', what: 'Villas, flights, infinity pools', followers: 1300000, averageViews: 55000, audience: '49% India, mostly Mumbai and Delhi', comments: '"Take me with you"', ads: 'Every other post', note: 'Her viewers come for villas. A bus would confuse them and be unfair to her.' },
+          { id: 'amma', name: 'Amma Calling', what: 'Comedy: a mother phones her daughter', followers: 260000, averageViews: 230000, audience: '69% women in Tamil Nadu, Andhra and Telangana', comments: 'Tag their mother', ads: '1 post in 10', note: 'The daughter buys the ticket. The mother stays up until it arrives.' },
+          { id: 'arjun', name: 'Bus Fan Arjun', what: 'Coach engines, routes and horns', followers: 180000, averageViews: 210000, audience: '94% men, all over the south', comments: 'Know the suspension by name', ads: '1 post in 12', note: 'Loves buses more than anyone alive. 94% men. I would happily hire him for the next brief.' },
+          { id: 'chandrika', name: 'Inspector Chandrika (retired)', what: 'Practical safety, no drama', followers: 74000, averageViews: 60000, audience: '66% Telangana and Andhra, 71% women', comments: 'Long, personal, often thankful', ads: 'Never', note: 'She has never done an ad. I would pay for her time and leave the verdict to her.' },
+          { id: 'sixty', name: 'Solo at Sixty', what: 'A retired teacher travels alone', followers: 47000, averageViews: 40000, audience: '61% south India, mostly women over 40', comments: '"I showed this to my husband"', ads: '1 post in 14', note: 'My fourth name. Slightly older than the brief, and I would try to move the brief.' },
+          { id: 'owl', name: 'Night Owl Eats', what: 'Bengaluru after midnight', followers: 340000, averageViews: 160000, audience: '77% Bengaluru, evenly split', comments: 'Argue about dosa', ads: '1 post in 4', note: 'Right city, right hour, wrong subject. People would remember the dosa.' },
+          { id: 'streets', name: 'Safe Streets Daily', what: 'Reposts frightening street footage', followers: 520000, averageViews: 480000, audience: '58% women, all India', comments: 'Angry and afraid', ads: '1 post in 7', note: 'The views come from fear. Stand next to that and you have told women exactly where bad things happen.' },
         ],
         mine: [
           { id: 'lakshmi', why: 'She takes the bus anyway. One honest journey, door to door, including the boarding point at 10.40 pm, which is the part everyone actually worries about. Posted days later, with no date or seat number.' },
@@ -668,6 +676,7 @@ export const site: Site = {
           { id: 'chandrika', why: 'She rides first. We pay for her ticket and her time, she says so on screen, and the fee is the same if she hates it. No script, no approval. If the client says no to that, we should fix the bus first.' },
         ],
         mistake: { id: 'streets', why: 'Safe Streets Daily looks perfect on a spreadsheet: women, safety, nearly half a million views. But its audience is there to be frightened, and a brand that appears in that feed borrows the feeling. Good numbers, wrong emotion. No spreadsheet has a column for that, so I read the comments.' },
+        plan: { videosEach: 2, split: '₹7 lakh for the three of them, ₹6.5 lakh for ads, ₹1.5 lakh kept back until the Inspector has given her verdict.', aim: 'The ads follow the three routes, on the days before long weekends.' },
         closing: 'If you chose Solo at Sixty, I would ask the client for more money and try to give you four.',
       },
     ],
@@ -716,6 +725,12 @@ export const site: Site = {
       { when: '2020 to 2023', what: 'Influencer marketing manager, a creative agency, Mumbai', learned: 'How to run nine creators and one spreadsheet.' },
       { when: '2018 to 2020', what: 'Creator manager, a talent company, Mumbai', learned: 'What a bad brief feels like when you receive it.' },
       { when: '2016 to 2018', what: 'Assistant producer, breakfast radio, Pune', learned: 'Forty seconds is plenty.' },
+    ],
+    practical: [
+      { label: 'Works from', value: 'Mumbai. Remote is fine, and I travel for shoots' },
+      { label: 'Can start', value: 'Freelance in two weeks, full time in two months' },
+      { label: 'Speaks', value: 'English, Hindi and Marathi' },
+      { label: 'Has led', value: 'A team of three' },
     ],
     industries: ['Beauty', 'Food and drink', 'Fashion', 'Finance', 'Travel', 'Entertainment'],
     tools: ['Instagram and YouTube insights', 'Meta Ads Manager', 'Google Sheets', 'Google Analytics 4', 'Modash', 'CapCut', 'A telephone'],

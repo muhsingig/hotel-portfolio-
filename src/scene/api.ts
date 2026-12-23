@@ -36,6 +36,8 @@ export interface WorldHooks {
   ready(): void;
   /** Where the first lit window is, in page pixels, or null once it is no longer needed. */
   firstWindow(point: { x: number; y: number } | null): void;
+  /** Where the front door is on the screen, or null when it is out of sight or already open. */
+  door(point: { x: number; y: number } | null): void;
   /** Where the things in the flat are, in viewport pixels. */
   objects(points: Record<string, { x: number; y: number; shown: boolean }>): void;
   /** How much of the neighbourhood is lit, 0 to 1. */

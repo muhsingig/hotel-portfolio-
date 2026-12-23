@@ -16,7 +16,8 @@ const bar = $('[data-bar]')!;
 const mark = [...document.querySelectorAll('[data-mark] rect')];
 const order = [7, 4, 10, 3, 8, 1, 6, 11, 5, 0, 9, 2];
 const onScroll = (): void => {
-  bar.classList.toggle('shown', scrollY > innerHeight * 0.7);
+  bar.classList.toggle('shown', scrollY > innerHeight * (innerWidth > 860 ? 0.7 : 0.2));
+  bar.classList.toggle('top', scrollY < 40);
   const progress = scrollY / Math.max(1, root.scrollHeight - innerHeight);
   order.forEach((window, i) => mark[window]?.classList.toggle('lit', i === 0 || progress >= i / (order.length - 0.6)));
 };
@@ -36,6 +37,11 @@ for (const r of reasons) r.addEventListener('change', () => { if (write && r.che
 const story = $('[data-story]');
 const spots = [...document.querySelectorAll<HTMLButtonElement>('[data-object]')];
 for (const spot of spots) {
+  // With the keyboard you can arrive here before the flat does. Bring it into view.
+  spot.addEventListener('focus', () => {
+    const room = spot.closest<HTMLElement>('.flat-view'), box = room?.getBoundingClientRect();
+    if (room && box && spot.matches(':focus-visible') && (box.top > 80 || box.bottom < innerHeight)) room.scrollIntoView({ block: 'start', behavior: 'instant' });
+  });
   spot.addEventListener('click', () => {
     const id = spot.dataset['object'] ?? '';
     for (const s of spots) s.setAttribute('aria-pressed', String(s === spot));
@@ -97,7 +103,9 @@ function player(card: HTMLElement): void {
   });
   $('[data-reverse]', panel)?.addEventListener('click', () => { const s = showing(); if (s) s.direction = -1; });
   time.addEventListener('input', () => { const s = showing(); if (s) { s.direction = 0; s.time = +time.value / 1000; } });
-  $('[data-close]', panel)?.addEventListener('click', () => { close(); start.focus({ preventScroll: true }); });
+  const leave = (): void => { close(); start.focus({ preventScroll: true }); };
+  $('[data-close]', panel)?.addEventListener('click', leave);
+  panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') leave(); });
 }
 
 /* ---- The 3D street ---- */
@@ -122,8 +130,14 @@ async function raise(): Promise<void> {
     ready() { stage.classList.add('ready'); root.classList.add('has-scene'); },
     firstWindow(point) {
       if (!first) return;
+      if (!point && document.activeElement === first) $('.street-words a')?.focus({ preventScroll: true });
       first.hidden = !point;
       if (point) first.style.transform = `translate(${point.x}px, ${point.y}px)`;
+    },
+    door(point) {
+      const knock = $('[data-knock]');
+      knock?.classList.toggle('pinned', !!point);
+      if (knock) knock.style.transform = point ? `translate(${point.x}px, ${point.y}px) translate(-50%, -50%)` : '';
     },
     objects(points) {
       for (const s of spots) {
@@ -144,8 +158,15 @@ async function raise(): Promise<void> {
     knock.addEventListener('click', () => {
       knockSound();
       world?.knock();
+      const title = $('#contact-title')!, from = scrollY;
+      title.textContent = 'Come in';
+      title.focus({ preventScroll: true });
       knock.hidden = true;
-      $('#contact-title')!.textContent = 'Come in';
+      knock.parentElement?.classList.add('open');
+      // Everyone gets to see the street light up. Then, unless you have already moved, you are shown in.
+      setTimeout(() => {
+        if (Math.abs(scrollY - from) < 24) $('[data-doorstep]')?.scrollIntoView({ block: 'end', behavior: reducedMotion() ? 'auto' : 'smooth' });
+      }, reducedMotion() ? 900 : 5200);
     });
   }
   for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-enter]')) {
@@ -158,7 +179,7 @@ async function raise(): Promise<void> {
   }
   if (!reducedMotion() && matchMedia('(pointer: fine)').matches) {
     const { default: Lenis } = await import('lenis');
-    new Lenis({ autoRaf: true, anchors: { offset: -60 }, lerp: 0.12 });
+    new Lenis({ autoRaf: true, anchors: true, lerp: 0.12 });
   }
 }
 

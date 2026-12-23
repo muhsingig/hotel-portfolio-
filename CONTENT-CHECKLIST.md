@@ -11,6 +11,7 @@ Copy the questions below for each real campaign. Short, plain answers are best. 
 - [ ] Does the music in each video allow use on a website? If you are not sure, use a version without music.
 - [ ] Are any children, patients, customers or passers-by recognisable? If so, do you have their permission too?
 - [ ] Was it clearly marked as an ad when it ran? It should be marked here too.
+- [ ] For a confidential campaign: read your descriptions of the creators next to the creators list. Could someone match them? If so, make them vaguer.
 
 ## The basics
 
@@ -62,6 +63,7 @@ Public information only: name, niche, languages, city, followers, average views 
 - [ ] Name, title, city, email, WhatsApp (optional), LinkedIn, Instagram
 - [ ] A portrait, upright, at least 1200 by 1500 pixels
 - [ ] Your real career, with dates
+- [ ] Where you can work, when you can start, languages, and the size of team you have led
 - [ ] Industries and the tools you really use
 - [ ] The website address
 

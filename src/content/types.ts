@@ -81,6 +81,8 @@ export interface Campaign {
   building: string;
   /** Alt text for the picture of the building. */
   buildingAlt: string;
+  /** What the campaign cost, without your own fee. Leave it out if you do not know it, or if only one creator was paid. Never shown when confidential. */
+  spend?: { amount: number; on: string };
   creatorsTotal: number;
   weeks: Week[];
   story: {
@@ -120,11 +122,10 @@ export interface Creator {
 }
 
 export interface CastingCreator {
+  /** Also the name of the headshot: 'sunita' finds /public/casting/sunita.jpg. */
   id: string;
   name: string;
   what: string;
-  /** Which little portrait to draw. */
-  look: 'bun' | 'short' | 'long' | 'cap' | 'curls' | 'grey' | 'plait' | 'beard' | 'scarf' | 'two' | 'screen';
   followers: number;
   averageViews: number;
   audience: string;
@@ -146,6 +147,8 @@ export interface CastingBrief {
   creators: CastingCreator[];
   mine: { id: string; why: string }[];
   mistake: { id: string; why: string };
+  /** How the budget is spent. Expected views are worked out: average views of your three, times videos each. */
+  plan: { videosEach: number; split: string; aim: string };
   closing: string;
 }
 
@@ -185,6 +188,8 @@ export interface Site {
     bio: string[];
     objects: { id: string; name: string; story: string }[];
     timeline: { when: string; what: string; learned: string }[];
+    /** What a recruiter asks first. The site adds the range of budgets by itself. */
+    practical: { label: string; value: string }[];
     industries: string[];
     tools: string[];
   };

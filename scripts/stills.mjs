@@ -22,6 +22,7 @@ async function shoot(plot, width, height, scale, query = '') {
   await page.routeWebSocket(/.*/, () => {});
   await page.goto(`${base}/?still=${plot}${query}`, { waitUntil: 'load' });
   await page.waitForSelector('[data-still=ready]', { state: 'attached', timeout: 45000 });
+  await page.addStyleTag({ content: '.bar { visibility: hidden !important; }' }); // only the street belongs in the picture
   await page.waitForTimeout(900); // the films' own stills fade in
   const png = await page.screenshot({ type: 'png' }), places = await page.getAttribute('[data-stage]', 'data-places');
   await context.close();
@@ -71,5 +72,5 @@ try {
     writeFileSync(file(`stills/${slug}.webp`), out); console.log(`stills/${slug}.webp`, kb(out));
     await card(slug, (await shoot(slug, 1200, 630, 1.5, '&side=right')).png, c.name, `${c.headline.figure} ${c.headline.words}`);
   }
-  if (wanted('og-home')) await card('home', (await shoot('street', 1200, 630, 1.5, '&hour=0.12')).png, site.person.name, site.person.pitch, 420, 36);
+  if (wanted('og-home')) await card('home', (await shoot('street', 1200, 630, 1.5, '&hour=0.12')).png, site.person.name, `${site.person.title}, ${site.person.city}`, 420, 36);
 } finally { await browser.close(); }

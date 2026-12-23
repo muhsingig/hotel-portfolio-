@@ -155,8 +155,8 @@ function buildGroundFloor(b: Builder, half: number, panes: Pane[], rnd: () => nu
   b.box(0.2, 2.5, z - 1.6, 0.025, 0.55, 0.025); b.paint('#FFF6E6', MAT.hall).ball(0.2, 2.36, z - 1.6, 0.2);
   b.paint('#8A4A30', MAT.hall); b.ball(-0.42, 0.52, z - 0.95, 0.15, 0.22, 0.13); b.ball(-0.42, 0.8, z - 0.9, 0.115, 0.105, 0.1);
   for (const s of [-1, 1]) b.plate([[-0.42 + s * 0.105, 0.82], [-0.42 + s * 0.09, 0.98], [-0.42 + s * 0.02, 0.89]], z - 0.88, 0.03);
-  b.tube([[-0.3, 0.36, z - 0.92], [-0.12, 0.36, z - 0.86], [-0.06, 0.5, z - 0.86]], 0.035);
-  panes.push({ x: 0, y: 2.52, z: z - 0.55, w: 2.1, h: 1.0, col: -1, row: -1, seed: 0.4, figure: -1, curtain: 2, frame: 2 });
+  b.tube([[-0.44, 0.42, z - 0.93], [-0.3, 0.35, z - 0.9], [-0.16, 0.36, z - 0.86], [-0.08, 0.46, z - 0.85], [-0.12, 0.58, z - 0.85]], [0.055, 0.035]);
+  panes.push({ x: 0, y: 2.52, z: z - 0.55, w: 2.1, h: 1.0, col: -2, row: -1, seed: 0.4, figure: -1, curtain: 2, frame: 2 });
   b.paint(INK.stone, MAT.stone); b.box(0, 0.15, z - 0.6, 3, 0.15, 1.4); b.box(0, 0, z - 0.6, 3.7, 0.15, 2);
   for (const s of [-1, 1]) potPlant(b, s * 1.55, 0.15, z + 0.75, 2.6, rnd, INK.coral);
   for (const s of [-1, 1] as const) {
@@ -165,7 +165,7 @@ function buildGroundFloor(b: Builder, half: number, panes: Pane[], rnd: () => nu
     b.paint(s < 0 ? INK.teal : '#6E9463', MAT.wood); b.box(m, 0.62, z - 0.2, w - 1.3, 0.14, 0.42);
     for (let i = 0; i <= 4; i++) b.box(x0 + 0.7 + ((w - 1.4) * i) / 4, 0.72, z - 0.36, 0.12, 1.6, 0.2);
     for (let i = 0; i < 6; i++) b.box(m - w * 0.36 + (w * 0.72 * i) / 5, 0.12, z, (w * 0.72) / 5 - 0.14, 0.42, 0.06);
-    for (let i = 0; i < 4; i++) panes.push({ x: x0 + 0.7 + ((w - 1.4) * (i + 0.5)) / 4, y: 1.52, z: z - 0.34, w: (w - 1.4) / 4 - 0.1, h: 1.58, col: -1, row: -1, seed: rnd(), figure: -1, curtain: i % 3 === 0 ? 1 : 2, frame: s < 0 ? 2 : 1 });
+    for (let i = 0; i < 4; i++) panes.push({ x: x0 + 0.7 + ((w - 1.4) * (i + 0.5)) / 4, y: 1.52, z: z - 0.34, w: (w - 1.4) / 4 - 0.1, h: 1.58, col: -2, row: -1, seed: rnd(), figure: -1, curtain: i % 3 === 0 ? 1 : 2, frame: s < 0 ? 2 : 1 });
     awning(b, x0 + 0.45, x1 - 0.45, 2.56, z, 1.5, 0.5, s < 0 ? [INK.coral, INK.cream] : [INK.pistachio, INK.cream]);
     b.paint(INK.wood, MAT.wood).box(m, 2.6, z, 5.4, 0.7, 0.1);
     b.paint('#ffffff', MAT.sign).quad([m - 2.62, 2.65, z + 0.13], [m + 2.62, 2.65, z + 0.13], [m + 2.62, 3.25, z + 0.13], [m - 2.62, 3.25, z + 0.13], signUv(s < 0 ? 'shop' : 'tailor'));

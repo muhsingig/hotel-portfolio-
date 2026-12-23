@@ -1,4 +1,4 @@
-import { short } from '../content/public.ts';
+import { budgets, short } from '../content/public.ts';
 import { html, raw } from './html.ts';
 import { lookingFor, person, sampleTag, share, shell, site, type Page } from './layout.ts';
 
@@ -21,9 +21,10 @@ export function quick(): Page {
       </header>
       <p class="pitch">${person.pitch} <span>${person.summary}</span></p>
       <section class="work" aria-labelledby="q-work"><h2 id="q-work">Three campaigns</h2>${top.map((c) => html`<article><p class="figure"><strong>${c.headline.figure}</strong> ${c.headline.words}</p><h3><a href="/campaign/${c.slug}">${c.name}</a></h3><p class="fine">${c.brand}. ${c.field}, ${c.year}. ${sampleTag(c.sample)}</p><p>${c.line}</p><p class="fine">${c.role}.</p></article>`)}</section>
-      <section class="who" aria-labelledby="q-who"><h2 id="q-who">Creators I have worked with</h2><ul>${site.creators.map((c) => html`<li><b>${c.name}</b> ${c.niche.toLowerCase()}, ${short(c.averageViews)} average views</li>`)}</ul></section>
       <section class="past" aria-labelledby="q-past"><h2 id="q-past">Experience</h2><ol>${a.timeline.map((t) => html`<li><span>${t.when}</span> ${t.what}</li>`)}</ol></section>
-      <section class="can" aria-labelledby="q-can"><h2 id="q-can">What I do</h2><p>${site.services.map((s) => s.name).join(', ')}.</p><h2>Industries and tools</h2><p>${a.industries.join(', ')}. ${a.tools.join(', ')}.</p></section>
+      <section class="facts" aria-labelledby="q-facts"><h2 id="q-facts">Practical</h2><dl>${a.practical.map((f) => html`<div><dt>${f.label}</dt><dd>${f.value}</dd></div>`)}${budgets(site.campaigns) && html`<div><dt>Budgets</dt><dd>${budgets(site.campaigns)}, before my fee</dd></div>`}</dl></section>
+      <section class="who" aria-labelledby="q-who"><h2 id="q-who">Creators I have worked with</h2><ul>${site.creators.map((c) => html`<li><b>${c.name}</b> ${c.niche.toLowerCase()}, ${short(c.averageViews)} average views</li>`)}</ul></section>
+      <section class="can" aria-labelledby="q-can"><h2 id="q-can">What I do</h2><p>${site.services.map((s) => s.name).join(', ')}.</p><h2>Industries and tools</h2><p>${a.industries.join(', ')}. ${a.tools.join(', ').replace(/, A (?=[^,]*$)/, ' and a ')}.</p></section>
       ${anySample && html`<p class="fine sample-note">Items marked Sample, and all creators and experience on this page, are invented placeholders.</p>`}
       <p class="screen-only actions"><button class="button" type="button" data-print>Print or save as PDF</button><a class="button plain" href="/">Walk the whole street</a></p>
     </main>`,

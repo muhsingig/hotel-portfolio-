@@ -1,4 +1,4 @@
-import { creatorsOf, short, type ShownCampaign } from '../content/public.ts';
+import { creatorsOf, rupees, short, type ShownCampaign } from '../content/public.ts';
 import { embed, filmFiles, player } from './film.ts';
 import { html, raw, type Html } from './html.ts';
 import { contactLinks, fill, mailto, person, sampleTag, share, shell, site, still, type Page } from './layout.ts';
@@ -42,7 +42,7 @@ export function caseStudy(slug: string): Page | null {
           <h1>${c.name}</h1>
           <p class="lead">${c.line}</p>
           <p class="result"><strong>${c.headline.figure}</strong> ${c.headline.words}</p>
-          <dl class="particulars"><div><dt>My role</dt><dd>${c.role}</dd></div><div><dt>When</dt><dd>${c.period}</dd></div><div><dt>Where</dt><dd>${c.city}</dd></div><div><dt>Creators</dt><dd>${c.creatorsTotal}</dd></div></dl>
+          <dl class="particulars"><div><dt>My role</dt><dd>${c.role}</dd></div><div><dt>When</dt><dd>${c.period}</dd></div><div><dt>Where</dt><dd>${c.city}</dd></div><div><dt>Creators</dt><dd>${c.creatorsTotal}</dd></div>${c.spend && html`<div><dt>Spent</dt><dd>${rupees(c.spend.amount)} on ${c.spend.on}, before my fee</dd></div>`}</dl>
         </div>
         ${picture && html`<img class="doorway-picture" src="${raw(picture)}" alt="${c.buildingAlt}" width="960" height="1200" fetchpriority="high">`}
       </div>
@@ -72,7 +72,8 @@ export function caseStudy(slug: string): Page | null {
       </div>
       <section class="way-out" id="contact" aria-labelledby="out-title">
         <h2 id="out-title">Something like this in mind?</h2>
-        <a class="button" href="${raw(mailto(fill(site.contact.reasons[0]!.subject), fill(site.contact.reasons[0]!.body)))}">Write to me</a>
+        <p>What brings you here?</p>
+        <ul class="about-what">${site.contact.reasons.map((r) => html`<li><a class="button" href="${raw(mailto(fill(r.subject), fill(r.body)))}">${r.label}</a></li>`)}</ul>
         ${contactLinks()}
         <a class="next" href="/campaign/${next.slug}"><span>Next door</span><b>${next.name}</b><small>${next.brand}</small></a>
       </section>

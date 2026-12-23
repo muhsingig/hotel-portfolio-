@@ -177,11 +177,11 @@ export async function createWorld(stage: HTMLElement, data: StreetData, context:
     if (s.id === 'street') return hero();
     if (s.id === 'billboard') {
       const k = billboard.scale.x, { x, y } = billboard.position, m = 4.6 * k;
-      const board = fit({ x0: x - m, x1: x + m, y0: y - 1.2 * k, y1: y + 3.6 * k }, small() ? across(0.03, 0.97, 90, view * 0.52) : across(0.26, 0.74, 110, view * 0.72), W, H, 110, 0.5);
+      const board = fit({ x0: x - m, x1: x + m, y0: y - 1.2 * k, y1: y + 3.6 * k }, small() ? across(0.03, 0.97, 90, view * 0.52) : across(0.47, 0.9, 110, view * 0.72), W, H, 110, 0.5);
       const pane = plots.get('home')?.drawn.panes.filter((q) => q.col >= 0 && q.figure >= 0 && q.figure !== 5 && q.curtain !== 1 && grid.mask[q.row * grid.cols + q.col]).sort((a, b) => Math.hypot(a.col - first.col, a.row - first.row) - Math.hypot(b.col - first.col, b.row - first.row))[0];
       const wx = pane?.x ?? 0, wy = pane?.y ?? 12, r = small() ? 1.75 : 1.9;
       const window_ = fit({ x0: wx - r, x1: wx + r, y0: wy - r * 0.8, y1: wy + r * 0.8 }, small() ? across(0, 1, 70, view * 0.62) : across(0.12, 0.62, 80, view * 0.92), W, H, 60, 0.5);
-      return between(board, window_, ease((p - 0.3) / 0.45));
+      return between(board, window_, ease((p - 0.44) / 0.4));
     }
     if (s.id === 'lane') {
       const x = at(slugs[0] ?? 'home'), high = small() ? 30 : 23, half = small() ? 11 : 18;
@@ -202,7 +202,7 @@ export async function createWorld(stage: HTMLElement, data: StreetData, context:
       const step = s.el.querySelector<HTMLElement>('.doorstep')?.getBoundingClientRect(), cover = step ? Math.min(view, Math.max(view * 0.44, step.top)) : view;
       const far = small() ? fit({ x0: -home.half - 0.6, x1: home.half + 0.6, y0: -1.2, y1: home.top }, across(0, 1, 64, cover), W, H)
         : fit({ x0: -home.half - 0.6, x1: home.half + 0.6, y0: -2.2, y1: home.top + 0.4 }, across(0.49, 0.985, 60, view - 4), W, H);
-      return between(near, far, ease((opened - 1.05) / 3.6));
+      return between(near, far, ease((dawn - 1.05) / 3.6));
     }
     // A campaign building. The card covers the bottom of a phone and one side of a larger screen.
     const card = s.card, cw = card?.offsetWidth ?? 0, ch = card?.offsetHeight ?? 0;
@@ -219,7 +219,8 @@ export async function createWorld(stage: HTMLElement, data: StreetData, context:
   /* ---- Following the page ---- */
   /** Scripted moments run on GSAP: seconds since the knock, and how far through a front door we are. */
   const door = { time: still === 'dawn' ? 9 : 0 };
-  let opened = door.time, knocked = false, entering: { slug: string; from: Shot; near: number } | null = null;
+  /** `opened` is seconds since the knock. `dawn` runs along with it, or with the scroll of people who walk past the door: for them the lights still come on, but the door stays shut. */
+  let opened = door.time, dawn = 0, wet = 0, pinned = false, knocked = false, entering: { slug: string; from: Shot; near: number } | null = null;
   let shot: Shot | null = null, hour = 0, current = '', covered = false, shaken = [0, 0], pointer = [0, 0], shownStation = '';
   let objectsShown = false;
 
@@ -254,20 +255,20 @@ export async function createWorld(stage: HTMLElement, data: StreetData, context:
     levels.fill(0);
     const on = litAt(steps, nameTime, levels); levels[first.id] = 1; nameShare = Math.max(1, on) / steps.length;
     for (const v of visitors) levels[v] = Math.max(levels[v]!, 1);
-    if (opened > 0.8) for (let i = 0; i < levels.length; i++) levels[i] = Math.max(levels[i]!, ease((opened - 0.8 - fromDoor[i]! * 0.7) / 0.4));
+    if (dawn > 0.8) for (let i = 0; i < levels.length; i++) levels[i] = Math.max(levels[i]!, ease((dawn - 0.8 - fromDoor[i]! * 0.7) / 0.4));
     let lit = 0; for (const l of levels) lit += l > 0.5 ? 1 : 0;
     let total = homes.length;
     homePlot?.set(levels);
-    if (homePlot) { homePlot.shade.uniforms.uShops!.value = opened > 0 ? ease((opened - 0.8) / 0.5) : ease((nameTime - 3.6) / 1.4); homePlot.shade.uniforms.uSignOn!.value = 1; }
+    if (homePlot) { homePlot.shade.uniforms.uShops!.value = ease((dawn - 0.8) / 0.5); homePlot.shade.uniforms.uSignOn!.value = 1; }
     for (const slug of slugs) {
-      const p = plots.get(slug), n = p?.homes ?? 44, t = still && query.has('share') ? Number(query.get('share')) : opened > 0.8 ? 1 : playing?.slug === slug ? playing.at.time : told.get(slug)!;
+      const p = plots.get(slug), n = p?.homes ?? 44, t = still && query.has('share') ? Number(query.get('share')) : dawn > 0.8 ? 1 : playing?.slug === slug ? playing.at.time : told.get(slug)!;
       const part = p ? p.show(t) : t;
-      if (p) { const news = ease(t * 6); p.shade.uniforms.uSignOn!.value = 0.12 + 0.88 * news; p.shade.uniforms.uShops!.value = 0.35 + 0.65 * news; }
-      lit += (opened > 1.6 ? 1 : part) * n; total += n;
+      if (p) { const news = ease(t * 6); p.shade.uniforms.uSignOn!.value = 0.3 + 0.7 * news; p.shade.uniforms.uShops!.value = 0.35 + 0.65 * news; }
+      lit += (dawn > 1.6 ? 1 : part) * n; total += n;
     }
     const flat = plots.get('flat');
     if (flat) { flat.levels.fill(0); for (const p of flat.drawn.panes) if (p.col >= 0) flat.levels[p.row * FLAT.cols + p.col] = 1; for (let c = 3; c < 7; c++) flat.levels[2 * FLAT.cols + c] = 0.8; flat.set(flat.levels); }
-    const now = opened > 2 ? 1 : Math.min(1, lit / total);
+    const now = dawn > 2 ? 1 : Math.min(1, lit / total);
     if (Math.abs(now - share) > 0.002 || (now === 1 && share !== 1)) { share = now; stage.dataset['lit'] = now.toFixed(3); hooks.lit(now); }
   }
   function screen(): void {
@@ -285,12 +286,14 @@ export async function createWorld(stage: HTMLElement, data: StreetData, context:
     // The sky is far away: it hardly moves when we do, and it does not grow when we step closer.
     const sh = 26 + s.h * 0.34, sw = (sh * W) / H, ground = -s.y / s.h;
     frame.set(s.x * 0.1 - 20, -ground * sh, sw, sh); sky.update(frame, ex + s.x * 0.12);
+    // No stars above the building where it rains.
+    wet += (Number(current === 'come-when-its-raining') - wet) * (calm ? 1 : 0.06); sky.mesh.material.uniforms.uStars!.value *= 1 - wet;
     const u = light.uniforms;
     u.uTime!.value = time;
     // The sun goes down as the name goes up: the shadow of the street climbs while the windows fill.
     u.uShadeLine!.value = light.mood.shadeLine + Math.min(1, nameShare) * 11 * (1 - ease(hour / 0.2));
     for (const p of plots.values()) p.shade.update();
-    const beside = current === 'street' ? 1 - ease(scrollY / (view * 0.6)) : current === 'door' ? ease((opened - 2.5) / 2) : 0;
+    const beside = current === 'street' ? 1 - ease(scrollY / (view * 0.6)) : current === 'door' ? ease((dawn - 2.5) / 2) : 0;
     leaves.update(-shaken[0]! * 0.05 - (ex / s.w) * 0.8, -shaken[1]! * 0.05, still ? Number(still === 'street' || still === 'dawn') : beside);
     lens.warmth = (1 - ease(hour / 0.34)) * 0.9 + ease((hour - 0.8) / 0.2) * 0.45;
     lens.focus.set(small() ? 0.08 : 0.1, 0.97, 0.16, 0.8);
@@ -323,7 +326,9 @@ export async function createWorld(stage: HTMLElement, data: StreetData, context:
     if (!calm) time += dt;
     if (begun && nameTime < 99) nameTime += dt;
     opened = door.time;
-    const y = scrollY, moved = Math.abs(y - lastScroll) > 0.4; lastScroll = y;
+    const y = scrollY, end = stations.at(-1)!, past = end.id === 'door' ? Math.min(1, Math.max(0, (y - end.top - view * 0.14) / Math.max(1, end.height - view * 1.3))) : 0;
+    dawn = Math.max(opened, calm ? Math.round(past) * 9 : past * 4.8);
+    const moved = Math.abs(y - lastScroll) > 0.4; lastScroll = y;
     const f = follow(y);
     covered = !f.open;
     tell(y);
@@ -331,7 +336,6 @@ export async function createWorld(stage: HTMLElement, data: StreetData, context:
       const s = playing, week = weekAt(s.at.time, data.campaigns.find((c) => c.slug === s.slug)!.weeks.length), going = heading(s.run), key = `${s.at.time.toFixed(4)} ${going}`;
       if (key !== s.said) { s.said = key; s.tell(s.at.time, week, going); }
     }
-    if (current === 'door' && !knocked && y + view > stations.at(-1)!.top + stations.at(-1)!.height - view * 0.12) knock();
     // Make what is near, forget what is far.
     for (const id of keep(f.near)) void want(id);
     if (!still) for (const slug of slugs) if (asked.has(slug) && !near(slug, f.near)) forget(slug);
@@ -340,7 +344,7 @@ export async function createWorld(stage: HTMLElement, data: StreetData, context:
 
     // Where we are looking.
     let target = f.target, goal = f.hour;
-    if (current === 'door') goal += (1 - goal) * ease(opened / 3.6);
+    if (current === 'door') goal += (1 - goal) * ease(dawn / 3.6);
     if (entering) {
       const p = planOf(entering.slug), [dx, dy, dw] = p.door, x = at(entering.slug) + dx;
       target = between(entering.from, fit({ x0: x - dw * 0.55, x1: x + dw * 0.55, y0: dy - 1.3, y1: dy + 1.3 }, across(0, 1, 0, view), W, H, 60, 0.5), entering.near);
@@ -388,6 +392,9 @@ export async function createWorld(stage: HTMLElement, data: StreetData, context:
     if (busy && gap > 23 && gap < 200) { if (++slow > 24 && scale > SCALES.at(-1)!) { slow = 0; scale = SCALES.find((s) => s < scale) ?? scale; resize(); } } else if (busy) slow = Math.max(0, slow - 0.5);
 
     if (!begun && current === 'street') { const q = plots.get('home')!.drawn.panes.find((o) => o.col === first.col && o.row === first.row)!; const { x, y: py } = project(shot, [q.x, q.y, q.z], 0, 0, W, H); hooks.firstWindow({ x, y: py }); }
+    // The word Knock is nailed to the door, wherever the camera goes.
+    const at_ = current === 'door' && !knocked ? project(shot, [0, 1.85, 0.42], 0, 0, W, H) : null;
+    if (at_ || pinned) { pinned = !!at_; hooks.door(at_); }
     if (current === 'flat') {
       const p = plots.get('flat'), spots: Record<string, { x: number; y: number; shown: boolean }> = {};
       if (p) { const top = document.querySelector('.hotspots')?.getBoundingClientRect().top ?? 0; for (const o of p.drawn.spots) { const q = project(shot, [o.at[0] + p.x, o.at[1], o.at[2]], 0, 0, W, H); spots[o.id] = { x: Math.min(W - 58, Math.max(58, q.x)), y: q.y - top, shown: q.x > 36 && q.x < W - 36 }; } hooks.objects(spots); objectsShown = true; }

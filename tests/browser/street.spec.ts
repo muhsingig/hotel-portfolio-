@@ -98,7 +98,7 @@ test('contact: the email changes with the reason, and the links need no knocking
   const after = await write.getAttribute('href');
   expect(after).not.toBe(before);
   expect(decodeURIComponent(after!)).toContain('Hello Alex');
-  await expect(page.locator('#contact .links a').first()).toBeVisible();
+  await expect(page.locator('.doorstep .links a').first()).toBeVisible();
 });
 
 test('never more films at once than allowed, and the page always scrolls', async ({ page }, info) => {
@@ -147,4 +147,41 @@ test('a browser that cannot draw 3D gets the pictures', async ({ page }) => {
   await page.locator('#contact').scrollIntoViewIfNeeded();
   await expect(page.locator('#contact .scenery img')).toBeVisible();
   expect(problems).toEqual([]);
+});
+
+test('there is a way to reach me at once, and at the closed door', async ({ page }, info) => {
+  await arrive(page);
+  // On a phone the name fills the first screen, so the menu waits for a small scroll.
+  if (info.project.name === 'phone') await page.evaluate(() => scrollTo({ top: innerHeight * 0.25, behavior: 'instant' }));
+  await page.locator('[data-bar]').getByRole('link', { name: 'Contact' }).click();
+  await expect(page.locator('.doormat').getByRole('link', { name: 'hello@example.com' })).toBeInViewport({ timeout: 8000 });
+  await expect(page.locator('[data-knock]')).toBeInViewport();
+});
+
+test('knocking shows you in, and the keyboard is never left nowhere', async ({ page }) => {
+  await arrive(page);
+  await to(page, '[data-knock]');
+  await page.locator('[data-knock]').focus();
+  await page.keyboard.press('Enter');
+  expect(await page.evaluate(() => document.activeElement?.id)).toBe('contact-title');
+  await expect(page.locator('[data-write]')).toBeInViewport({ timeout: 12_000 });
+});
+
+test('escape closes the player', async ({ page }) => {
+  await arrive(page);
+  const card = page.locator('[data-campaign="four-oclock-face"]');
+  await to(page, '#c-four-oclock-face .card');
+  await card.getByRole('button', { name: 'Play the campaign' }).click();
+  await page.keyboard.press('Escape');
+  await expect(card.locator('[data-player]')).toBeHidden();
+  await expect(card.getByRole('button', { name: 'Play the campaign' })).toBeFocused();
+});
+
+test('the flat comes into view when the keyboard arrives in it', async ({ page }, info) => {
+  test.skip(info.project.name === 'phone', 'phones have no Tab key');
+  await arrive(page);
+  await page.locator('.letterbox summary').last().focus();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('[data-object]:focus')).toBeInViewport();
+  await expect.poll(() => page.evaluate(() => Math.abs(document.querySelector('.flat-view')!.getBoundingClientRect().top))).toBeLessThan(90);
 });

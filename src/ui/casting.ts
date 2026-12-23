@@ -41,7 +41,7 @@ function wire(brief: HTMLElement): void {
     const n = picked().length;
     for (const b of boxes) b.disabled = n >= 3 && !b.checked;
     tally.hidden = n === 0;
-    tally.textContent = n === 3 ? 'Three. Good. Shall we compare?' : `You have picked ${NUMBERS[n]}. ${3 - n} to go.`;
+    tally.textContent = n === 3 ? 'Three. Untick one to swap, or compare.' : `You have picked ${NUMBERS[n]}. ${3 - n} to go.`;
     reveal.setAttribute('aria-disabled', String(n !== 3));
     if (answer.classList.contains('told')) compare();
   };

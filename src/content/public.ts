@@ -31,6 +31,18 @@ export function short(n: number): string {
   return String(n);
 }
 
+/** 1150000 becomes ₹11.5 lakh. */
+export function rupees(n: number): string {
+  if (n >= 10_000_000) return `₹${+(n / 10_000_000).toFixed(2)} crore`;
+  return n >= 100_000 ? `₹${+(n / 100_000).toFixed(2)} lakh` : `₹${number(n)}`;
+}
+
+/** The smallest and largest campaign, for people who want to know the scale. */
+export function budgets(campaigns: Pick<ShownCampaign, 'spend'>[]): string {
+  const all = campaigns.flatMap((c) => (c.spend ? [c.spend.amount] : []));
+  return all.length < 2 ? '' : `${rupees(Math.min(...all))} to ${rupees(Math.max(...all))} a campaign`;
+}
+
 export function rate(top: number, bottom: number, show: 'percent' | 'rupees' | 'number'): string {
   const value = top / bottom;
   if (show === 'percent') return `${+(value * 100).toFixed(1)}%`;
@@ -61,6 +73,7 @@ export function showCampaign(c: Campaign): ShownCampaign {
   const results = story.results.map((r) => showResult(r, c.confidential)).filter((r) => r !== null);
   return {
     ...rest,
+    spend: c.confidential ? undefined : c.spend,
     brand: c.confidential ? brandWhenPrivate : c.brand,
     headline: c.confidential
       ? { figure: headline.figureWhenPrivate ?? 'Private', words: headline.wordsWhenPrivate ?? 'results shared on a call' }

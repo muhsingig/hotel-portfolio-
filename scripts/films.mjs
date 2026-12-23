@@ -4,6 +4,7 @@
  *   node scripts/films.mjs nine-doors         one campaign
  *   node scripts/films.mjs nine-doors/02      one film
  *   node scripts/films.mjs portrait           the portrait
+ *   node scripts/films.mjs headshots          the casting call's headshots
  *   add --stills to only draw contact sheets into .shots/films, --check to play the finished files
  */
 import { createServer } from 'node:http';
@@ -23,7 +24,8 @@ const jobs = [
   ...extras,
 ].filter((j) => !want.length || want.some((w) => j.id === w || j.id.startsWith(w + '/')));
 const portrait = !want.length || want.includes('portrait');
-if (!jobs.length && !portrait) { console.error('No film is called', want.join(', ')); process.exit(1); }
+const heads = !want.length || want.includes('headshots');
+if (!jobs.length && !portrait && !heads) { console.error('No film is called', want.join(', ')); process.exit(1); }
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.mp4': 'video/mp4', '.jpg': 'image/jpeg', '.vtt': 'text/vtt' };
 const server = createServer(async (req, res) => {
@@ -55,4 +57,6 @@ try {
     console.log(job.id, `mp4 ${kb} KB (${film.parts.join(' + ')}), jpg ${jpg} KB, ${film.dur}s, ${((Date.now() - t0) / 1000).toFixed(1)}s to make`);
   }
   if (portrait && !checking) console.log('portrait', await save(stills ? '.shots/films/portrait.jpg' : 'public/portrait.jpg', await page.evaluate(() => window.portrait())), 'KB');
+  if (heads && stills) console.log('headshots', await save('.shots/films/headshots.jpg', await page.evaluate(() => window.headSheet())), 'KB');
+  else if (heads && !checking) for (const id of await page.evaluate(() => window.heads)) console.log(id, await save(`public/casting/${id}.jpg`, await page.evaluate((x) => window.headshot(x), id)), 'KB');
 } finally { await browser?.close(); server.close(); }

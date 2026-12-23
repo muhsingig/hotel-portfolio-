@@ -32,7 +32,7 @@ function folders(root: string, name: string): Record<string, Record<string, Medi
 }
 
 export function readMedia(root: string): Media {
-  const files = ['stills', 'og'].flatMap((d) =>
+  const files = ['stills', 'og', 'casting'].flatMap((d) =>
     existsSync(join(root, d)) ? readdirSync(join(root, d)).map((f) => `/${d}/${f}`) : []);
   const portrait = ['jpg', 'jpeg', 'png', 'webp'].map((x) => `portrait.${x}`).find((f) => existsSync(join(root, f)));
   return { campaigns: folders(root, 'campaigns'), creators: folders(root, 'creators'), portrait: portrait && `/${portrait}`, files };

@@ -1,5 +1,5 @@
 import { PLACES } from './places.ts';
-import { campaignsOf, creatorsOf, short, sizeBand, SIZE_WORDS, type ShownCampaign } from '../content/public.ts';
+import { budgets, campaignsOf, creatorsOf, number, short, sizeBand, SIZE_WORDS, type ShownCampaign } from '../content/public.ts';
 import type { CastingBrief, CastingCreator, Creator } from '../content/types.ts';
 import { creatorFilm, filmFiles, player } from './film.ts';
 import { Html, html, json, raw } from './html.ts';
@@ -9,7 +9,7 @@ const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
 const count = (n: number) => WORDS[n] ?? String(n);
 
 function bar(): Html {
-  return html`<header class="bar" data-bar>
+  return html`<header class="bar top" data-bar>
     <a class="bar-name" href="#top"><svg class="mark" viewBox="0 0 26 30" aria-hidden="true" data-mark><path d="M2 30V6h22v24z"/><path d="M0 4h26v3H0z"/>${
       Array.from({ length: 12 }, (_, i) => html`<rect x="${5 + (i % 3) * 6}" y="${9 + Math.floor(i / 3) * 5}" width="4" height="3.4"/>`)
     }</svg><span>${person.name}</span></a>
@@ -133,37 +133,13 @@ function creators(): Html {
   </section>`;
 }
 
-const WALLS = ['#F4796B', '#FFB27A', '#A9C99A', '#FFD680', '#7FB3B0', '#E9A79A'];
-const CLOTHS = ['#123F4A', '#8C3B34', '#3F6B53', '#FFF6E6', '#B4552F'];
-const SKINS = ['#8A5A44', '#A06B4F', '#6E4534', '#B07A5A'];
-const FACE = '<path fill="SKIN" d="M33 46h14v14q-7 7-14 0z"/><path fill="SKIN" d="M27 32c0-10 6-16 13-16s13 6 13 16c0 12-6 21-13 21s-13-9-13-21z"/><path d="M32.5 34.5q2.5 1.8 5 0M42.5 34.5q2.5 1.8 5 0M37 45q3 2.2 6 0" fill="none" stroke="#1A1D24" stroke-width="1.5" stroke-linecap="round"/>';
-const HAIR: Record<CastingCreator['look'], string> = {
-  bun: '<circle cx="51" cy="13" r="8" fill="#1A1D24"/><path fill="#1A1D24" d="M25 35c-3-15 5-23 15-23s18 8 15 23c-2-7-5-11-9-13-6 4-14 5-18 4-2 3-3 6-3 9z"/><circle cx="26.5" cy="42" r="2" fill="#FFD680"/><circle cx="53.5" cy="42" r="2" fill="#FFD680"/>',
-  short: '<path fill="#1A1D24" d="M26 31c-3-12 5-19 15-19s16 7 13 19c-1-4-3-7-5-8-7 2-14 1-18-1-3 2-4 5-5 9z"/><path d="M30 33h8v5h-8zM42 33h8v5h-8zM38 34.5h4" fill="none" stroke="#FFF6E6" stroke-width="1.6"/>',
-  long: '<path fill="#1A1D24" d="M25 36c-1 9-1 18-5 26 5 2 9 1 11-1-3-8-4-16-3-25 3-5 7-9 12-13 3 6 8 9 12 11 1 10 0 19-3 27 3 2 7 2 11 0-4-8-4-17-5-26 1-15-6-23-15-23s-16 8-15 24z"/>',
-  cap: '<path fill="#123F4A" d="M25 27c0-10 7-15 15-15s15 5 15 15l9 3c-2 3-8 3-12 2H26z"/><path fill="#1A1D24" d="M26 31h3l-1 7zM52 32h2l-1 6z"/><path d="M33 47q7 5 14 0" fill="none" stroke="#1A1D24" stroke-width="2.6" stroke-linecap="round"/>',
-  curls: '<g fill="#1A1D24"><circle cx="28" cy="22" r="8"/><circle cx="37" cy="15" r="8.5"/><circle cx="47" cy="16" r="8.5"/><circle cx="54" cy="25" r="8"/><circle cx="24" cy="32" r="6.5"/><circle cx="56" cy="35" r="7"/><circle cx="23" cy="41" r="6"/><circle cx="57" cy="45" r="6"/></g>',
-  grey: '<circle cx="40" cy="9" r="7" fill="#D9D2C4"/><path fill="#D9D2C4" d="M25 34c-3-14 5-22 15-22s18 8 15 22c-2-6-7-11-15-13-8 2-13 7-15 13z"/><path d="M29 32h9v6h-9zM42 32h9v6h-9zM38 34h4" fill="none" stroke="#1A1D24" stroke-width="1.5"/>',
-  plait: '<path fill="#1A1D24" d="M25 35c-3-15 5-23 15-23s18 8 15 23c-2-6-7-11-15-13-8 2-13 7-15 13z"/><path fill="#1A1D24" d="M53 34c5 5 4 9 2 13 4 4 3 9 1 12 3 4 2 9-1 13-5-3-5-8-3-12-3-4-2-8 0-12-3-5-2-10 1-14z"/><circle cx="40" cy="26.5" r="1.8" fill="#8C3B34"/>',
-  beard: '<path fill="#1A1D24" d="M26 30c-3-11 5-18 15-18s16 7 13 18c-2-5-5-7-9-8-6 2-12 1-15 0-2 2-3 5-4 8z"/><path fill="#1A1D24" d="M27 36c0 12 5 20 13 20s13-8 13-20c-3 6-7 7-13 6.5-6 .5-10-.5-13-6.5z"/><path d="M37 47h6" stroke="#B07A5A" stroke-width="2" stroke-linecap="round"/>',
-  scarf: '<path fill="#F4796B" d="M22 40c-2-18 6-29 18-29s20 11 18 29c-1 9-6 17-9 22H31c-3-5-8-13-9-22zm6-6c0 10 5 19 12 19s12-9 12-19-5-15-12-15-12 5-12 15z"/>',
-  two: '',
-  screen: '',
-};
-
-/** A small drawn portrait. Accounts that are not a person get a phone on a tripod instead. */
-function head(id: string, look: CastingCreator['look']): Html {
-  let h = 0;
-  for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  const pick = (list: string[], shift: number): string => list[(h >>> shift) % list.length]!;
-  const body = (x: string, cloth: string): string => `<path fill="${cloth}" d="M${x}80c1-15 12-22 28-22s27 7 28 22z"/>`;
-  const wall = pick(WALLS, 2);
-  let art: string;
-  if (look === 'screen') art = '<path d="M40 54 24 80M40 54l16 26M40 54v26" stroke="#1A1D24" stroke-width="3" stroke-linecap="round"/><rect x="27" y="10" width="26" height="45" rx="4" fill="#1A1D24"/><rect x="30" y="14" width="20" height="36" rx="1.5" fill="#FFF6E6"/><path fill="#F4796B" d="M30 38q10-12 20-3v15H30z"/><circle cx="43" cy="24" r="4" fill="#FFD680"/>';
-  else if (look === 'two') art = `<g transform="translate(-13 9) scale(.86)">${body('12 ', '#123F4A')}${FACE.replaceAll('SKIN', SKINS[0]!)}${HAIR.plait}</g><g transform="translate(24 12) scale(.86)">${body('12 ', '#FFF6E6')}${FACE.replaceAll('SKIN', SKINS[1]!)}${HAIR.bun}</g>`;
-  else art = `${body('12 ', CLOTHS.filter((c) => c !== wall)[(h >>> 5) % 5] ?? '#123F4A')}${FACE.replaceAll('SKIN', pick(SKINS, 13))}${HAIR[look]}`;
-  return html`<svg class="head" viewBox="0 0 80 80" aria-hidden="true"><path fill="${wall}" d="M0 0h80v80H0z"/>${new Html(art)}</svg>`;
+/** A headshot from /public/casting/<id>.jpg. Without one, the first letter of the name stands in. */
+function head(c: CastingCreator): Html {
+  const file = `/casting/${c.id}.jpg`;
+  return media.files.includes(file) ? html`<img class="head" src="${raw(file)}" alt="" width="400" height="400" loading="lazy">` : html`<span class="head letter" aria-hidden="true">${c.name[0]}</span>`;
 }
+
+const expected = (b: CastingBrief): number => b.plan.videosEach * b.mine.reduce((sum, m) => sum + (b.creators.find((c) => c.id === m.id)?.averageViews ?? 0), 0);
 
 function brief(b: CastingBrief, index: number): Html {
   const byId = (id: string) => b.creators.find((c) => c.id === id)!;
@@ -177,18 +153,19 @@ function brief(b: CastingBrief, index: number): Html {
       <fieldset><legend>Pick three. There is no score.</legend>
       <div class="lineup">${b.creators.map((c) => html`<div class="candidate">
         <input type="checkbox" id="${b.id}-${c.id}" name="pick" value="${c.id}">
-        <label for="${b.id}-${c.id}">${head(b.id + c.id, c.look)}
+        <label for="${b.id}-${c.id}">${head(c)}
           <span class="candidate-name"><b>${c.name}</b><span>${c.what}</span></span>
           <span class="facts"><span><b>${short(c.followers)}</b> followers</span><span><b>${short(c.averageViews)}</b> average views</span></span>
           <span class="more"><span><i>Who watches</i> ${c.audience}</span><span><i>Comments</i> ${c.comments}</span><span><i>Ads</i> ${c.ads}</span></span>
         </label></div>`)}</div></fieldset>
-      <p class="tally" data-tally role="status" hidden></p>
-      <button class="button" type="submit" data-reveal>Here’s who I’d call</button>
+      <div class="decide"><p class="tally" data-tally role="status" hidden></p>
+      <button class="button" type="submit" data-reveal>Here’s who I’d call</button></div>
     </form>
     <div class="answer" data-answer tabindex="-1">
       <h4>Here’s who I’d call</h4>
-      <ol class="calls">${b.mine.map((m) => html`<li>${head(b.id + m.id, byId(m.id).look)}<div><h5>${byId(m.id).name}</h5><p>${m.why}</p></div></li>`)}</ol>
+      <ol class="calls">${b.mine.map((m) => html`<li>${head(byId(m.id))}<div><h5>${byId(m.id).name}</h5><p>${m.why}</p></div></li>`)}</ol>
       <div class="mistake"><h4>The tempting mistake: ${byId(b.mistake.id).name}</h4><p>${b.mistake.why}</p></div>
+      <div class="plan"><h4>Where the money goes</h4><p>${b.plan.split}</p><p>With ${b.plan.videosEach} videos each and an ordinary month, that is about <b>${number(expected(b))} views</b> before any ads (${b.mine.map((m) => short(byId(m.id).averageViews)).join(' + ')} average views, times ${b.plan.videosEach}). ${b.plan.aim}</p></div>
       <div class="yours" data-yours hidden><h4>About your three</h4><ul></ul></div>
       <details class="everyone"><summary>What I would say about all eight</summary><dl>${b.creators.map((c) => html`<div data-note="${c.id}"><dt>${c.name}</dt><dd>${c.note}</dd></div>`)}</dl></details>
       <p class="closing">${b.closing}</p>
@@ -239,7 +216,7 @@ function about(): Html {
       <div class="bio">${a.bio.map((p) => html`<p>${p}</p>`)}<p>Open to ${lookingFor}. ${sampleTag(a.sample)}</p></div>
       <ul class="object-stories">${a.objects.map((o) => html`<li data-object-story="${o.id}"><b>${o.name}.</b> ${o.story}</li>`)}</ul>
       <div class="before"><h3>Before this</h3><ol class="timeline">${a.timeline.map((t) => html`<li><span>${t.when}</span><b>${t.what}</b><em>${t.learned}</em></li>`)}</ol></div>
-      <div class="kit"><h3>Industries</h3><p>${a.industries.join(', ')}</p><h3>Tools</h3><p>${a.tools.join(', ')}</p></div>
+      <div class="kit"><h3>Practical</h3><dl>${a.practical.map((f) => html`<div><dt>${f.label}</dt><dd>${f.value}</dd></div>`)}${budgets(site.campaigns) && html`<div><dt>Budgets</dt><dd>${budgets(site.campaigns)}, before my fee</dd></div>`}</dl><h3>Industries</h3><p>${a.industries.join(', ')}</p><h3>Tools</h3><p>${a.tools.join(', ')}</p></div>
       </div>
     </div>
   </section>`;
@@ -253,9 +230,9 @@ function voices(): Html | false {
 function door(): Html {
   return html`<section class="door" id="contact" data-station="door" aria-labelledby="contact-title">
     ${scenery('dawn')}
-    <div class="door-space"><button class="knock" type="button" data-knock hidden>Knock</button></div>
-    <div class="doorstep">
-      <h2 id="contact-title">Knock, or just write</h2>
+    <div class="door-space"><button class="knock" type="button" data-knock hidden>Knock</button><div class="doormat"><p>Or skip the door.</p>${contactLinks()}</div></div>
+    <div class="doorstep" data-doorstep>
+      <h2 id="contact-title" tabindex="-1">Knock, or just write</h2>
       <p class="door-line">${site.contact.line}</p>
       <form data-contact>
         <fieldset><legend>What brings you here?</legend><div class="reasons">${site.contact.reasons.map((r, i) => html`<label><input type="radio" name="reason" value="${r.id}"${i === 0 && raw(' checked')} data-href="${raw(mailto(fill(r.subject), fill(r.body)))}"><span>${r.label}</span></label>`)}</div></fieldset>
