@@ -69,7 +69,7 @@ function building(c: ShownCampaign, index: number): Html {
         <label class="unseen" for="${id}-time">Time in the campaign</label>
         <input id="${id}-time" type="range" min="0" max="1000" value="0" data-time>
         <div class="player-buttons">
-          <button type="button" data-toggle>Pause</button><button type="button" data-reverse>Rewind</button><button type="button" data-close>Close</button>
+          <button type="button" data-toggle>Pause</button><button type="button" data-reverse>Rewind</button><button type="button" data-close>Close</button><a href="/campaign/${c.slug}" data-enter>Go inside</a>
         </div>
       </div>
       <details><summary>Week by week, in words</summary><ol class="weeks">${c.weeks.map((w) => html`<li><strong>${w.label}.</strong> ${w.what}</li>`)}</ol></details>
@@ -231,7 +231,7 @@ function door(): Html {
   return html`<section class="door" id="contact" data-station="door" aria-labelledby="contact-title">
     ${scenery('dawn')}
     <div class="door-space"><button class="knock" type="button" data-knock hidden>Knock</button><div class="doormat"><p>Or skip the door.</p>${contactLinks()}</div></div>
-    <div class="doorstep" data-doorstep>
+    <div class="doorstep" id="doorstep" data-doorstep>
       <h2 id="contact-title" tabindex="-1">Knock, or just write</h2>
       <p class="door-line">${site.contact.line}</p>
       <form data-contact>

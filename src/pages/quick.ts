@@ -17,7 +17,7 @@ export function quick(): Page {
     body: html`<main id="main" class="sheet">
       <header>
         <div><h1>${person.name}</h1><p class="title">${person.title}, ${person.city}. Open to ${lookingFor}.</p></div>
-        <address><a href="mailto:${raw(person.email)}">${person.email}</a>${person.whatsapp && html`<a href="https://wa.me/${raw(person.whatsapp)}">WhatsApp +${person.whatsapp}</a>`}<a href="${raw(person.linkedin)}">${person.linkedin.startsWith('http') ? bare(person.linkedin) : 'LinkedIn'}</a><a href="/" class="site-link">${bare(site.url)}</a></address>
+        <address><a href="mailto:${raw(person.email)}">${person.email}</a>${person.whatsapp && html`<a href="https://wa.me/${raw(person.whatsapp)}">WhatsApp +${person.whatsapp}</a>`}${person.linkedin.startsWith('http') ? html`<a href="${raw(person.linkedin)}">${bare(person.linkedin)}</a>` : html`<a role="link" aria-disabled="true" title="This link has not been added yet">LinkedIn</a>`}<a href="/" class="site-link">${bare(site.url)}</a></address>
       </header>
       <p class="pitch">${person.pitch} <span>${person.summary}</span></p>
       <section class="work" aria-labelledby="q-work"><h2 id="q-work">Three campaigns</h2>${top.map((c) => html`<article><p class="figure"><strong>${c.headline.figure}</strong> ${c.headline.words}</p><h3><a href="/campaign/${c.slug}">${c.name}</a></h3><p class="fine">${c.brand}. ${c.field}, ${c.year}. ${sampleTag(c.sample)}</p><p>${c.line}</p><p class="fine">${c.role}.</p></article>`)}</section>
@@ -26,7 +26,7 @@ export function quick(): Page {
       <section class="who" aria-labelledby="q-who"><h2 id="q-who">Creators I have worked with</h2><ul>${site.creators.map((c) => html`<li><b>${c.name}</b> ${c.niche.toLowerCase()}, ${short(c.averageViews)} average views</li>`)}</ul></section>
       <section class="can" aria-labelledby="q-can"><h2 id="q-can">What I do</h2><p>${site.services.map((s) => s.name).join(', ')}.</p><h2>Industries and tools</h2><p>${a.industries.join(', ')}. ${a.tools.join(', ').replace(/, A (?=[^,]*$)/, ' and a ')}.</p></section>
       ${anySample && html`<p class="fine sample-note">Items marked Sample, and all creators and experience on this page, are invented placeholders.</p>`}
-      <p class="screen-only actions"><button class="button" type="button" data-print>Print or save as PDF</button><a class="button plain" href="/">Walk the whole street</a></p>
+      <p class="screen-only actions"><a class="button" href="mailto:${raw(person.email)}">Write to me</a><button class="button plain" type="button" data-print>Print or save as PDF</button><a class="button plain" href="/">Walk the whole street</a></p>
     </main>`,
   });
 }

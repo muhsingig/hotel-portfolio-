@@ -64,6 +64,7 @@ Public information only: name, niche, languages, city, followers, average views 
 - [ ] A portrait, upright, at least 1200 by 1500 pixels
 - [ ] Your real career, with dates
 - [ ] Where you can work, when you can start, languages, and the size of team you have led
+- [ ] How you charge, and how a project starts. Brand managers look for a starting price. Add one if you are happy to show it
 - [ ] Industries and the tools you really use
 - [ ] The website address
 

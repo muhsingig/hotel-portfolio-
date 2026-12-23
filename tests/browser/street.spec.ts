@@ -167,6 +167,22 @@ test('knocking shows you in, and the keyboard is never left nowhere', async ({ p
   await expect(page.locator('[data-write]')).toBeInViewport({ timeout: 12_000 });
 });
 
+test('the word on the door never covers another section', async ({ page }) => {
+  await arrive(page);
+  const over = () => page.evaluate(() => {
+    const k = document.querySelector('[data-knock]')!, r = k.getBoundingClientRect(), d = document.querySelector('.door')!.getBoundingClientRect();
+    return getComputedStyle(k).opacity !== '0' && r.top < innerHeight && r.bottom > 0 && r.top < d.top;
+  });
+  await to(page, '[data-knock]');
+  await expect(page.locator('[data-knock]')).toHaveClass(/pinned/, { timeout: 8000 });
+  // Back up the page, slowly, the way a person reads it again.
+  for (let i = 0; i < 12; i++) {
+    await page.evaluate(() => scrollBy({ top: -innerHeight * 0.3, behavior: 'instant' }));
+    await page.waitForTimeout(150);
+    expect(await over()).toBe(false);
+  }
+});
+
 test('escape closes the player', async ({ page }) => {
   await arrive(page);
   const card = page.locator('[data-campaign="four-oclock-face"]');

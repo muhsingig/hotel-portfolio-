@@ -1,4 +1,5 @@
 import { creatorsOf, rupees, short, type ShownCampaign } from '../content/public.ts';
+import type { Basis } from '../content/types.ts';
 import { embed, filmFiles, player } from './film.ts';
 import { html, raw, type Html } from './html.ts';
 import { contactLinks, fill, mailto, person, sampleTag, share, shell, site, still, type Page } from './layout.ts';
@@ -36,13 +37,14 @@ export function caseStudy(slug: string): Page | null {
     head: picture ? html`<link rel="preload" as="image" href="${raw(picture)}" fetchpriority="high">` : undefined,
     body: html`<header class="case-bar"><a class="bar-name" href="/#c-${c.slug}">${person.name}</a><a href="/#c-${c.slug}" class="back">Back to the street</a><a class="button small" href="#contact">Contact</a></header>
     <main id="main">
+      <p class="print-name"><b>${person.name}</b><span>${person.title}, ${person.city}. ${person.email}</span></p>
       <div class="doorway">
         <div class="doorway-words">
           <p class="card-top"><span>${c.brand}</span><span>${c.field}, ${c.year}</span>${sampleTag(c.sample)}</p>
           <h1>${c.name}</h1>
           <p class="lead">${c.line}</p>
           <p class="result"><strong>${c.headline.figure}</strong> ${c.headline.words}</p>
-          <dl class="particulars"><div><dt>My role</dt><dd>${c.role}</dd></div><div><dt>When</dt><dd>${c.period}</dd></div><div><dt>Where</dt><dd>${c.city}</dd></div><div><dt>Creators</dt><dd>${c.creatorsTotal}</dd></div>${c.spend && html`<div><dt>Spent</dt><dd>${rupees(c.spend.amount)} on ${c.spend.on}, before my fee</dd></div>`}</dl>
+          <dl class="particulars"><div><dt>My role</dt><dd>${c.role}</dd></div><div><dt>When</dt><dd>${c.period}</dd></div><div><dt>Where</dt><dd>${c.city}</dd></div><div><dt>Creators</dt><dd>${c.creatorsTotal}</dd></div>${c.spend && html`<div><dt>Spent</dt><dd>${rupees(c.spend.amount)} on ${c.spend.on}, before my fee</dd></div>`}${c.confidential && html`<div><dt>Spent</dt><dd>${site.privateSpend}</dd></div>`}</dl>
         </div>
         ${picture && html`<img class="doorway-picture" src="${raw(picture)}" alt="${c.buildingAlt}" width="960" height="1200" fetchpriority="high">`}
       </div>
@@ -81,6 +83,7 @@ export function caseStudy(slug: string): Page | null {
   });
 }
 
-function workings(r: { how?: string; working?: string; basis?: string; note?: string }): Html {
-  return html`<div class="workings">${r.basis && html`<span class="basis">${r.basis[0]!.toUpperCase() + r.basis.slice(1)}</span>`}${r.how && html`<p>${r.how[0]!.toUpperCase() + r.how.slice(1)}${r.working && html`: ${r.working}`}.</p>`}${r.note && html`<p>${r.note}</p>`}</div>`;
+const BASIS: Record<Basis, string> = { organic: 'Organic, no ads', paid: 'From ads', 'organic and paid': 'Organic and ads together' };
+function workings(r: { how?: string; working?: string; basis?: Basis; note?: string }): Html {
+  return html`<div class="workings">${r.basis && html`<span class="basis">${BASIS[r.basis]}</span>`}${r.how && html`<p>${r.how[0]!.toUpperCase() + r.how.slice(1)}${r.working && html`: ${r.working}`}.</p>`}${r.note && html`<p>${r.note}</p>`}</div>`;
 }

@@ -177,6 +177,8 @@ export interface Site {
   };
   /** `boards` are the painted signs on the street. They are scenery, so keep them short. */
   street: { statement: string; aside: string; boards: Record<string, string> };
+  /** Shown in place of the budget on a confidential campaign. */
+  privateSpend: string;
   campaigns: Campaign[];
   creators: Creator[];
   casting: { intro: string; briefs: CastingBrief[] };

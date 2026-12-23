@@ -163,6 +163,8 @@ async function raise(): Promise<void> {
       title.focus({ preventScroll: true });
       knock.hidden = true;
       knock.parentElement?.classList.add('open');
+      // From now on Contact leads past the open door, straight to the card.
+      for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href="#contact"]')) a.href = '#doorstep';
       // Everyone gets to see the street light up. Then, unless you have already moved, you are shown in.
       setTimeout(() => {
         if (Math.abs(scrollY - from) < 24) $('[data-doorstep]')?.scrollIntoView({ block: 'end', behavior: reducedMotion() ? 'auto' : 'smooth' });

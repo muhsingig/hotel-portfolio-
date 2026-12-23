@@ -340,7 +340,7 @@ export async function createWorld(stage: HTMLElement, data: StreetData, context:
     for (const id of keep(f.near)) void want(id);
     if (!still) for (const slug of slugs) if (asked.has(slug) && !near(slug, f.near)) forget(slug);
     screen();
-    if (covered && readied) return;
+    if (covered && readied) { if (pinned) { pinned = false; hooks.door(null); } return; }
 
     // Where we are looking.
     let target = f.target, goal = f.hour;
@@ -394,7 +394,9 @@ export async function createWorld(stage: HTMLElement, data: StreetData, context:
     if (!begun && current === 'street') { const q = plots.get('home')!.drawn.panes.find((o) => o.col === first.col && o.row === first.row)!; const { x, y: py } = project(shot, [q.x, q.y, q.z], 0, 0, W, H); hooks.firstWindow({ x, y: py }); }
     // The word Knock is nailed to the door, wherever the camera goes.
     const at_ = current === 'door' && !knocked ? project(shot, [0, 1.85, 0.42], 0, 0, W, H) : null;
-    if (at_ || pinned) { pinned = !!at_; hooks.door(at_); }
+    // Only while its own part of the page is behind it: other sections slide over the door, never under the word.
+    const own = at_ && rect('.door'), there = own && own.top < at_.y - 40 && own.bottom > at_.y + 40 ? at_ : null;
+    if (there || pinned) { pinned = !!there; hooks.door(there); }
     if (current === 'flat') {
       const p = plots.get('flat'), spots: Record<string, { x: number; y: number; shown: boolean }> = {};
       if (p) { const top = document.querySelector('.hotspots')?.getBoundingClientRect().top ?? 0; for (const o of p.drawn.spots) { const q = project(shot, [o.at[0] + p.x, o.at[1], o.at[2]], 0, 0, W, H); spots[o.id] = { x: Math.min(W - 58, Math.max(58, q.x)), y: q.y - top, shown: q.x > 36 && q.x < W - 36 }; } hooks.objects(spots); objectsShown = true; }

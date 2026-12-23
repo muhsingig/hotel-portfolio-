@@ -50,6 +50,9 @@ export function bells(onRing: (slug: string) => void): void {
       if (fits) left++;
     }
     nobody.hidden = left > 0;
+    // Whoever is at the window has to fit the filters too.
+    const now = buttons.find((b) => b.hasAttribute('aria-current')), next = buttons.find((b) => !b.parentElement!.hidden);
+    if (now?.parentElement!.hidden && next) show(next.dataset['bell'] ?? '', false);
   };
   for (const s of selects) s.addEventListener('change', apply);
   apply();

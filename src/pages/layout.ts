@@ -92,7 +92,10 @@ export function contactLinks(): Html {
   if (person.whatsapp) list.push(['WhatsApp', 'WhatsApp', `https://wa.me/${person.whatsapp.replace(/\D/g, '')}`]);
   return html`<ul class="links">${list
     .filter(([, , href]) => href)
-    .map(([, text, href]) => html`<li><a href="${raw(href)}"${href.startsWith('http') && raw(' rel=noopener')}>${text}</a></li>`)}</ul>`;
+    .map(([, text, href]) => href === '#'
+      // Still the placeholder from site.ts. It must not throw people back to the top of the page.
+      ? html`<li><a role="link" aria-disabled="true" title="This link has not been added yet">${text}</a></li>`
+      : html`<li><a href="${raw(href)}"${href.startsWith('http') && raw(' rel=noopener')}>${text}</a></li>`)}</ul>`;
 }
 
 const versioned = (path: string): string => path;

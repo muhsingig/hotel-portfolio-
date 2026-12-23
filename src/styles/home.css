@@ -86,7 +86,8 @@ summary { cursor: pointer; padding: 11px 0; font-weight: 600; font-size: 16px; }
 .week { min-height: 4.2em; line-height: 1.4; }
 .player input { width: 100%; height: 34px; accent-color: var(--brick); }
 .player-buttons { display: flex; gap: 8px; }
-.player-buttons button { flex: 1; min-height: 44px; border: 0; border-radius: 6px; background: rgb(18 63 74 / .12); font-weight: 600; }
+.player-buttons a { flex: 1.3; min-height: 44px; display: grid; place-items: center; border-radius: 6px; background: var(--coral); font-weight: 650; text-decoration: none; white-space: nowrap; }
+.player-buttons button { flex: 1; padding: 0 4px; min-height: 44px; border: 0; border-radius: 6px; background: rgb(18 63 74 / .12); font-weight: 600; }
 .player-buttons button:hover { background: rgb(18 63 74 / .22); }
 .card.playing .card-line, .card.playing .role, .card.playing details, .card.playing .actions { display: none; }
 @media (min-aspect-ratio: 4/5) {
@@ -268,9 +269,11 @@ legend { font-weight: 650; font-size: 20px; margin-bottom: 14px; padding: 0; }
 /* ---- The door ---- */
 .door { min-height: 190svh; display: flex; flex-direction: column; }
 .door { scroll-margin-top: -76px; }
-.door-space { position: relative; height: 96svh; }
-.knock { position: absolute; left: 50%; top: 55%; transform: translate(-50%, -50%); min-width: 150px; min-height: 64px; border: 0; border-radius: 6px; background: var(--butter); font: 400 30px/1 var(--display); padding: 12px 30px 14px; }
+.doorstep { scroll-margin-top: 34svh; }
+.door-space { isolation: isolate; position: relative; height: 96svh; }
+.knock { z-index: 1; position: absolute; left: 50%; top: 55%; transform: translate(-50%, -50%); min-width: 150px; min-height: 64px; border: 0; border-radius: 6px; background: var(--butter); font: 400 30px/1 var(--display); padding: 12px 30px 14px; }
 .knock.pinned { position: fixed; left: 0; top: 0; }
+.has-scene .knock:not(.pinned) { opacity: 0; } /* it appears once the camera has found the door */
 .doorstep { margin: auto 12px 12px; background: var(--cream); border-radius: 6px; padding: 26px 20px 18px; position: relative; }
 .door h2 { font-size: clamp(38px, 5.4vw, 66px); }
 .door-line { font-size: 20px; margin: 10px 0 18px; }
@@ -309,3 +312,4 @@ footer { background: var(--teal); color: var(--cream); padding: 26px var(--edge)
 /* Only the picture, for scripts/stills.mjs (?still=<slug>). */
 .still body { visibility: hidden; }
 .still .stage canvas { visibility: visible; transition: none !important; opacity: 1 !important; }
+.kit dt { font-weight: 650; } .kit dd + *, .kit div + div { margin-top: 7px; } .kit dl { margin-bottom: 22px; }

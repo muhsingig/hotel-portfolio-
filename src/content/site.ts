@@ -48,6 +48,7 @@ export const site: Site = {
   },
 
   /* ----------------------------------------------------- THE CAMPAIGNS -- */
+  privateSpend: 'Kept private, like the exact figures',
   campaigns: [
     {
       sample: true,
@@ -730,7 +731,9 @@ export const site: Site = {
       { label: 'Works from', value: 'Mumbai. Remote is fine, and I travel for shoots' },
       { label: 'Can start', value: 'Freelance in two weeks, full time in two months' },
       { label: 'Speaks', value: 'English, Hindi and Marathi' },
-      { label: 'Has led', value: 'A team of three' },
+      { label: 'My fee', value: 'One fixed price per campaign, agreed before we start. It depends on the number of creators and markets, not on views' },
+      { label: 'How we start', value: 'A 20-minute call, then a two-page plan you can keep' },
+      { label: 'Has led', value: 'A team of three, at the agency, from 2021 to 2023' },
     ],
     industries: ['Beauty', 'Food and drink', 'Fashion', 'Finance', 'Travel', 'Entertainment'],
     tools: ['Instagram and YouTube insights', 'Meta Ads Manager', 'Google Sheets', 'Google Analytics 4', 'Modash', 'CapCut', 'A telephone'],

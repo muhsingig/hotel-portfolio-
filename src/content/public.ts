@@ -1,5 +1,5 @@
 /** Turns the content file into what may be shown. Confidential names and figures stop here. */
-import type { Campaign, Creator, Result, Site } from './types.ts';
+import type { Basis, Campaign, Creator, Result, Site } from './types.ts';
 
 export interface ShownResult {
   label: string;
@@ -7,7 +7,7 @@ export interface ShownResult {
   /** The sum in words, and the sum in numbers. */
   how?: string;
   working?: string;
-  basis?: string;
+  basis?: Basis;
   note?: string;
 }
 
