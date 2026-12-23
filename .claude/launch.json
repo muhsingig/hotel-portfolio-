@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "next-door", "runtimeExecutable": "node", "runtimeArgs": ["scripts/serve.mjs", "4317"], "port": 4317 }
+  ]
+}
