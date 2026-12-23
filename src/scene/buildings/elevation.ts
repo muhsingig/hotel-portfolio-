@@ -42,7 +42,9 @@ export class Elevation {
     const x = (a + e) / 2 + (o.dx ?? 0), x0 = x - o.w / 2, x1 = x + o.w / 2, y0 = y + o.sill, y1 = y0 + o.h, rnd = this.rnd;
     b.paint(paint, kind, tone);
     b.wallWithOpening(a, y, e, y + tall * this.row, z, x0, y0, x1, y1, deep, o.arch);
-    const someone = o.figure ?? (rnd() < (o.film === undefined ? 0.42 : 1) ? Math.floor(rnd() * 16) : -1), cloth = rnd(), also: [number, number][] = [];
+    const small = o.film === undefined;
+    // The tall windows show whole people. The headstand and the cats only read in the small ones.
+    const someone = o.figure ?? (rnd() < (small ? 0.42 : 1) ? (small ? Math.floor(rnd() * 16) : [3, 7, 9, 10, 11, 14][Math.floor(rnd() * 6)]!) : -1), cloth = rnd(), also: [number, number][] = [];
     for (let i = 0; i < wide; i++) for (let j = 0; j < tall; j++) if (i || j) also.push([c + i, r - j]);
     this.panes.push({
       x, y: (y0 + y1) / 2, z: z - deep + 0.02, w: o.w, h: o.h, col: c, row: r, seed: rnd(), figure: someone,

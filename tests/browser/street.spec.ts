@@ -53,6 +53,7 @@ test('a campaign plays, pauses, rewinds and can be dragged', async ({ page }) =>
   await expect.poll(async () => +(await slider.inputValue()), { timeout: 15_000 }).toBeLessThan(held);
   await slider.fill('900');
   await expect(card.locator('[data-week]')).toContainText('5 and 6');
+  await expect(card.getByRole('link', { name: 'Go inside', exact: true })).toHaveAttribute('href', '/campaign/four-oclock-face');
   await card.getByRole('button', { name: 'Close' }).click();
   await expect(card.getByRole('link', { name: /Go inside/ })).toBeVisible();
 });
@@ -60,7 +61,7 @@ test('a campaign plays, pauses, rewinds and can be dragged', async ({ page }) =>
 test('going inside opens the case study', async ({ page }) => {
   await arrive(page);
   await to(page, '#c-four-oclock-face .card');
-  await page.locator('#c-four-oclock-face [data-enter]').click();
+  await page.locator('#c-four-oclock-face .actions [data-enter]').click();
   await expect(page).toHaveURL(/campaign\/four-oclock-face/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Four O');
 });

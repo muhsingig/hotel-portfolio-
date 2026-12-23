@@ -44,6 +44,10 @@ button { cursor: pointer; }
 .links a { display: inline-block; padding: 10px 0; font-weight: 650; }
 .links li:first-child a { word-break: break-word; }
 .film { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: var(--teal); }
+.film-box { position: relative; overflow: hidden; border-radius: inherit; } .film-box .film { display: block; cursor: pointer; }
+.film-key { position: absolute; bottom: 9px; left: 9px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--cream); color: var(--ink); box-shadow: 0 2px 8px rgb(26 29 36 / .3); cursor: pointer; transition: transform .2s var(--slow); }
+.film-words { position: absolute; left: 10px; right: 10px; bottom: 62px; text-align: center; text-wrap: balance; pointer-events: none; font: 600 16px/1.5 var(--text); } .film-words span { background: var(--cream); color: var(--ink); padding: .1em .4em .14em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.film-key.sound { left: auto; right: 9px; } .film-key:hover { transform: scale(1.07); }
 .film-missing { background: linear-gradient(var(--teal), var(--brick)); }
 
 @media (prefers-reduced-motion: no-preference) {

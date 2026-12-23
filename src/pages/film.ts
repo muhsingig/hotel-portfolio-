@@ -19,11 +19,11 @@ export function player(files: { video?: string; still?: string; captions?: strin
       ? html`<img class="film" src="${raw(files.still)}" alt="${label}" width="540" height="960" loading="lazy">`
       : html`<div class="film film-missing" role="img" aria-label="${label}"></div>`;
   }
-  return html`<video class="film" data-film muted loop playsinline controls preload="none" width="540" height="960"
+  return html`<div class="film-box"><video class="film" data-film muted loop playsinline controls preload="none" width="540" height="960"
     ${files.still && html`poster="${raw(files.still)}"`} aria-label="${label}">
     <source src="${raw(files.video)}" type="video/${files.video.endsWith('webm') ? 'webm' : 'mp4'}">
     ${files.captions && html`<track kind="captions" srclang="en" label="English" src="${raw(files.captions)}" default>`}
-  </video>`;
+  </video></div>`;
 }
 
 export function embed(film: Film): Html | false {

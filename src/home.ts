@@ -98,7 +98,7 @@ function player(card: HTMLElement): void {
   toggle.addEventListener('click', () => {
     const s = showing();
     if (!s) return;
-    if (s.direction !== 0) s.direction = 0;
+    if (s.direction !== 0) { s.direction = 0; time.value = String(Math.round(s.time * 1000)); }
     else { if (s.time >= 1) s.time = 0; s.direction = 1; }
   });
   $('[data-reverse]', panel)?.addEventListener('click', () => { const s = showing(); if (s) s.direction = -1; });
@@ -171,6 +171,9 @@ async function raise(): Promise<void> {
       }, reducedMotion() ? 900 : 5200);
     });
   }
+  // The note by the door leaves before it can slide over the word on the door.
+  const note = $('.doormat');
+  if (note) new IntersectionObserver(([e]) => { if (e) note.parentElement?.classList.toggle('passed', e.boundingClientRect.top < innerHeight * 0.62); }, { rootMargin: '-62% 0px 0px 0px', threshold: [0, 1] }).observe(note);
   for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-enter]')) {
     link.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0 || reducedMotion() || !world) return;

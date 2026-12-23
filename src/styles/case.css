@@ -29,6 +29,9 @@ body { background: var(--paper); padding-bottom: 76px; }
 .lift span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .lift a.here { background: var(--butter); box-shadow: 0 0 0 3px #7b5417, 0 0 14px 4px rgb(255 214 128 / .9); }
 .lift-dial { display: none; }
+@media (max-width: 1099px) { /* the floor you are on says its name */
+  .lift ol { display: flex; } .lift li { flex: 1 1 34px; } .lift li:has(.here) { flex: 0 0 116px; } .lift .here b { display: none; } .lift .here span { position: static; width: auto; height: auto; clip-path: none; font-size: 15.5px; }
+}
 @media (min-width: 1100px) {
   body { padding-bottom: 0; }
   .lift { inset: 50% auto auto 28px; transform: translateY(-50%); width: 178px; padding: 16px 14px; border-radius: 12px; box-shadow: inset 0 0 0 2px #f4dca4, inset 0 0 0 5px #a67526, 0 10px 22px rgb(80 45 0 / .3); opacity: 0; pointer-events: none; transition: opacity .4s; }
@@ -62,7 +65,7 @@ body { background: var(--paper); padding-bottom: 76px; }
 .not-chosen { margin-top: 28px; background: var(--deep); color: var(--cream); padding: 24px; border-radius: 4px; }
 .brief-list li { padding: 7px 0 7px 26px; position: relative; font-size: 18px; } .brief-list li::before { content: ''; position: absolute; left: 0; top: 15px; width: 12px; height: 12px; border-radius: 2px; background: var(--coral); }
 .reel { display: grid; grid-auto-flow: column; grid-auto-columns: min(74vw, 300px); gap: 14px; overflow-x: auto; margin: 24px calc(var(--edge) * -1) 0; padding: 0 var(--edge) 12px; scroll-snap-type: x proximity; }
-.reel figure { scroll-snap-align: center; } .reel .film { border-radius: 6px; } .reel figcaption { padding: 10px 2px; line-height: 1.35; } .reel figcaption b { display: block; font-size: 19px; } .reel iframe { width: 100%; aspect-ratio: 9/16; border: 0; border-radius: 6px; }
+.reel figure { scroll-snap-align: center; } .reel .film-box, .reel .film { border-radius: 6px; } .reel figcaption { padding: 10px 2px; line-height: 1.35; } .reel figcaption b { display: block; font-size: 19px; } .reel iframe { width: 100%; aspect-ratio: 9/16; border: 0; border-radius: 6px; }
 @media (min-width: 720px) { .reel { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); overflow: visible; margin-inline: 0; padding-inline: 0; } }
 
 .first-result { display: grid; gap: 14px; padding-bottom: 30px; } .first-result > strong { font: 400 clamp(52px, 10vw, 140px)/.95 var(--display); color: var(--deep); } .first-result h3 { font-size: 22px; }
@@ -99,8 +102,9 @@ body { background: var(--paper); padding-bottom: 76px; }
   .floor h2, .way-out h2 { font-size: 18pt; margin-bottom: 6pt; break-after: avoid; } .floor h3 { font-size: 10.5pt; margin-bottom: 1pt; break-after: avoid; } .floor-body p { font-size: 10pt; max-width: none; } .floor-body .fine { font-size: 8.8pt; }
   .quote, .floor-body .quote, .floor-body .big-text, .floor-body .intro { font-size: 12.5pt; max-width: none; } .two { grid-template-columns: 1fr 1fr; gap: 16pt; margin-top: 6pt; }
   .cast { gap: 8pt; margin: 8pt 0; } .cast li, .results > div, .not-chosen, .reel figure { break-inside: avoid; } .cast img { width: 42pt; height: 60pt; } .cast h3 { font-size: 13pt; }
-  video::-webkit-media-controls { display: none !important; } .floor-results { break-before: page; } .floors { display: block; }
+  .film-key, .film-words { display: none; } video::-webkit-media-controls { display: none !important; } .floor-results { break-before: page; } .floors { display: block; }
   .reel { grid-auto-flow: row; grid-template-columns: repeat(3, 100pt); gap: 14pt; overflow: visible; margin: 8pt 0 0; padding: 0; } .reel figcaption b { font-size: 10pt; }
   .first-result { padding-bottom: 8pt; gap: 2pt; } .first-result > strong { font-size: 30pt; } .first-result h3 { font-size: 11pt; } .results { grid-template-columns: 1fr 1fr; gap: 8pt 18pt; } .results strong { font-size: 17pt; } .floor-body .workings p, .basis { font-size: 8.8pt; }
   .not-chosen { padding: 10pt 12pt; margin-top: 8pt; background: none; color: var(--ink); border: 1pt solid var(--ink); } .brief-list li { font-size: 10pt; padding: 1.5pt 0 1.5pt 14pt; } .brief-list li::before { top: 6pt; width: 5pt; height: 5pt; } .floor-rooftop { background: none !important; } .wide { margin-top: 8pt; }
 }
+@media screen and (max-width: 859px) { .doorway-picture { order: -1; height: 44svh; object-fit: cover; object-position: 50% 32%; } }

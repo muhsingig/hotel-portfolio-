@@ -60,6 +60,7 @@ float sunlight(vec3 p, vec3 n) {
   float s = off ? 2. : texture(uShadow, vec3(c.xy + e * vec2(-.7, .5), c.z)) + texture(uShadow, vec3(c.xy + e * vec2(.7, -.5), c.z));
   // Across the road the sun is already behind the rooftops, and their shadow climbs the wall.
   float x = p.x - uSunDir.x / uSunDir.z * p.z, y = p.y - uSunDir.y / uSunDir.z * p.z;
+  if (p.z < -5. && p.y > 12.8) return s * .5; // the billboard stands clear of it
   float k = floor(x / 3.4 + 40.), roof = fract(sin(k * 91.7) * 437.5) * 2.4 + sign(uSunDir.x) * (x - uCentre) * -.16;
   // One last shaft comes up the side lane and finds the front door.
   float lane = smoothstep(2.5, 2.1, abs(x - uCentre - .5 + y * .22)) * smoothstep(3.7, 3.3, y) * step(1., uShadeLine) * step(uShadeLine, 28.) * .8 * uLane;

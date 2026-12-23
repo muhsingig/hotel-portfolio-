@@ -48,7 +48,7 @@ const FRAGMENT = /* glsl */ `
 precision highp float;
 in vec2 vUv; out vec4 color;
 uniform sampler2D uNoise, uSkyline; uniform vec4 uFrame;
-uniform vec3 uSkyTop, uSkyMid, uSkyLow, uCloudLit, uCloudDark, uFar, uNear;
+uniform vec3 uSkyTop, uSkyMid, uSkyLow, uCloudLit, uCloudDark, uFar, uNear, uAmbient, uShade;
 uniform float uTime, uStars, uLampOn, uDrift, uHorizon;
 float layer(vec2 p, float scale, float lift, float slide, int i, out float lamp) {
   vec2 q = vec2(p.x / scale + slide + uDrift * .002 * float(i + 1), (p.y - lift) / (scale * .25));
@@ -88,6 +88,7 @@ void main() {
   c = mix(c, mix(uFar, uSkyLow, .2 + haze * .5) , a0 * .85); c += glow * .3 * w0 * a0 * (1. - a1) * (1. - a2);
   c = mix(c, mix(mid, uSkyLow, haze * .42), a1 * .95); c += glow * .5 * w1 * a1 * (1. - a2);
   c = mix(c, mix(uNear, uSkyLow, haze * .2) * (.9 + brush * .3), a2); c += glow * .75 * w2 * a2;
+  c = mix(c, vec3(.202, .246, .227) * 1.6 * uAmbient + uShade * .256, smoothstep(-.6, -1.4, p.y)); // seen only where the road runs out, under the lens
   color = vec4(c, 1.);
 }`;
 

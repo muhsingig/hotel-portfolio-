@@ -731,7 +731,7 @@ export const site: Site = {
       { label: 'Works from', value: 'Mumbai. Remote is fine, and I travel for shoots' },
       { label: 'Can start', value: 'Freelance in two weeks, full time in two months' },
       { label: 'Speaks', value: 'English, Hindi and Marathi' },
-      { label: 'My fee', value: 'One fixed price per campaign, agreed before we start. It depends on the number of creators and markets, not on views' },
+      { label: 'My fee', value: 'One fixed price per campaign, set by the number of creators and markets' },
       { label: 'How we start', value: 'A 20-minute call, then a two-page plan you can keep' },
       { label: 'Has led', value: 'A team of three, at the agency, from 2021 to 2023' },
     ],

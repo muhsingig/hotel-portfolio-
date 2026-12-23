@@ -3,7 +3,7 @@ import { random } from '../spread/graph.ts';
 import { MAT, type Builder, type P3 } from './kit/builder.ts';
 import { INK, streetLamp, tree } from './props.ts';
 
-export const KERB = 5.2, FAR = 21;
+export const KERB = 5.2;
 const ground = (b: Builder, x0: number, x1: number, z0: number, z1: number, y: number): void => b.quad([x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0]);
 
 export interface SceneryOptions {
@@ -23,13 +23,12 @@ export function scenery(b: Builder, o: SceneryOptions): P3 {
   const rnd = random(o.seed), X = 15.02;
   b.paint('#D8BE9A', MAT.stone); ground(b, -X, X, -14, KERB, 0.12);
   b.paint('#B99C7C', MAT.stone);
-  for (let x = -14.25; x < X; x += 1.5) { b.box(x, 0.121, 1.7, 0.035, 0.004, KERB - 1.7); b.box(x, 0.131, FAR + 0.3, 0.05, 0.004, 14); }
+  for (let x = -14.25; x < X; x += 1.5) { b.box(x, 0.121, 1.7, 0.035, 0.004, KERB - 1.7); }
   for (const z of [2.6, 3.8]) b.box(0, 0.121, z, X * 2, 0.004, 0.035);
-  for (let z = FAR + 1.5; z < 36; z += 1.5) b.box(0, 0.131, z, X * 2, 0.004, 0.05);
-  for (let i = 0; i < 20; i++) { const x = -14.25 + i * 1.5; b.paint(i % 2 ? INK.cream : INK.teal, MAT.stone); b.box(x, 0, KERB, 1.48, 0.13, 0.22); b.box(x, 0, FAR, 1.48, 0.13, 0.22); }
-  b.paint(INK.road, MAT.stone); ground(b, -X, X, KERB, FAR, 0);
+  for (let i = 0; i < 20; i++) { const x = -14.25 + i * 1.5; b.paint(i % 2 ? INK.cream : INK.teal, MAT.stone); b.box(x, 0, KERB, 1.48, 0.13, 0.22); }
+  // A phone sees a long way down. Beyond 60 (geometry cannot reach past 64) the sky carries on in the colour of the road.
+  b.paint(INK.road, MAT.stone); ground(b, -X, X, KERB, 60, 0);
   b.paint('#F3E3C3', MAT.stone); for (let i = 0; i < 6; i++) b.box(-12.5 + i * 5, 0.002, 12.6, 2.2, 0.006, 0.22);
-  b.paint('#E8C9A0', MAT.stone); ground(b, -X, X, FAR + 0.2, 60, 0.13);
   // Quiet houses behind, half lost in the evening air. Their few windows are painted on.
   const walls = o.walls ?? ['#D98E72', '#A9BF92', '#E2B07E', '#8FB3A6', '#D9A08A'];
   for (let x = -16 + rnd() * 2, i = 0; x < 16; i++) {

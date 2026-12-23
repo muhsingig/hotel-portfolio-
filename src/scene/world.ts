@@ -287,7 +287,7 @@ export async function createWorld(stage: HTMLElement, data: StreetData, context:
     const sh = 26 + s.h * 0.34, sw = (sh * W) / H, ground = -s.y / s.h;
     frame.set(s.x * 0.1 - 20, -ground * sh, sw, sh); sky.update(frame, ex + s.x * 0.12);
     // No stars above the building where it rains.
-    wet += (Number(current === 'come-when-its-raining') - wet) * (calm ? 1 : 0.06); sky.mesh.material.uniforms.uStars!.value *= 1 - wet;
+    wet += (Number((still ? posing : current) === 'come-when-its-raining') - wet) * (calm || still ? 1 : 0.06); sky.mesh.material.uniforms.uStars!.value *= 1 - wet;
     const u = light.uniforms;
     u.uTime!.value = time;
     // The sun goes down as the name goes up: the shadow of the street climbs while the windows fill.
@@ -393,7 +393,7 @@ export async function createWorld(stage: HTMLElement, data: StreetData, context:
 
     if (!begun && current === 'street') { const q = plots.get('home')!.drawn.panes.find((o) => o.col === first.col && o.row === first.row)!; const { x, y: py } = project(shot, [q.x, q.y, q.z], 0, 0, W, H); hooks.firstWindow({ x, y: py }); }
     // The word Knock is nailed to the door, wherever the camera goes.
-    const at_ = current === 'door' && !knocked ? project(shot, [0, 1.85, 0.42], 0, 0, W, H) : null;
+    const at_ = current === 'door' && !knocked && dawn < 1.5 ? project(shot, [0, 1.85, 0.42], 0, 0, W, H) : null;
     // Only while its own part of the page is behind it: other sections slide over the door, never under the word.
     const own = at_ && rect('.door'), there = own && own.top < at_.y - 40 && own.bottom > at_.y + 40 ? at_ : null;
     if (there || pinned) { pinned = !!there; hooks.door(there); }

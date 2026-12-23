@@ -211,12 +211,15 @@ function about(): Html {
     </div>
     <div class="me">
       <div class="me-inner">
-      <h2 id="about-title">My place</h2>
-      ${media.portrait && html`<img class="portrait" src="${raw(media.portrait)}" alt="${a.portraitAlt}" width="640" height="800" loading="lazy">`}
+      <div class="me-main"><h2 id="about-title">My place</h2>
       <div class="bio">${a.bio.map((p) => html`<p>${p}</p>`)}<p>Open to ${lookingFor}. ${sampleTag(a.sample)}</p></div>
       <ul class="object-stories">${a.objects.map((o) => html`<li data-object-story="${o.id}"><b>${o.name}.</b> ${o.story}</li>`)}</ul>
       <div class="before"><h3>Before this</h3><ol class="timeline">${a.timeline.map((t) => html`<li><span>${t.when}</span><b>${t.what}</b><em>${t.learned}</em></li>`)}</ol></div>
+      </div>
+      <div class="me-side">
+      ${media.portrait && html`<img class="portrait" src="${raw(media.portrait)}" alt="${a.portraitAlt}" width="640" height="800" loading="lazy">`}
       <div class="kit"><h3>Practical</h3><dl>${a.practical.map((f) => html`<div><dt>${f.label}</dt><dd>${f.value}</dd></div>`)}${budgets(site.campaigns) && html`<div><dt>Budgets</dt><dd>${budgets(site.campaigns)}, before my fee</dd></div>`}</dl><h3>Industries</h3><p>${a.industries.join(', ')}</p><h3>Tools</h3><p>${a.tools.join(', ')}</p></div>
+      </div>
       </div>
     </div>
   </section>`;
@@ -232,7 +235,7 @@ function door(): Html {
     ${scenery('dawn')}
     <div class="door-space"><button class="knock" type="button" data-knock hidden>Knock</button><div class="doormat"><p>Or skip the door.</p>${contactLinks()}</div></div>
     <div class="doorstep" id="doorstep" data-doorstep>
-      <h2 id="contact-title" tabindex="-1">Knock, or just write</h2>
+      <h2 id="contact-title" tabindex="-1">Or just write</h2>
       <p class="door-line">${site.contact.line}</p>
       <form data-contact>
         <fieldset><legend>What brings you here?</legend><div class="reasons">${site.contact.reasons.map((r, i) => html`<label><input type="radio" name="reason" value="${r.id}"${i === 0 && raw(' checked')} data-href="${raw(mailto(fill(r.subject), fill(r.body)))}"><span>${r.label}</span></label>`)}</div></fieldset>
